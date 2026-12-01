@@ -1,10 +1,10 @@
 id: research-discovery
 title: Discover Research and Citations
 summary: >
-  Scholarly and trial metadata for topic alerts, literature monitors, and
-  research discovery tools that link back to the source.
+  Scholarly, trial, patent, chemical, and pageview data for research discovery
+  and topic monitoring tools that link back to the source.
 curator: Trilemma Data
-last_updated: 2026-08-19
+last_updated: 2026-12-01
 dataset_ids:
   - pubmed-citations
   - openalex-scholarly-works

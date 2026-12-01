@@ -1,10 +1,10 @@
 id: regulatory-change
 title: Track Regulatory Change
 summary: >
-  Primary legal and screening sources for watching rules, filings, and
+  Legal, legislative, and screening sources for watching rules, filings, and
   sanctions lists as they change.
 curator: Trilemma Data
-last_updated: 2026-08-20
+last_updated: 2026-12-01
 dataset_ids:
   - federal-register-documents
   - regulations-gov-dockets
