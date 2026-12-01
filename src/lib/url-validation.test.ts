@@ -738,7 +738,7 @@ describe("checkUrl", () => {
   });
 
   it("allows an abort on OpenFEMA pages that time out from GitHub Actions", async () => {
-    const url = "https://www.fema.gov/openfema-data-page/fima-nfip-redacted-claims-v2";
+    const url = "https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3";
     const fetchImpl = vi.fn().mockRejectedValue(new Error("This operation was aborted"));
     await expect(
       checkUrl(url, {

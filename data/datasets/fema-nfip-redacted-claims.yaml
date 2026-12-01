@@ -4,7 +4,7 @@ description: >
   Redacted National Flood Insurance Program claims for building local flood-loss
   histories and insurance-signal prototypes.
 theme: Environment & Hazards
-url: https://www.fema.gov/openfema-data-page/fima-nfip-redacted-claims-v2
+url: https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3
 access_type:
   - api
   - download
@@ -19,7 +19,7 @@ formats:
 license: OpenFEMA Terms and Conditions
 license_url: https://www.fema.gov/about/openfema/terms-conditions
 url_checks:
-  source_marker: FIMA NFIP Redacted Claims
+  source_marker: NFIP Redacted Claims
   license_marker: OpenFEMA Terms and Conditions
 domains:
   - Natural Hazards
@@ -53,7 +53,7 @@ getting_started:
     - A two-letter U.S. state code
   access_steps:
     - Read the OpenFEMA NFIP claims page and terms before querying.
-    - Request a bounded v2 page for one state ordered by date of loss.
+    - Request a bounded v3 page for one state and year of loss.
     - Keep occupancy, loss date, and building and contents payments.
   python:
     packages:
@@ -64,7 +64,7 @@ getting_started:
       import requests
 
       response = requests.get(
-          "https://www.fema.gov/api/open/v2/FimaNfipClaims",
+          "https://www.fema.gov/api/open/v3/NfipClaims",
           params={
               "$filter": "state eq 'FL' and yearOfLoss eq 2024",
               "$select": "id,state,countyCode,yearOfLoss,dateOfLoss,occupancyType,amountPaidOnBuildingClaim,amountPaidOnContentsClaim",
@@ -73,7 +73,7 @@ getting_started:
           timeout=60,
       )
       response.raise_for_status()
-      claims = pd.DataFrame(response.json()["FimaNfipClaims"])
+      claims = pd.DataFrame(response.json()["NfipClaims"])
       claims["retrieved_at_utc"] = pd.Timestamp.now(tz="UTC")
       print(claims.head())
   first_project:
