@@ -68,7 +68,7 @@ export const otherApps = [
       },
       {
         name: "NIFC WFIGS",
-        group: "Wildfire context",
+        group: "Wildfire Context",
         role: "Agency-reported U.S. wildfire incident points and perimeters; they do not identify a smoke plume's origin.",
         availability: "Configured public service with per-run freshness checks and dated fallback.",
         officialUrl: "https://data-nifc.opendata.arcgis.com/",
@@ -80,7 +80,7 @@ export const otherApps = [
       },
       {
         name: "NRCan CWFIS",
-        group: "Wildfire context",
+        group: "Wildfire Context",
         role: "Canadian wildfire incident records and NRCan M3 estimated fire-perimeter context.",
         availability: "Configured public service with per-run freshness checks and dated fallback.",
         officialUrl: "https://cwfis.cfs.nrcan.gc.ca/",
@@ -92,7 +92,7 @@ export const otherApps = [
       },
       {
         name: "Natural Earth oceans and populated places",
-        group: "Pinned geography",
+        group: "Pinned Geography",
         role: "Ocean mask for smoke coverage and city candidates for ranked smoke and AQI results and search.",
         availability: "Pinned 50m ocean and 10m populated-place source artifacts used during the geography build, not a live feed.",
         officialUrl: "https://www.naturalearthdata.com/",
@@ -114,7 +114,7 @@ export const otherApps = [
     sources: [
       {
         name: "Nasdaq public market endpoints",
-        group: "Market data",
+        group: "Market Data",
         role: "Listed-stock universe, stock quote, option chains, and completed daily price lows; also cross-checks expiry closes.",
         availability: "Enabled, unofficial public JSON access for personal local use; chain and new watches fail closed if the ticker universe cannot load.",
         officialUrl: "https://www.nasdaq.com/market-activity/stocks",
@@ -123,7 +123,7 @@ export const otherApps = [
       },
       {
         name: "Yahoo Finance",
-        group: "Market data",
+        group: "Market Data",
         role: "Completed stock prices for physical forecasts and provisional expiry results, dividend status that gates market-implied odds, and option-chain replacement when Nasdaq coverage is truncated.",
         availability: "Enabled through an unofficial client, with verified local caches. Training on Yahoo-derived histories is gated while rights remain unverified.",
         officialUrl: "https://finance.yahoo.com/",
@@ -132,7 +132,7 @@ export const otherApps = [
       },
       {
         name: "U.S. Treasury interest rates",
-        group: "Market data",
+        group: "Market Data",
         role: "Dated yield curve used as the risk-free rate for option Greeks and market-implied odds.",
         availability: "Configured public XML source; unavailable dates withhold dependent calculations.",
         officialUrl: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml",
@@ -141,7 +141,7 @@ export const otherApps = [
       },
       {
         name: "SEC EDGAR submissions",
-        group: "Research inputs",
+        group: "Research Inputs",
         role: "Explicit future earnings-date announcements from selected 8-K exhibits for the gated earnings-jump research method.",
         availability: "Deliberate, contact-identified capture only; it does not run at startup and a filing date alone never enables the model.",
         officialUrl: "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
@@ -163,7 +163,7 @@ export const otherApps = [
     sources: [
       {
         name: "FEMA National Risk Index",
-        group: "Core hazard map",
+        group: "Core Hazard Map",
         role: "Separate tract and county building-loss inputs for 17 hazards; HouseHunter derives residential hazard percentiles at each grain.",
         availability: "Pinned v1.20 (December 2025) ArcGIS tract and county layers. Runtime downloads verify revisions and cache them locally.",
         officialUrl: "https://hazards.fema.gov/nri/data-resources",
@@ -176,7 +176,7 @@ export const otherApps = [
       },
       {
         name: "County Health Rankings & Roadmaps 2025",
-        group: "Core hazard map",
+        group: "Core Hazard Map",
         role: "Official county Community Conditions Health Group plus a separate NPPES-derived mental-health supplement used in County Fit.",
         availability: "Pinned 2025 ArcGIS county layer and 2025 supplemental file; the supplement is acquired by maintainers, not at app startup.",
         officialUrl: "https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation",
@@ -191,7 +191,7 @@ export const otherApps = [
       },
       {
         name: "BEA Regional Price Parities",
-        group: "County fit and context",
+        group: "County Fit and Context",
         role: "2024 MSA all-items RPP for the map and county fit; official state RPP supplements nonmetro ranking assignments.",
         availability: "Pinned MARPP and SARPP 2024 archives. BEA map context is optional and can be null when its verified download fails.",
         officialUrl: "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
@@ -203,7 +203,7 @@ export const otherApps = [
       },
       {
         name: "Realtor.com Research Data",
-        group: "Private local input",
+        group: "Private Local Input",
         role: "County home-cost month and trailing-12-month history for Home Costs, Affordability, and Custom Fit.",
         availability: "Private, explicit local import of a checksum-approved file for acknowledged personal use. No rows are packaged, fetched automatically, or exposed by this site.",
         officialUrl: "https://www.realtor.com/research/data/",
@@ -211,7 +211,7 @@ export const otherApps = [
       },
       {
         name: "Census Population Estimates Program",
-        group: "Pinned county ranking",
+        group: "Pinned County Ranking",
         role: "2025 county population for ranking eligibility and context, including the fixed 25,000-person floor.",
         availability: "Pinned 2025 county totals, acquired by maintainers and packaged only as derived county reference values.",
         officialUrl: "https://www.census.gov/programs-surveys/popest.html",
@@ -220,7 +220,7 @@ export const otherApps = [
       },
       {
         name: "FBI Crime Data Explorer",
-        group: "Pinned county ranking",
+        group: "Pinned County Ranking",
         role: "2023–2025 attributed agency crime and reporting-population coverage for Safety Factors.",
         availability: "Pinned agency response manifest and manually staged reference archives; suppression and less than 90% coverage remain null.",
         officialUrl: "https://cde.ucr.cjis.gov/LATEST/webapp/",
@@ -229,7 +229,7 @@ export const otherApps = [
       },
       {
         name: "EPA Safe Drinking Water Information System",
-        group: "Pinned county ranking",
+        group: "Pinned County Ranking",
         role: "Public-water-system inventory and violation records contributing to Safety Factors.",
         availability: "Pinned 2026Q2 bulk submission staged by maintainers; excludes private wells and is not real-time water-quality measurement.",
         officialUrl: "https://echo.epa.gov/tools/data-downloads/sdwa-download-summary",
@@ -237,7 +237,7 @@ export const otherApps = [
       },
       {
         name: "EPA Community Water System Service Areas",
-        group: "Pinned county ranking",
+        group: "Pinned County Ranking",
         role: "Modeled and supplied public-water boundaries allocated to 2020 Census block population for county coverage context.",
         availability: "Pinned version 2.1 GeoPackage and block table, acquired by maintainers; insufficient allocatable coverage remains null.",
         officialUrl: "https://www.epa.gov/ground-water-and-drinking-water/public-water-system-service-areas",
@@ -245,7 +245,7 @@ export const otherApps = [
       },
       {
         name: "HRSA Area Health Resources Files",
-        group: "Pinned county ranking",
+        group: "Pinned County Ranking",
         role: "2024–2025 county primary-care and dental provider supply for Health utility.",
         availability: "Pinned AHRF archive acquired by maintainers; provider counts are availability proxies.",
         officialUrl: "https://data.hrsa.gov/data/download",
@@ -253,7 +253,7 @@ export const otherApps = [
       },
       {
         name: "Census ACS 2024 Five-Year Estimates",
-        group: "Pinned county ranking",
+        group: "Pinned County Ranking",
         role: "Housing age/value and property tax, commute context, and county-to-CBSA geography used by the ranking and housing-stock references.",
         availability: "Pinned table-based summary files B25034, B25035, B25103, B25077, and B08303; maintainer-generated housing-stock assets are bundled, not fetched at runtime.",
         officialUrl: "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
@@ -262,7 +262,7 @@ export const otherApps = [
       },
       {
         name: "BLS Quarterly Census of Employment and Wages",
-        group: "Pinned county ranking",
+        group: "Pinned County Ranking",
         role: "County employment and wage context for Opportunity utility.",
         availability: "Pinned final 2024 and 2025 county high-level archives acquired by maintainers.",
         officialUrl: "https://www.bls.gov/cew/",
@@ -270,7 +270,7 @@ export const otherApps = [
       },
       {
         name: "FCC Broadband Data Collection",
-        group: "Pinned county ranking",
+        group: "Pinned County Ranking",
         role: "December 2025 terrestrial fixed 100/20 served share of broadband-serviceable locations for Opportunity utility.",
         availability: "Pinned county summary archive staged by maintainers; Location Fabric is denied and this is not population coverage.",
         officialUrl: "https://www.fcc.gov/BroadbandData",
@@ -278,7 +278,7 @@ export const otherApps = [
       },
       {
         name: "NOAA U.S. Climate Normals",
-        group: "Pinned county ranking",
+        group: "Pinned County Ranking",
         role: "1991–2020 annual and monthly in-county station climate values for optional filters.",
         availability: "Pinned v1.0.1 station archives acquired by maintainers; climate is null without a fully qualifying station.",
         officialUrl: "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
@@ -286,7 +286,7 @@ export const otherApps = [
       },
       {
         name: "Census TIGER/Line",
-        group: "Geography and mountain inputs",
+        group: "Geography and Mountain Inputs",
         role: "2025 county boundaries for ranking and 2020 census blocks with population/internal points for Mountain Magnitude.",
         availability: "Pinned 2025 national county ZIP plus 51 state/DC 2020 block extracts; Mountain build is maintainer-only.",
         officialUrl: "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
@@ -295,7 +295,7 @@ export const otherApps = [
       },
       {
         name: "USGS 3D Elevation Program",
-        group: "Geography and mountain inputs",
+        group: "Geography and Mountain Inputs",
         role: "Elevation rasters for Mountain Magnitude terrain relief, slope, and ruggedness.",
         availability: "Pinned 1,645 reviewed 1-arc-second tiles; maintainer-only acquisition and no normal startup fetch.",
         officialUrl: "https://www.usgs.gov/3d-elevation-program",
@@ -304,7 +304,7 @@ export const otherApps = [
       },
       {
         name: "USGS Protected Areas Database",
-        group: "Geography and mountain inputs",
+        group: "Geography and Mountain Inputs",
         role: "PAD-US 4.1 public-access polygons for Mountain Magnitude open-land context.",
         availability: "Pinned anonymous MapServer object inventory; maintainer-only capture.",
         officialUrl: "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-download",
@@ -313,7 +313,7 @@ export const otherApps = [
       },
       {
         name: "USGS National Transportation Database trails",
-        group: "Geography and mountain inputs",
+        group: "Geography and Mountain Inputs",
         role: "Mapped hiking trail segments for Mountain Magnitude access distance and density.",
         availability: "Pinned 51 state/DC GPKG extracts dated 2026-02-12; maintainer-only build input.",
         officialUrl: "https://www.usgs.gov/national-digital-trails/how-access-or-view-usgs-trails-dataset",
@@ -322,7 +322,7 @@ export const otherApps = [
       },
       {
         name: "Appalachian Regional Commission county list",
-        group: "Pinned county ranking",
+        group: "Pinned County Ranking",
         role: "Appalachia region membership for County Fit filters.",
         availability: "Reviewed 2026 county list packaged as a fixed FIPS reference.",
         officialUrl: "https://www.arc.gov/appalachian-counties-served-by-arc/",
@@ -331,7 +331,7 @@ export const otherApps = [
       },
       {
         name: "State homeschool law references",
-        group: "Pinned county ranking",
+        group: "Pinned County Ranking",
         role: "Official state statute references inform HouseHunter's approximate, project-authored Homeschool Policy Fit rubric.",
         availability: "Pinned state-level rubric reviewed 2026-09-16; it is a preference proxy, not legal advice or current compliance guidance.",
         officialUrl: "https://www.usa.gov/state-governments",
@@ -344,7 +344,7 @@ export const otherApps = [
       },
       {
         name: "Census Geocoder",
-        group: "On-demand address lookup",
+        group: "On-Demand Address Lookup",
         role: "Matches a user-entered address or fallback coordinates to its 2020 Census tract.",
         availability: "Called only on explicit lookup; a provider outage is not treated as an empty match.",
         officialUrl: "https://geocoding.geo.census.gov/geocoder/",
@@ -352,7 +352,7 @@ export const otherApps = [
       },
       {
         name: "OpenStreetMap Nominatim",
-        group: "On-demand address lookup",
+        group: "On-Demand Address Lookup",
         role: "Fallback street search only when Census returns a valid empty address-match list; Census still supplies the tract ID.",
         availability: "Optional HTTPS endpoint, disableable by operator; approximate road matches require user confirmation.",
         officialUrl: "https://nominatim.openstreetmap.org/",
@@ -373,7 +373,7 @@ export const otherApps = [
     sources: [
       {
         name: "OpenRouteService and VROOM",
-        group: "Hosted mode",
+        group: "Hosted Mode",
         role: "Driving directions and ordered trip stops.",
         availability: "Default hosted routing requires ROCKYROAD_ORS_API_KEY; quota, outage, or missing key can block route building.",
         officialUrl: "https://openrouteservice.org/",
@@ -383,7 +383,7 @@ export const otherApps = [
       },
       {
         name: "Photon",
-        group: "Hosted mode",
+        group: "Hosted Mode",
         role: "Place search and stop selection, with cached and deduplicated results.",
         availability: "Default hosted public demo service; usage limits and outages can interrupt search.",
         officialUrl: "https://photon.komoot.io/",
@@ -391,7 +391,7 @@ export const otherApps = [
       },
       {
         name: "OpenStreetMap regional extracts via Geofabrik",
-        group: "Local mode",
+        group: "Local Mode",
         role: "Local places and road graph built from OSM PBF files for search and routing.",
         availability: "Optional explicit local build; sample profile pins Prince Edward Island, full profile allows Canada and U.S. extracts. No runtime hosted-geocoder or routing call in this mode.",
         officialUrl: "https://download.geofabrik.de/north-america.html",
@@ -416,7 +416,7 @@ export const otherApps = [
     sources: [
       {
         name: "Bitcoin Research Kit merged metrics",
-        group: "Historical library data",
+        group: "Historical Library Data",
         role: "Canonical long-format Bitcoin metrics projected into a local wide parquet for strategy research and backtests.",
         availability: "Pinned 2026-03-15 Google Drive artifact; explicit fetch verifies 1.16 GB size and SHA-256. Runtime reads local parquet and never auto-downloads.",
         officialUrl: "https://github.com/bitcoinresearchkit/brk",
@@ -431,7 +431,7 @@ export const otherApps = [
       },
       {
         name: "CoinGecko",
-        group: "Optional library price helpers",
+        group: "Optional Library Price Helpers",
         role: "First-choice current BTC/USD quote for export helpers and historical-date lookup helper.",
         availability: "Optional network extra and explicit helper calls only; no archived-website feed.",
         officialUrl: "https://www.coingecko.com/en/api",
@@ -440,7 +440,7 @@ export const otherApps = [
       },
       {
         name: "Coinbase",
-        group: "Optional library price helpers",
+        group: "Optional Library Price Helpers",
         role: "Fallback current BTC/USD spot quote for export helpers.",
         availability: "Optional network extra and explicit helper calls only; no archived-website feed.",
         officialUrl: "https://api.coinbase.com/v2/prices/BTC-USD/spot",
@@ -448,7 +448,7 @@ export const otherApps = [
       },
       {
         name: "Bitstamp",
-        group: "Optional library price helpers",
+        group: "Optional Library Price Helpers",
         role: "Fallback current BTC/USD ticker price for export helpers.",
         availability: "Optional network extra and explicit helper calls only; no archived-website feed.",
         officialUrl: "https://www.bitstamp.net/api/",
@@ -456,7 +456,7 @@ export const otherApps = [
       },
       {
         name: "Kraken",
-        group: "Optional library price helpers",
+        group: "Optional Library Price Helpers",
         role: "Fallback current BTC/USD ticker price for export helpers.",
         availability: "Optional network extra and explicit helper calls only; no archived-website feed.",
         officialUrl: "https://docs.kraken.com/api/docs/rest-api/get-ticker-information/",
@@ -464,7 +464,7 @@ export const otherApps = [
       },
       {
         name: "Binance",
-        group: "Optional library price helpers",
+        group: "Optional Library Price Helpers",
         role: "Fallback current BTC/USDT price and historical kline lookup helper.",
         availability: "Optional network extra and explicit helper calls only; BTC/USDT is a proxy for USD, not the same quote.",
         officialUrl: "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints",

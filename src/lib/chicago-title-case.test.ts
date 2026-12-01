@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { isChicagoTitleCase, toChicagoTitleCase } from "./chicago-title-case";
+import { isChicagoTitleCase, toChicagoGuideTitleCase, toChicagoTitleCase } from "./chicago-title-case";
 
 describe("toChicagoTitleCase", () => {
+  it("uses the 18th edition for authored guide titles without changing source-name validation", () => {
+    expect(toChicagoGuideTitleCase("compare hospitals within one state")).toBe("Compare Hospitals Within One State");
+    expect(toChicagoGuideTitleCase("map U.S. airports from the public-domain dump")).toBe("Map U.S. Airports from the Public-Domain Dump");
+    expect(toChicagoTitleCase("compare hospitals within one state")).toBe("Compare Hospitals within One State");
+  });
   it("capitalizes major words and lowercases CMOS small words", () => {
     expect(toChicagoTitleCase("start with a first microproduct")).toBe(
       "Start with a First Microproduct",

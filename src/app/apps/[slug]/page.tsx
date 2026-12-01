@@ -76,7 +76,7 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
         {Array.from(groups, ([group, sources]) => (
           <section key={group} aria-labelledby={`source-group-${anchorId(group)}`} className="mt-8">
             <h3 id={`source-group-${anchorId(group)}`} className="text-xl font-semibold">{group}</h3>
-            {group === "National warnings" && (
+            {group === "National Warnings" && (
               <details className="mt-4 rounded-xl border border-[var(--tf-soft-periwinkle)] bg-white p-4">
                 <summary className="cursor-pointer font-semibold text-link">Jump to a country</summary>
                 <nav aria-label="National warning countries">
@@ -94,7 +94,7 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
             )}
             <ul className="mt-4 grid gap-4 md:grid-cols-2">
               {sources.map((source) => (
-                <li key={source.name} id={group === "National warnings" ? `source-${anchorId(source.name)}` : undefined} className="rounded-2xl border border-[var(--tf-soft-periwinkle)] bg-white p-5">
+                <li key={source.name} id={group === "National Warnings" ? `source-${anchorId(source.name)}` : undefined} className="rounded-2xl border border-[var(--tf-soft-periwinkle)] bg-white p-5">
                   <h4 className="text-lg font-semibold text-foreground">{source.name}</h4>
                   <p className="mt-2 text-sm"><strong>{appsCopy.sourceRoleLabel}:</strong> {source.role}</p>
                   <p className="mt-1 text-sm"><strong>{appsCopy.sourceAvailabilityLabel}:</strong> {source.availability}</p>

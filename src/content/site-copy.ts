@@ -62,7 +62,7 @@ export const appsCopy = {
 } as const;
 
 export const catalogCopy = {
-  heroTitle: "Choose a Dataset. Build a Microproduct.",
+  heroTitle: "Choose a Dataset, Build a Microproduct",
   heroTrust: (count: number, verified: string) =>
     `${count} actively maintained guides. Oldest source review ${verified}.`,
   searchLabel: "Search by Topic, Provider, or Product Use",

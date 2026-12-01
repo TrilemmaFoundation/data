@@ -73,7 +73,7 @@ getting_started:
       print(f"{len(supply_btc)} recent daily supply values (BTC):")
       print(supply_btc)
   first_project:
-    title: Track Bitcoin Supply across Seven Daily Samples
+    title: Track Bitcoin Supply Across Seven Daily Samples
     goal: Test whether a short supply series can support a network-trend dashboard.
     steps:
       - Fetch seven daily supply values and confirm their count.

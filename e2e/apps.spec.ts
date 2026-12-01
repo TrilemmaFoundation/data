@@ -223,9 +223,9 @@ test("TravelCanary source groups and countries have usable jump links", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/apps/travelcanary");
   const groups = page.getByRole("navigation", { name: "Data source groups" });
-  await groups.getByRole("link", { name: "National warnings" }).click();
+  await groups.getByRole("link", { name: "National Warnings" }).click();
   await expect(page).toHaveURL(/#source-group-national-warnings$/);
-  await expect(page.getByRole("heading", { name: "National warnings" })).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "National Warnings" })).toBeInViewport();
   const countries = page.getByRole("navigation", { name: "National warning countries" });
   await page.getByText("Jump to a country", { exact: true }).click();
   await countries.getByRole("link", { name: "Germany (DE)" }).click();
