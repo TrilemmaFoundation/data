@@ -4,35 +4,16 @@ export const siteCopy = {
   name: "Trilemma Data",
   productLabel: "Data",
   foundationName: "Trilemma Foundation",
-  foundationAriaLabel: "Trilemma Foundation Main Website",
-  primaryNavigationLabel: "Primary",
-  mobileNavigationLabel: "Mobile Primary",
   datasetsNavigationLabel: "Datasets",
   appsNavigationLabel: "Apps",
   collectionsNavigationLabel: "Build Paths",
   contributeLabel: "Contribute",
   feedbackLabel: "Send Feedback",
-  foundationLinksLabel: "Foundation",
-  foundationHomeLabel: "Home",
-  projectsLabel: "Projects",
-  tournamentsLabel: "Tournaments",
-  teamLabel: "Team",
-  charterLabel: "Charter",
-  privacyLabel: "Privacy Policy",
-  termsLabel: "Terms and Conditions",
-  footerDataNavigationLabel: "Data Links",
-  footerFoundationNavigationLabel: "Foundation Links",
-  footerLegalNavigationLabel: "Legal Links",
-  openNavigationLabel: "Open Navigation",
-  closeNavigationLabel: "Close Navigation",
   skipLinkLabel: "Skip to Content",
-  hostLabel: "data.trilemma.foundation",
   metadataDescription:
     "Choose a maintained dataset and a first project you can actually build. Guides, Python examples, and source terms stay attached to every record.",
   footerSummary:
     "Curated build paths and authoritative sources for focused microproducts. Trilemma links to source data; it does not host or relicense it.",
-  copyright: (year: number) =>
-    `© ${year} Trilemma Foundation. All rights reserved.`,
 } as const;
 
 export const appsCopy = {

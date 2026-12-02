@@ -33,7 +33,7 @@ test("the seven Apps routes are exported and show the right project", async ({ p
     expect(response.ok(), slug).toBe(true);
     await page.goto(`/apps/${slug}`);
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Data navigation" }).getByRole("link", { name: "Apps", exact: true })).toHaveAttribute("aria-current", "page");
+    await expect(page.getByRole("navigation", { name: "Primary", exact: true }).getByRole("link", { name: "Apps", exact: true })).toHaveAttribute("aria-current", "page");
     await expect(page.getByRole("heading", { level: 2, name: "Data Sources" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Apps", exact: true }).last()).toHaveAttribute("href", "/apps");
     await expect(page.getByRole("link", { name: /Official Source/ }).first()).toBeVisible();
@@ -49,9 +49,10 @@ test("the seven Apps routes are exported and show the right project", async ({ p
 test("Apps is a primary header destination on listing and details", async ({ page }) => {
   for (const path of ["/apps", "/apps/travelcanary", "/apps/stackingsats/"]) {
     await page.goto(path);
-    const nav = page.getByRole("navigation", { name: "Data navigation" });
-    await expect(nav.locator(".foundation-local-brand")).toHaveText("Data");
-    await expect(nav.locator(".foundation-local-links a")).toHaveText(["Datasets", "Apps", "Build Paths", "Contribute"]);
+    const header = page.locator("header.foundation-header");
+    const nav = header.getByRole("navigation", { name: "Primary", exact: true });
+    await expect(header.locator(".foundation-site-name")).toHaveText("Data");
+    await expect(nav.getByRole("link")).toHaveText(["Datasets", "Apps", "Build Paths", "Contribute"]);
     await expect(nav.getByRole("link", { name: "Apps", exact: true })).toHaveAttribute("aria-current", "page");
     await expect(nav.getByRole("link", { name: "Datasets", exact: true })).not.toHaveAttribute("aria-current");
   }
