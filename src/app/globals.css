@@ -3,24 +3,6 @@
 @import "tailwindcss";
 @import "shadcn/tailwind.css";
 
-.foundation-disclosure {
-  max-width: var(--tf-width-reading);
-  margin-top: 24px;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.foundation-disclosure p + p,
-.foundation-disclosure ul {
-  margin-top: 8px;
-}
-
-.foundation-disclosure ul {
-  padding: 0;
-  list-style: none;
-}
-
 @theme inline {
   --container-reading: var(--tf-width-reading);
   --container-content: var(--tf-width-content);
@@ -97,7 +79,7 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--foundation-shell-height, 52px) + 16px);
+    scroll-padding-top: calc(var(--foundation-shell-height, var(--tf-header-height)) + 16px);
   }
   button,
   a,
@@ -184,17 +166,4 @@
   .app-actions .app-action-featured { border-color: var(--app-highlight); }
   .app-actions a:hover { border-color: var(--app-highlight); background: rgba(255,255,255,.14); }
   .app-card a:focus-visible, .app-detail-header a:focus-visible { --tw-ring-color: var(--tf-focus-dark); --tw-ring-offset-color: color-mix(in srgb, var(--tf-primary-navy) 72%, var(--app-accent) 28%); }
-}
-
-.data-header { position: sticky; top: 0; z-index: 60; }
-.foundation-local-inner { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); column-gap: 16px; }
-.foundation-local-brand { grid-column: 1; grid-row: 1; margin: 0; }
-.foundation-local-logo { grid-column: 2; grid-row: 1; width: 44px; height: 44px; min-width: 44px; justify-self: center; display: inline-flex; align-items: center; justify-content: center; }
-.foundation-local-logo img { display: block; width: 36px; height: 36px; }
-.foundation-local-links { grid-column: 3; grid-row: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 4px 16px; flex-wrap: wrap; }
-.foundation-local-links a { flex: none; white-space: nowrap; }
-
-@media (min-width: 640px) { .foundation-local-logo img { width: 40px; height: 40px; } }
-@media (max-width: 1023px) {
-  .foundation-local-links { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; flex-wrap: wrap; }
 }
