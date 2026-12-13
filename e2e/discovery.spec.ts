@@ -114,6 +114,37 @@ test("rapid controls preserve filters selected during pending URL navigation", a
   ).toBeVisible();
 });
 
+test("a search keystroke in the same task as pending control changes keeps every filter in the URL", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+
+  // Dispatch both control changes and the keystroke in one task, before React
+  // re-renders, so each write must compose with the writes that came before it.
+  await page.evaluate(() => {
+    (window as unknown as { __documentMarker?: boolean }).__documentMarker = true;
+    const setSelectValue = (id: string, value: string) => {
+      const select = document.getElementById(id) as HTMLSelectElement;
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")!.set!.call(select, value);
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    setSelectValue("desktop-dataset-theme", "Technology & Cybersecurity");
+    setSelectValue("desktop-dataset-difficulty", "beginner");
+    const search = document.getElementById("dataset-search") as HTMLInputElement;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(search, "vulnerability");
+    search.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+
+  await page.waitForTimeout(1_000);
+  await expect(page).toHaveURL((url) =>
+    url.searchParams.get("q") === "vulnerability" &&
+    url.searchParams.get("theme") === "Technology & Cybersecurity" &&
+    url.searchParams.get("difficulty") === "beginner",
+  );
+  // Control changes update the URL in place; they must not reload the document.
+  expect(await page.evaluate(() => (window as unknown as { __documentMarker?: boolean }).__documentMarker)).toBe(true);
+});
+
 test("the hero title leads into build paths without a jump CTA", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");

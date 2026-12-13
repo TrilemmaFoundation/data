@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import type { CatalogDataset } from "@/lib/schema";
 import { reconcileFilterChange } from "@/lib/catalog-chips";
 import {
@@ -33,7 +33,6 @@ export function DiscoveryView({
   trustSummary: string;
   vocabulary: VocabularySnapshot;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const filterOptions = useMemo(
     () => getFilterOptions(datasets, vocabulary),
@@ -47,10 +46,15 @@ export function DiscoveryView({
   const filtersRef = useRef(filters);
   const sortRef = useRef<CatalogSort>(sort);
   const locationSearchRef = useRef(locationSearch);
-  const pendingSearchRef = useRef<string | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const resultsTitleRef = useRef<HTMLHeadingElement>(null);
 
+  // Query-string state is local to this view, so every change is written to the
+  // History API synchronously from the latest state. Passing the current history
+  // state keeps Next's router from treating the write as an external change, so no
+  // router navigation starts. A router navigation per change can fall back to a
+  // full page load under load, and a late router commit can overwrite a newer URL
+  // with a stale one.
   const updateState = useCallback(
     (nextFilters: Filters, nextSort: CatalogSort, nextPage = 1, push = false) => {
       filtersRef.current = nextFilters;
@@ -65,14 +69,14 @@ export function DiscoveryView({
       const query = filtersToParams(nextFilters, nextSort, canonicalPage).toString();
       const nextSearch = query ? `?${query}` : "";
       locationSearchRef.current = nextSearch;
-      pendingSearchRef.current = nextSearch;
       setLocationSearch(nextSearch);
-      router[push ? "push" : "replace"](
+      window.history[push ? "pushState" : "replaceState"](
+        window.history.state,
+        "",
         query ? `${pathname}?${query}` : pathname,
-        { scroll: false },
       );
     },
-    [datasets, pathname, router, vocabulary],
+    [datasets, pathname, vocabulary],
   );
 
   useEffect(() => {
@@ -81,19 +85,15 @@ export function DiscoveryView({
   }, [filters, sort]);
 
   useEffect(() => {
-    const applyLocation = (source: "init" | "history" | "popstate") => {
+    // Adopts the URL as state. Runs on mount, on back/forward, and after pushState.
+    // Our own writes already set locationSearchRef, so their echoes are no-ops.
+    const applyLocation = () => {
       const nextSearch = catalogSearchFromLocation(
         pathname,
         window.location.pathname,
         window.location.search,
       );
       if (nextSearch === null) return;
-      if (source === "popstate") {
-        pendingSearchRef.current = null;
-      } else if (pendingSearchRef.current !== null) {
-        if (nextSearch === pendingSearchRef.current) pendingSearchRef.current = null;
-        return;
-      }
       if (nextSearch === locationSearchRef.current) return;
       const state = searchStringToCatalogState(nextSearch, filterOptions, vocabulary);
       const canonicalPage = deriveCatalogPage(
@@ -113,15 +113,15 @@ export function DiscoveryView({
       locationSearchRef.current = nextSearch;
       setLocationSearch(nextSearch);
     };
-    applyLocation("init");
-    const onPopState = () => applyLocation("popstate");
+    applyLocation();
+    const onPopState = () => applyLocation();
     window.addEventListener("popstate", onPopState);
     const history = window.history;
     history.scrollRestoration = "manual";
     const pushState = history.pushState.bind(history);
     history.pushState = (...args: Parameters<History["pushState"]>) => {
       pushState(...args);
-      applyLocation("history");
+      applyLocation();
     };
     return () => {
       window.removeEventListener("popstate", onPopState);
@@ -139,21 +139,8 @@ export function DiscoveryView({
   );
 
   const handleSearchChange = useCallback(
-    (query: string) => {
-      const nextFilters = { ...filtersRef.current, query };
-      filtersRef.current = nextFilters;
-      const encoded = filtersToParams(nextFilters, sortRef.current, 1).toString();
-      const nextSearch = encoded ? `?${encoded}` : "";
-      locationSearchRef.current = nextSearch;
-      pendingSearchRef.current = nextSearch;
-      setLocationSearch(nextSearch);
-      window.history.replaceState(
-        window.history.state,
-        "",
-        nextSearch ? `${pathname}${nextSearch}` : pathname,
-      );
-    },
-    [pathname],
+    (query: string) => updateState({ ...filtersRef.current, query }, sortRef.current),
+    [updateState],
   );
 
   const handleSortChange = useCallback(
