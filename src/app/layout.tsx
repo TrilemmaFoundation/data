@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteChrome";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -33,10 +33,10 @@ export const metadata: Metadata = {
     description: siteCopy.metadataDescription,
     images: [
       {
-        url: "/foundation/logos/trilemma-foundation-logo-white.png",
-        width: 1500,
-        height: 303,
-        alt: siteCopy.foundationName,
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: siteCopy.name,
       },
     ],
   },
@@ -44,11 +44,19 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteCopy.name,
     description: siteCopy.metadataDescription,
-    images: ["/foundation/logos/trilemma-foundation-logo-white.png"],
+    images: ["/og-image.png"],
   },
   icons: {
+    icon: [
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
     apple: "/apple-touch-icon.png",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#F6F5F0",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

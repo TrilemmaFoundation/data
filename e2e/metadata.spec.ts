@@ -61,7 +61,7 @@ test("dataset guides expose canonical metadata and valid JSON-LD", async ({
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    "https://data.trilemma.foundation/foundation/logos/trilemma-foundation-logo-white.png",
+    "https://data.trilemma.foundation/og-image.png",
   );
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
     "content",
@@ -69,11 +69,11 @@ test("dataset guides expose canonical metadata and valid JSON-LD", async ({
   );
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
     "content",
-    "https://data.trilemma.foundation/foundation/logos/trilemma-foundation-logo-white.png",
+    "https://data.trilemma.foundation/og-image.png",
   );
   await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveAttribute(
     "content",
-    "Trilemma Foundation",
+    "Trilemma Data",
   );
 
   const jsonLd = JSON.parse(
