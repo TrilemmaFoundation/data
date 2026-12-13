@@ -43,7 +43,7 @@ function ConceptPills({
 }) {
   return (
     <div>
-      <h3 className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
+      <h3 className="font-heading text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
         {label}
       </h3>
       <div className="mt-2 flex flex-wrap gap-2">
@@ -74,11 +74,13 @@ export function DatasetPage({
   related = [],
   notebookAvailable = false,
   showValidationBadges = true,
+  showPrimaryAction = true,
 }: {
   dataset: Dataset;
   related?: CatalogDataset[];
   notebookAvailable?: boolean;
   showValidationBadges?: boolean;
+  showPrimaryAction?: boolean;
 }) {
   const sizeCategory = getSizeCategory(dataset.size_gb_max);
   const sizeRange = formatSizeRange(dataset.size_gb_min, dataset.size_gb_max);
@@ -171,7 +173,7 @@ export function DatasetPage({
       </nav>
 
       {!active && (
-        <div className="mb-5 rounded-xl border border-primary/40 bg-primary/10 p-4 text-sm text-foreground" role="status">
+        <div className="mb-5 rounded-xl border border-border bg-card p-4 text-sm text-foreground" role="status">
           <p className="font-semibold">{catalogStatusLabel(dataset.catalog_status)}</p>
           {dataset.status_reason ? <p className="mt-1 text-muted-foreground">{dataset.status_reason}</p> : null}
           {dataset.status_until ? (
@@ -195,14 +197,14 @@ export function DatasetPage({
             {toChicagoTitleCase(dataset.difficulty)}
           </Badge>
         </div>
-        <h1 className="font-heading text-3xl font-bold tracking-tight text-balance text-foreground sm:text-4xl">
+        <h1 className="font-heading text-[2.5rem] font-bold leading-tight tracking-tight text-balance text-foreground">
           {dataset.name}
         </h1>
         <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">
           {dataset.description}
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href="#getting-started" className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
+          <a href="#getting-started" className={cn(buttonVariants({ variant: showPrimaryAction ? "primary" : "outline", size: "lg" }), "w-full sm:w-auto")}>
             {datasetGuideCopy.startGuideLabel} <ArrowDown aria-hidden="true" />
           </a>
           <a
@@ -241,7 +243,7 @@ export function DatasetPage({
         <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map(([label, value]) => (
             <div key={label} className="min-w-0">
-              <dt className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
+              <dt className="font-heading text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
                 {label}
               </dt>
               <dd className="mt-1.5 text-sm font-medium break-words text-foreground">{value}</dd>
@@ -266,7 +268,7 @@ export function DatasetPage({
       <section id="getting-started" className="pt-10" aria-labelledby="guide-title">
         <div className="max-w-3xl">
           <p className="eyebrow">{datasetGuideCopy.beginnerGuideEyebrow}</p>
-          <h2 id="guide-title" className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
+          <h2 id="guide-title" className="mt-2 text-[2.5rem] font-bold leading-tight text-foreground">
             {datasetGuideCopy.guideTitle}
           </h2>
           <p className="mt-4 text-base leading-7 text-muted-foreground">{guide.overview}</p>
@@ -274,7 +276,7 @@ export function DatasetPage({
 
         <div className="mt-8 grid gap-5 lg:grid-cols-2">
           <article className="surface p-6">
-            <span className="grid size-9 place-items-center rounded-full bg-primary/15 font-bold text-link">
+            <span className="grid size-9 place-items-center rounded-full border border-border bg-card font-semibold text-link">
               1
             </span>
             <h3 className="mt-5 text-xl font-semibold text-foreground">
@@ -291,7 +293,7 @@ export function DatasetPage({
           </article>
 
           <article className="surface p-6">
-            <span className="grid size-9 place-items-center rounded-full bg-primary/15 font-bold text-link">
+            <span className="grid size-9 place-items-center rounded-full border border-border bg-card font-semibold text-link">
               2
             </span>
             <h3 className="mt-5 text-xl font-semibold text-foreground">
@@ -319,7 +321,7 @@ export function DatasetPage({
           <article className="surface overflow-hidden lg:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
               <div className="flex items-center gap-3">
-                <span className="grid size-9 place-items-center rounded-full bg-primary/15 font-bold text-link">
+                <span className="grid size-9 place-items-center rounded-full border border-border bg-card font-semibold text-link">
                   3
                 </span>
                 <div>
@@ -355,13 +357,13 @@ export function DatasetPage({
 
           <article className="surface p-6 lg:col-span-2">
             <div className="flex gap-4">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/15 font-bold text-link">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full border border-border bg-card font-semibold text-link">
                 4
               </span>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-link">
                   <Lightbulb className="size-5" aria-hidden="true" />
-                  <p className="text-xs font-bold tracking-wider uppercase">
+                  <p className="font-heading text-xs font-semibold tracking-[0.18em] uppercase">
                     {datasetGuideCopy.firstProjectEyebrow}
                   </p>
                 </div>
@@ -394,7 +396,7 @@ export function DatasetPage({
                 <li key={item.id}>
                   <Link
                     href={datasetPath(item.id)}
-                    className="block rounded-lg border border-border p-4 hover:border-primary/50"
+                    className="block rounded-lg border border-border p-4 hover:border-link"
                   >
                     <p className="font-semibold text-foreground">{item.name}</p>
                     <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">

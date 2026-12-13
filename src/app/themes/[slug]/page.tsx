@@ -51,7 +51,7 @@ export default async function ThemePage({
             {siteCopy.datasetsNavigationLabel}
           </Link>
         </nav>
-        <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">{theme}</h1>
+        <h1 className="font-heading text-[2.5rem] font-bold leading-tight text-foreground">{theme}</h1>
         <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">{copy.summary}</p>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">{copy.outcome}</p>
         <p className="mt-4">

@@ -14,7 +14,7 @@ function visiblePages(page: number, totalPages: number): Array<number | "ellipsi
 }
 
 const controlClass =
-  "inline-flex h-8 items-center justify-center rounded-[10px] border text-xs font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex h-8 items-center justify-center rounded-[var(--tf-radius-button)] border text-xs font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50";
 
 export function CatalogPagination({
   page,
@@ -43,7 +43,7 @@ export function CatalogPagination({
       <div className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 sm:w-auto sm:grid-cols-[auto_minmax(16rem,max-content)_auto] sm:justify-end">
         <button
           type="button"
-          className={cn(controlClass, "gap-1 border-input px-2.5 text-foreground hover:border-primary/60")}
+          className={cn(controlClass, "gap-1 border-input px-2.5 text-foreground hover:border-link")}
           disabled={page === 1}
           onClick={() => onPageChange(page - 1)}
         >
@@ -61,8 +61,8 @@ export function CatalogPagination({
                   controlClass,
                   "min-w-8 px-2",
                   item === page
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-input bg-card text-foreground hover:border-primary/60",
+                    ? "border-foreground bg-card font-bold text-foreground"
+                    : "border-input bg-card text-foreground hover:border-link",
                 )}
                 aria-current={item === page ? "page" : undefined}
                 aria-label={catalogCopy.pageLabel(item)}
@@ -75,7 +75,7 @@ export function CatalogPagination({
         </div>
         <button
           type="button"
-          className={cn(controlClass, "gap-1 border-input px-2.5 text-foreground hover:border-primary/60")}
+          className={cn(controlClass, "gap-1 border-input px-2.5 text-foreground hover:border-link")}
           disabled={page === totalPages}
           onClick={() => onPageChange(page + 1)}
         >

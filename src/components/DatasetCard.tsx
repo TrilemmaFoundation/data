@@ -28,8 +28,8 @@ export function DatasetCard({
     <Card
       data-catalog-card
       className={cn(
-        "group relative flex h-full flex-col border-border bg-card/90 transition duration-200 [--card-spacing:--spacing(3)] hover:border-primary/50 hover:bg-card",
-        featured && "border-primary/50",
+        "group relative flex h-full flex-col border-border bg-card/90 transition duration-200 [--card-spacing:--spacing(3)] hover:border-link hover:bg-card",
+        featured && "border-foreground",
       )}
     >
       <Link

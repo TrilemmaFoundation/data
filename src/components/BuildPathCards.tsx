@@ -27,23 +27,23 @@ export function BuildPathCards({ collections }: { collections: CollectionCardMod
           <article
             key={collection.id}
             data-collection-card
-            className="feature-surface group relative flex h-full flex-col p-5"
+            className="surface group relative flex h-full flex-col p-6"
           >
-            <h3 className="text-lg font-semibold text-balance text-feature-foreground">
+            <h3 className="text-lg font-semibold text-balance text-foreground">
               <Link
                 href={collectionPath(collection.id)}
-                className={cn(stretchedLinkClassName, "rounded-sm hover:text-[var(--tf-digital-amber)]")}
+                className={cn(stretchedLinkClassName, "rounded-sm hover:text-link")}
               >
                 {collection.title}
               </Link>
             </h3>
-            <p className="mt-2 flex-1 text-base leading-relaxed text-feature-foreground">
+            <p className="mt-2 flex-1 text-base leading-relaxed text-foreground">
               {collection.summary}
             </p>
-            <p className="mt-4 text-xs font-medium text-feature-foreground">
+            <p className="mt-4 text-xs font-medium text-foreground">
               {catalogCopy.datasetCount(collection.count)}
             </p>
-            <p className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[var(--tf-peach-glow)]">
+            <p className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-link">
               {catalogCopy.viewCollectionLabel} <ArrowRight className="size-4" aria-hidden="true" />
             </p>
           </article>

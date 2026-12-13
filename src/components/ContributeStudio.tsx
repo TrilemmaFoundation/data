@@ -82,7 +82,7 @@ export function ContributeStudio({
             </label>
             <select
               id="theme-guide"
-              className="h-11 min-w-0 max-w-full rounded-[10px] border border-input bg-background px-3 text-sm text-foreground"
+              className="h-11 min-w-0 max-w-full rounded-[var(--tf-radius-button)] border border-input bg-background px-3 text-sm text-foreground"
               value={selectedTheme}
               onChange={(event) => {
                 updateYaml((current) =>
@@ -102,7 +102,7 @@ export function ContributeStudio({
             </label>
             <select
               id="difficulty-guide"
-              className="h-11 min-w-0 max-w-full rounded-[10px] border border-input bg-background px-3 text-sm text-foreground"
+              className="h-11 min-w-0 max-w-full rounded-[var(--tf-radius-button)] border border-input bg-background px-3 text-sm text-foreground"
               value={selectedDifficulty}
               onChange={(event) => {
                 updateYaml((current) =>
@@ -131,7 +131,7 @@ export function ContributeStudio({
         {parsed.issues.length > 0 && (
           <div role="alert" aria-label={contributeCopy.errorsLabel}>
             <h2 className="text-sm font-semibold text-foreground">{contributeCopy.errorsLabel}</h2>
-            <ul className="mt-2 space-y-1 text-sm text-link">
+            <ul className="mt-2 space-y-1 text-sm text-[var(--tf-danger-text)]">
               {parsed.issues.map((issue) => (
                 <li key={`${issue.path}:${issue.message}`}>
                   <span className="font-mono text-xs text-muted-foreground">{issue.path}</span> {issue.message}
@@ -174,7 +174,7 @@ export function ContributeStudio({
         <h2 className="text-sm font-semibold text-foreground">{contributeCopy.previewLabel}</h2>
         {parsed.dataset && parsed.issues.length === 0 ? (
           <div className="mt-3">
-            <DatasetPage dataset={parsed.dataset} showValidationBadges={false} />
+            <DatasetPage dataset={parsed.dataset} showValidationBadges={false} showPrimaryAction={false} />
             <pre className="sr-only">{stringifyContributionYaml(parsed.dataset)}</pre>
           </div>
         ) : (

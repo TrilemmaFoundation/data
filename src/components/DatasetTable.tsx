@@ -60,7 +60,7 @@ function SortHeader({
     >
       <button
         type="button"
-        className="inline-flex min-h-8 items-center gap-1 rounded-sm text-left uppercase hover:text-foreground"
+        className="inline-flex min-h-8 items-center gap-1 rounded-sm text-left whitespace-nowrap uppercase hover:text-foreground"
         onClick={() => onSortChange(nextSort(column, sort))}
         aria-label={tableCopy.sortBy(label, sorted)}
       >

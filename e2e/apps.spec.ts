@@ -70,7 +70,7 @@ test("all six app cards fit in the desktop viewport at 100% zoom", async ({ page
   }
 });
 
-test("each app has its own rendered color and a working local mark on cards and details", async ({ page, request }) => {
+test("each app's partner accent stays inside its identity tile, and cards share one surface", async ({ page, request }) => {
   await page.goto("/apps");
   const cards = page.getByRole("article");
   const backgrounds = new Set<string>();
@@ -78,6 +78,10 @@ test("each app has its own rendered color and a working local mark on cards and 
 
   for (const [index, identity] of appIdentities.entries()) {
     const card = cards.nth(index);
+    const tileAccent = await card.locator(".app-mark").evaluate((element) =>
+      getComputedStyle(element).getPropertyValue("--app-accent").trim(),
+    );
+    expect(tileAccent, identity.slug).toBe(identity.accent);
     const style = await card.evaluate((element) => {
       const css = getComputedStyle(element);
       return {
@@ -87,8 +91,8 @@ test("each app has its own rendered color and a working local mark on cards and 
         edgeWidth: parseFloat(css.borderLeftWidth),
       };
     });
-    expect(style.accent, identity.slug).toBe(identity.accent);
-    expect(style.edgeWidth, identity.slug).toBeGreaterThanOrEqual(3);
+    expect(style.accent, identity.slug).toBe("");
+    expect(style.edgeWidth, identity.slug).toBe(1);
     backgrounds.add(style.background);
     edges.add(style.edge);
 
@@ -104,14 +108,15 @@ test("each app has its own rendered color and a working local mark on cards and 
       await expect(card.locator("img")).toHaveCount(0);
     }
   }
-  expect(backgrounds.size).toBe(6);
-  expect(edges.size).toBe(6);
+  expect(backgrounds.size).toBe(1);
+  expect(edges.size).toBe(1);
 
   for (const identity of appIdentities) {
     await page.goto(`/apps/${identity.slug}`);
     const header = page.locator(".app-detail-header");
     await expect(header.getByRole("heading", { level: 1, name: identity.name })).toBeVisible();
-    expect(await header.evaluate((element) => getComputedStyle(element).getPropertyValue("--app-accent").trim())).toBe(identity.accent);
+    expect(await header.locator(".app-mark").evaluate((element) => getComputedStyle(element).getPropertyValue("--app-accent").trim())).toBe(identity.accent);
+    expect(await header.evaluate((element) => getComputedStyle(element).getPropertyValue("--app-accent").trim())).toBe("");
     if ("image" in identity) {
       const logo = header.locator(`img[src="${identity.image}"]`);
       await expect(logo).toBeVisible();

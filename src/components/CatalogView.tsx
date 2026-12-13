@@ -187,7 +187,7 @@ export function CatalogView({
                 {facetCount > 0 && (
                   <span
                     aria-hidden="true"
-                    className="rounded-full bg-primary px-1.5 py-0.5 text-xs font-bold text-primary-foreground"
+                    className="rounded-full border border-border bg-card px-1.5 py-0.5 text-xs font-semibold text-foreground"
                   >
                     {facetCount}
                   </span>
@@ -206,7 +206,7 @@ export function CatalogView({
                   key={chip.key}
                   type="button"
                   onClick={() => onFiltersChange(chip.next)}
-                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border border-input bg-card/80 px-3 text-left text-xs font-medium break-all whitespace-normal text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
+                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border border-input bg-card/80 px-3 text-left text-xs font-medium break-all whitespace-normal text-muted-foreground transition-colors hover:border-link hover:text-foreground"
                   aria-label={catalogCopy.removeFilter(chip.label)}
                 >
                   {chip.label} <X className="size-3.5 shrink-0" aria-hidden="true" />
@@ -258,7 +258,7 @@ export function CatalogView({
         id="catalog-filter-dialog"
         aria-labelledby="filter-dialog-title"
         aria-describedby="filter-dialog-description"
-        className="fixed inset-y-0 right-0 left-auto z-[60] m-0 h-dvh max-h-none w-[min(92vw,28rem)] max-w-none border-0 border-l border-border bg-background p-0 text-foreground shadow-[0_4px_4px_rgba(10,10,20,0.65)] backdrop:bg-brand-navy/60 backdrop:backdrop-blur-sm"
+        className="fixed inset-y-0 right-0 left-auto z-[60] m-0 h-dvh max-h-none w-[min(92vw,28rem)] max-w-none border-0 border-l border-border bg-background p-0 text-foreground backdrop:bg-[color-mix(in_srgb,var(--tf-ink)_60%,transparent)]"
         onClose={() => {
           setFiltersOpen(false);
           restoreFilterTriggerFocus();
@@ -272,7 +272,7 @@ export function CatalogView({
             </div>
             <button
               type="button"
-              className="grid size-11 place-items-center rounded-[10px] text-muted-foreground hover:bg-accent/10 hover:text-foreground"
+              className="grid size-11 place-items-center rounded-[var(--tf-radius-button)] text-muted-foreground hover:bg-accent/10 hover:text-foreground"
               aria-label={catalogCopy.closeFiltersLabel}
               onClick={() => filterDialogRef.current?.close()}
             >

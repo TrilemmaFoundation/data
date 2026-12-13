@@ -33,7 +33,7 @@ function FilterCheckbox({
   onCheckedChange: (checked: boolean) => void;
 }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] px-2 text-sm text-muted-foreground transition-colors hover:bg-accent/10 hover:text-foreground">
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-[var(--tf-radius-button)] px-2 text-sm text-muted-foreground transition-colors hover:bg-accent/10 hover:text-foreground">
       <Checkbox checked={checked} onCheckedChange={(value) => onCheckedChange(value === true)} />
       <span>{label}</span>
     </label>
@@ -72,7 +72,7 @@ function FilterSelect({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className={cn(
-          "h-11 w-full min-w-0 rounded-[10px] border border-input bg-background text-sm font-medium text-foreground shadow-[0_4px_4px_rgba(10,10,20,0.3)]",
+          "h-11 w-full min-w-0 rounded-[var(--tf-radius-button)] border border-input bg-background text-sm font-medium text-foreground",
           compact ? "mt-0 px-2" : "mt-1.5 px-3",
         )}
       >
