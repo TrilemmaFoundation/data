@@ -84,7 +84,7 @@ test('contribution labels stay directly above their controls when the form reflo
 
 
 test('one shared header renders and offsets track its actual height', async ({ page }) => {
-  for (const width of [320, 390, 768, 1023, 1024, 1280, 1536]) {
+  for (const width of [320, 390, 768, 1023, 1024, 1279, 1280, 1536]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
     const header = page.locator('header.foundation-header');
@@ -94,8 +94,10 @@ test('one shared header renders and offsets track its actual height', async ({ p
     await expect(header.locator('nav[aria-label="Primary"]')).toHaveCount(1);
     await expect(header.getByRole('link', { name: /^(Tournaments|Playbook|Catalog|Mentorship|Manifesto|Projects)$/ })).toHaveCount(0);
     const menu = page.getByRole('button', { name: 'Open Menu', exact: true });
-    if (width < 1024) await expect(menu).toBeVisible();
-    else await expect(menu).toBeHidden();
+    await expect(header).toHaveAttribute('data-row', /^(desktop|menu)$/);
+    const desktopRow = (await header.getAttribute('data-row')) === 'desktop';
+    if (desktopRow) await expect(menu).toBeHidden();
+    else await expect(menu).toBeVisible();
     const box = await header.boundingBox();
     const logoBox = await logo.boundingBox();
     await expect(logo).toHaveAttribute('href', 'https://www.trilemma.foundation/');
@@ -106,11 +108,38 @@ test('one shared header renders and offsets track its actual height', async ({ p
     expect(logoBox!.width).toBeGreaterThanOrEqual(44);
     expect(logoBox!.height).toBeGreaterThanOrEqual(44);
     expect(logoBox!.x + logoBox!.width / 2).toBeCloseTo(box!.x + box!.width / 2, 0);
-    expect(box!.height).toBeLessThan(width >= 1024 ? 65 : 120);
+    expect(box!.height).toBeLessThan(desktopRow ? 65 : 120);
     await expect.poll(() => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--foundation-shell-height')))).toBeCloseTo(box!.height, 0);
     for (const link of await header.locator('a:visible').all()) await expect(link).toBeInViewport({ ratio: 1 });
   }
 });
+
+for (const [width, textScale, row] of [
+  [1024, 100, 'menu'],
+  [1279, 100, 'menu'],
+  [1280, 100, 'desktop'],
+  [1280, 125, 'menu'],
+  [1536, 125, 'desktop'],
+] as const) {
+  test(`header row at ${width}px with ${textScale}% text is ${row}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    await page.evaluate((scale) => {
+      document.documentElement.style.fontSize = `${scale}%`;
+    }, textScale);
+    const header = page.locator('header.foundation-header');
+    await expect(header).toHaveAttribute('data-row', row);
+    const primary = header.getByRole('navigation', { name: 'Primary', exact: true });
+    const menu = page.getByRole('button', { name: 'Open Menu', exact: true });
+    if (row === 'desktop') {
+      await expect(primary).toBeVisible();
+      await expect(menu).toBeHidden();
+    } else {
+      await expect(primary).toBeHidden();
+      await expect(menu).toBeVisible();
+    }
+  });
+}
 
 test('narrow header keeps the site name, logo, and menu button in view', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
@@ -162,7 +191,7 @@ test('mobile menu traps focus and Escape returns focus to Open Menu at 390px', a
 });
 
 test('centered Foundation link and header routes remain usable with 200% header text', async ({ page }) => {
-  for (const width of [320, 1024, 1536]) {
+  for (const width of [320, 1024, 1279, 1280, 1536]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/apps');
     await page.addStyleTag({ content: '.foundation-header a { font-size: 28px !important; }' });
