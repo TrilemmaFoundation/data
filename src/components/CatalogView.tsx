@@ -209,7 +209,7 @@ export function CatalogView({
                   key={chip.key}
                   type="button"
                   onClick={() => onFiltersChange(chip.next)}
-                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 text-left text-xs font-medium break-all whitespace-normal text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
+                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border border-input bg-card/80 px-3 text-left text-xs font-medium break-all whitespace-normal text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
                   aria-label={catalogCopy.removeFilter(chip.label)}
                 >
                   {chip.label} <X className="size-3.5 shrink-0" aria-hidden="true" />
