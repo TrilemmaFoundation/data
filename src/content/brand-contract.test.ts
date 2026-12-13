@@ -22,6 +22,26 @@ describe("brand contract", () => {
     expect(tokens).toContain("--tf-action-primary-hover-foreground: var(--tf-indigo)");
   });
 
+  it("preloads the contract body and heading fonts and loads no Roboto", () => {
+    const layout = readFileSync(join(root, "src/app/layout.tsx"), "utf8");
+    const preloadFor = (file: string) => {
+      const href = layout.indexOf(`/foundation/fonts/${file}`);
+      const start = layout.lastIndexOf("<link", href);
+      const end = layout.indexOf("/>", href);
+      return href < 0 || start < 0 || end < 0 ? "" : layout.slice(start, end + 2);
+    };
+    for (const file of ["poppins-latin-700-normal.woff2", "inter-latin-400-normal.woff2"]) {
+      const link = preloadFor(file);
+      expect(link).toContain('rel="preload"');
+      expect(link).toContain('as="font"');
+      expect(link).toContain('type="font/woff2"');
+      expect(link).toContain('crossOrigin="anonymous"');
+    }
+    for (const file of ["src/app/layout.tsx", "src/app/globals.css", "package.json"]) {
+      expect(readFileSync(join(root, file), "utf8")).not.toMatch(/roboto/i);
+    }
+  });
+
   it("keeps the canonical Foundation logo", () => {
     const logo = readFileSync(join(root, "public/foundation/logos/trilemma-foundation-logo-white.png"));
     expect(createHash("sha256").update(logo).digest("hex")).toBe(
