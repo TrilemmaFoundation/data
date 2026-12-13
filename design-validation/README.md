@@ -28,14 +28,14 @@ required. Playbook's browser suite is also part of its CI workflow.
 
 | Element | Verified treatment |
 | --- | --- |
-| Content / text | Ghost white `#F1F1F9` / ink `#0A0A14` |
-| Feature panels | Navy `#1E1E44` / ghost-white text |
-| Primary button | Periwinkle `#8E8ECD` / navy; azure `#5858C8` / ghost white on hover |
-| Secondary button | Peach / navy; amber / navy on hover |
-| Focus | Azure on light content; amber on navy features |
-| Typography | Roboto interface and prose; monospace code |
-| Shape | 10px controls, 16px cards; 44px minimum controls |
-| Navigation | Centered Foundation mark and grouped site links; local Data/Playbook row |
+| Content / text | Paper `#F6F5F0` / ink `#101521`; white cards |
+| Feature panels | Navy `#1E1E44` / paper text (legacy styling, pending the page restyle) |
+| Primary button | Gold `#E3B656` / indigo `#1501A6`; gold-hover `#D4A645` on hover |
+| Secondary button | Transparent with a 1px ink outline; tint on hover |
+| Focus | Blue `#3C57F6` on light content; gold on the dark footer |
+| Typography | Poppins headings and Inter body (contract fonts); monospace code |
+| Shape | 8px controls, 14px cards; 44px minimum controls |
+| Navigation | Dark Trilemma Foundation logo centered in the header and grouped site links; local Data/Playbook row |
 | Reading | Light content, consistent heading rhythm, independently scrollable code |
 
 The primary hover pair measures approximately **5.13:1**, correcting the previous
