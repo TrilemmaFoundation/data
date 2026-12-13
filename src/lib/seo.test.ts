@@ -72,7 +72,7 @@ describe("SEO helpers", () => {
     expect(metadata.twitter).toMatchObject({
       card: "summary_large_image",
       title: contributeCopy.title,
-      images: [{ url: "/foundation/logos/trilemma-foundation-logo-white.png", alt: "Trilemma Foundation" }],
+      images: [{ url: "/foundation-white.webp", alt: "Trilemma Foundation" }],
     });
   });
 

@@ -623,21 +623,3 @@ for (const width of [320, 390, 768, 1023, 1024, 1280, 1536]) {
     await expect(search).toBeInViewport({ ratio: 1 });
   });
 }
-
-test("the catalog header does not reflow when the page summary clears at 1024px", async ({ page }) => {
-  await page.setViewportSize({ width: 1024, height: 900 });
-  await page.goto("/");
-  // Text metrics vary by platform and font loading. A few percent wider title must not
-  // decide whether the results count wraps, or the page below it jumps.
-  await page.addStyleTag({ content: "#catalog-hero-title { letter-spacing: 0.5px; }" });
-  await expect(
-    page.getByText(catalogCopy.pageSummary(1, CATALOG_PAGES, 1, Math.min(CATALOG_PAGE_SIZE, DATASET_COUNT))),
-  ).toBeVisible();
-  const search = page.getByLabel(catalogCopy.searchLabel);
-  const before = (await search.boundingBox())!;
-  await search.fill("zzzz-no-dataset");
-  await expect(page).toHaveURL(/q=zzzz-no-dataset/);
-  await expect(page.locator("#results-title")).toHaveText(catalogCopy.resultCount(0));
-  const after = (await search.boundingBox())!;
-  expect(Math.abs(after.y - before.y)).toBeLessThan(2);
-});

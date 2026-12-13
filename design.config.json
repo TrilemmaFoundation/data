@@ -1,5 +1,4 @@
 {
   "canonical": false,
-  "hostStyles": ["src/app/globals.css"],
-  "brandAllow": ["src/content/app-visuals.ts"]
+  "hostStyles": ["src/app/globals.css"]
 }

@@ -65,15 +65,13 @@ brand. The main website is the canonical visual reference. The versioned
 [design contract](src/design/README.md) records its source revision, tokens,
 interaction rules, and checksums.
 
-- Paper `#F6F5F0` reading and catalog surfaces with white cards and a dark ink footer
-- Ink `#101521` text; one gold `#E3B656` primary action per view with indigo `#1501A6` text;
-  secondary buttons are ink outlines
-- Blue `#3C57F6` links, labels, and light-surface focus; gold focus on the dark footer
-- Poppins headings and Inter body (contract fonts, preloaded), 8px controls, 14px cards, and
-  44px minimum interactive targets
+- Ghost-white `#F1F1F9` reading and catalog surfaces with navy `#1E1E44` feature areas
+- Ink `#0A0A14` text, periwinkle `#8E8ECD` primary actions, and peach `#FFC999` secondary actions
+- Azure `#5858C8` links and light-surface focus; amber `#FF9940` dark-surface focus
+- Roboto typography, 10px controls, 16px cards, and 44px minimum interactive targets
 
 Data keeps its local Datasets, Apps, Build Paths, and Contribute navigation, with
-the Trilemma Foundation logo centered in the header and linked to the main website.
+the Foundation symbol centered in the header and linked to the main website.
 Sticky offsets track the header's actual height. The shared Foundation footer
 remains. Run `npm run check:design` when updating the vendored contract.
 
