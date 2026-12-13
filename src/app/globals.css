@@ -96,7 +96,7 @@
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
   ::selection {
-    background: rgb(255 153 64 / 0.35);
+    background: color-mix(in srgb, var(--tf-gold) 35%, transparent);
   }
 }
 
