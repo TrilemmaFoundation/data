@@ -107,7 +107,7 @@ export function CatalogView({
               {catalogCopy.heroTitle}
             </h1>
           </section>
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 lg:flex-col lg:items-end">
             <p className="sr-only">{catalogCopy.catalogEyebrow}</p>
             <h2
               id="results-title"
@@ -121,17 +121,14 @@ export function CatalogView({
               {catalogCopy.resultStatus(results.length)}
             </p>
             {paginated.totalPages > 1 && (
-              <>
-                <span className="hidden text-muted-foreground lg:inline" aria-hidden="true">·</span>
-                <span className="hidden text-xs whitespace-nowrap text-muted-foreground lg:inline">
-                  {catalogCopy.pageSummary(
-                    paginated.page,
-                    paginated.totalPages,
-                    paginated.start,
-                    paginated.end,
-                  )}
-                </span>
-              </>
+              <span className="hidden text-xs whitespace-nowrap text-muted-foreground lg:block">
+                {catalogCopy.pageSummary(
+                  paginated.page,
+                  paginated.totalPages,
+                  paginated.start,
+                  paginated.end,
+                )}
+              </span>
             )}
           </div>
         </div>
