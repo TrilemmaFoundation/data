@@ -103,7 +103,7 @@ export function DiscoveryView({
         state.page,
         vocabulary,
       ).paginated.page;
-      if (searchRef.current) {
+      if (searchRef.current && searchRef.current.value.trim() !== state.filters.query) {
         searchRef.current.value = state.filters.query;
       }
       if (!isCanonicalPage(state.params, canonicalPage)) {
@@ -113,26 +113,38 @@ export function DiscoveryView({
       locationSearchRef.current = nextSearch;
       setLocationSearch(nextSearch);
     };
+    const history = window.history;
+    const previousScrollRestoration = history.scrollRestoration;
+    history.scrollRestoration = "manual";
     applyLocation();
     const onPopState = () => applyLocation();
     window.addEventListener("popstate", onPopState);
-    const history = window.history;
-    history.scrollRestoration = "manual";
-    const pushState = history.pushState.bind(history);
-    history.pushState = (...args: Parameters<History["pushState"]>) => {
-      pushState(...args);
-      applyLocation();
+
+    // Next's router wraps pushState as well, and in the first load it wraps ours after
+    // we install. Restore ours only while it is still outermost; otherwise leave it in
+    // place as a pass-through so that we never drop the router's wrapper.
+    let mounted = true;
+    const previousPushState = history.pushState;
+    const pushStateWithAdoption: History["pushState"] = (...args) => {
+      previousPushState.apply(history, args);
+      if (mounted) applyLocation();
     };
+    history.pushState = pushStateWithAdoption;
     return () => {
+      mounted = false;
       window.removeEventListener("popstate", onPopState);
-      history.pushState = pushState;
+      if (history.pushState === pushStateWithAdoption) history.pushState = previousPushState;
+      history.scrollRestoration = previousScrollRestoration;
     };
   }, [datasets, filterOptions, pathname, updateState, vocabulary]);
 
   const handleChange = useCallback(
     (next: Filters) => {
       const synchronized = reconcileFilterChange(filters, next, filtersRef.current);
-      if (searchRef.current) searchRef.current.value = synchronized.query;
+      // Keep the raw input text (for example a trailing space) unless the trimmed query changed.
+      if (searchRef.current && searchRef.current.value.trim() !== synchronized.query) {
+        searchRef.current.value = synchronized.query;
+      }
       updateState(synchronized, sortRef.current);
     },
     [filters, updateState],

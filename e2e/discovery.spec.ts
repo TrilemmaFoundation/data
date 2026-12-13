@@ -96,7 +96,7 @@ test("search replaces the URL once per edit", async ({ page }) => {
   await expect(page.getByLabel(catalogCopy.searchLabel)).toHaveValue("earthquake");
 });
 
-test("rapid controls preserve filters selected during pending URL navigation", async ({ page }) => {
+test("rapid controls keep every selected filter in the URL", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
 
@@ -114,15 +114,14 @@ test("rapid controls preserve filters selected during pending URL navigation", a
   ).toBeVisible();
 });
 
-test("a search keystroke in the same task as pending control changes keeps every filter in the URL", async ({ page }) => {
+test("same-task control changes and a search keystroke are all written to the URL synchronously", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   await page.waitForLoadState("networkidle");
 
   // Dispatch both control changes and the keystroke in one task, before React
-  // re-renders, so each write must compose with the writes that came before it.
-  await page.evaluate(() => {
-    (window as unknown as { __documentMarker?: boolean }).__documentMarker = true;
+  // re-renders. Each write must already include every earlier write when the task ends.
+  const searchAfterTask = await page.evaluate(() => {
     const setSelectValue = (id: string, value: string) => {
       const select = document.getElementById(id) as HTMLSelectElement;
       Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")!.set!.call(select, value);
@@ -133,16 +132,141 @@ test("a search keystroke in the same task as pending control changes keeps every
     const search = document.getElementById("dataset-search") as HTMLInputElement;
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(search, "vulnerability");
     search.dispatchEvent(new Event("input", { bubbles: true }));
+    return location.search;
   });
 
-  await page.waitForTimeout(1_000);
+  const params = new URLSearchParams(searchAfterTask);
+  expect(params.get("q")).toBe("vulnerability");
+  expect(params.get("theme")).toBe("Technology & Cybersecurity");
+  expect(params.get("difficulty")).toBe("beginner");
   await expect(page).toHaveURL((url) =>
     url.searchParams.get("q") === "vulnerability" &&
     url.searchParams.get("theme") === "Technology & Cybersecurity" &&
     url.searchParams.get("difficulty") === "beginner",
   );
-  // Control changes update the URL in place; they must not reload the document.
-  expect(await page.evaluate(() => (window as unknown as { __documentMarker?: boolean }).__documentMarker)).toBe(true);
+});
+
+test("a trailing space in the search survives a control change", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const search = page.getByLabel(catalogCopy.searchLabel);
+
+  await search.fill("world ");
+  await page.locator("#desktop-dataset-theme").selectOption("Technology & Cybersecurity");
+  await expect(page).toHaveURL((url) => url.searchParams.get("theme") === "Technology & Cybersecurity");
+  await expect(search).toHaveValue("world ");
+});
+
+test("leaving the catalog restores the browser's scroll restoration mode", async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as unknown as { __initialScrollRestoration?: string }).__initialScrollRestoration =
+      history.scrollRestoration;
+  });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  await page.getByRole("link", { name: "AEMET Spain CAP Warnings" }).click();
+  await expect(page).toHaveURL(/\/datasets\/aemet-cap-warnings\/?$/);
+  expect(await page.evaluate(() => history.scrollRestoration)).toBe(
+    await page.evaluate(() => (window as unknown as { __initialScrollRestoration?: string }).__initialScrollRestoration),
+  );
+});
+
+test("an external pushState to the catalog updates the controls", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  await page.evaluate(() => history.pushState(history.state, "", "/?theme=Technology%20%26%20Cybersecurity&difficulty=beginner"));
+  await expect(page.locator("#desktop-dataset-theme")).toHaveValue("Technology & Cybersecurity");
+  await expect(page.locator("#desktop-dataset-difficulty")).toHaveValue("beginner");
+  await expect(page).toHaveURL((url) => url.searchParams.get("theme") === "Technology & Cybersecurity");
+});
+
+test("leaving the catalog for a dataset keeps Next links and Back working", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  await page.locator("#desktop-dataset-theme").selectOption("Technology & Cybersecurity");
+  await expect(page).toHaveURL((url) => url.searchParams.get("theme") === "Technology & Cybersecurity");
+
+  await page.getByRole("link", { name: "CISA Known Exploited Vulnerabilities Catalog" }).click();
+  await expect(page).toHaveURL(/\/datasets\/cisa-known-exploited-vulnerabilities\/?$/);
+
+  await page.goBack();
+  await expect(page).toHaveURL((url) => url.searchParams.get("theme") === "Technology & Cybersecurity");
+  await expect(page.locator("#desktop-dataset-theme")).toHaveValue("Technology & Cybersecurity");
+
+  await page.getByRole("link", { name: "CISA Known Exploited Vulnerabilities Catalog" }).click();
+  await expect(page).toHaveURL(/\/datasets\/cisa-known-exploited-vulnerabilities\/?$/);
+});
+
+test("catalog controls keep the history stack unchanged and pagination adds one entry", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const pagination = page.getByRole("navigation", { name: catalogCopy.paginationLabel });
+  const historyLength = () => page.evaluate(() => history.length);
+
+  const start = await historyLength();
+  await pagination.getByRole("button", { name: catalogCopy.pageLabel(2), exact: true }).click();
+  await expect(page).toHaveURL(/page=2/);
+  expect(await historyLength()).toBe(start + 1);
+
+  const afterPage = await historyLength();
+  await page.getByLabel(catalogCopy.searchLabel).fill("earth");
+  await expect(page).toHaveURL(/q=earth/);
+  await page.locator("#desktop-dataset-theme").selectOption("Technology & Cybersecurity");
+  await expect(page).toHaveURL((url) => url.searchParams.get("theme") === "Technology & Cybersecurity");
+  await page.getByRole("button", { name: tableCopy.sortBy("Dataset", false) }).click();
+  await expect(page).toHaveURL((url) => url.searchParams.get("sort") === "name");
+  expect(await historyLength()).toBe(afterPage);
+});
+
+test("a deep link restores every control, and Back and Forward restore each page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(
+    "/?q=data&theme=Markets%20%26%20Economics&access=api&difficulty=beginner&apiKey=false&sort=name&order=desc&page=2",
+  );
+  const pagination = page.getByRole("navigation", { name: catalogCopy.paginationLabel });
+  const expectRestoredControls = async () => {
+    await expect(page.getByLabel(catalogCopy.searchLabel)).toHaveValue("data");
+    await expect(page.locator("#desktop-dataset-theme")).toHaveValue("Markets & Economics");
+    await expect(page.locator("#desktop-dataset-access")).toHaveValue("api");
+    await expect(page.locator("#desktop-dataset-difficulty")).toHaveValue("beginner");
+    await expect(page.locator("#desktop-dataset-api-key")).toHaveValue("false");
+    await expect(page).toHaveURL((url) =>
+      url.searchParams.get("sort") === "name" && url.searchParams.get("order") === "desc",
+    );
+  };
+
+  await expectRestoredControls();
+  await expect(pagination.getByRole("button", { name: catalogCopy.pageLabel(2), exact: true })).toHaveAttribute("aria-current", "page");
+
+  await pagination.getByRole("button", { name: catalogCopy.previousPageLabel }).click();
+  await expect(page).not.toHaveURL(/page=/);
+  await page.goBack();
+  await expect(page).toHaveURL(/page=2/);
+  await expectRestoredControls();
+  await expect(pagination.getByRole("button", { name: catalogCopy.pageLabel(2), exact: true })).toHaveAttribute("aria-current", "page");
+
+  await page.goForward();
+  await expect(page).not.toHaveURL(/page=/);
+  await expect(pagination.getByRole("button", { name: catalogCopy.pageLabel(1), exact: true })).toHaveAttribute("aria-current", "page");
+});
+
+test("catalog summary text does not overflow at 320px with 200% text", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/?page=2");
+  await page.waitForLoadState("networkidle");
+  // Double every element's computed font size once, so the scale does not compound.
+  await page.evaluate(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>("body, body *"));
+    const sizes = elements.map((element) => parseFloat(getComputedStyle(element).fontSize));
+    elements.forEach((element, index) => {
+      element.style.setProperty("font-size", `${sizes[index]! * 2}px`, "important");
+    });
+  });
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
 });
 
 test("the hero title leads into build paths without a jump CTA", async ({ page }) => {

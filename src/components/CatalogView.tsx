@@ -112,7 +112,7 @@ export function CatalogView({
               id="results-title"
               ref={resultsTitleRef}
               tabIndex={-1}
-              className="rounded-sm text-sm font-semibold whitespace-nowrap text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+              className="rounded-sm font-heading text-base font-semibold whitespace-nowrap text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
               {catalogCopy.resultCount(results.length)}
             </h2>
@@ -120,7 +120,7 @@ export function CatalogView({
               {catalogCopy.resultStatus(results.length)}
             </p>
             {paginated.totalPages > 1 && (
-              <span className="text-xs whitespace-nowrap text-muted-foreground">
+              <span className="text-sm text-muted-foreground">
                 {catalogCopy.pageSummary(
                   paginated.page,
                   paginated.totalPages,
@@ -204,7 +204,7 @@ export function CatalogView({
                   key={chip.key}
                   type="button"
                   onClick={() => onFiltersChange(chip.next)}
-                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border border-input bg-card/80 px-3 text-left text-xs font-medium break-all whitespace-normal text-muted-foreground transition-colors hover:border-link hover:text-foreground"
+                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border border-input bg-card/80 px-3 text-left text-sm font-normal break-all whitespace-normal text-muted-foreground transition-colors hover:border-link hover:text-foreground"
                   aria-label={catalogCopy.removeFilter(chip.label)}
                 >
                   {chip.label} <X className="size-3.5 shrink-0" aria-hidden="true" />
