@@ -61,7 +61,7 @@ test('catalog and contribution fields use the accessible input boundary token', 
   for (const path of ['/', '/contribute']) {
     await page.goto(path);
     for (const field of await page.locator('input[type="search"], select, textarea').all()) {
-      await expect(field).toHaveCSS('border-color', 'rgb(88, 88, 200)');
+      await expect(field).toHaveCSS('border-color', 'rgb(87, 96, 117)');
     }
   }
 });
@@ -99,7 +99,7 @@ test('one shared header renders and offsets track its actual height', async ({ p
     const box = await header.boundingBox();
     const logoBox = await logo.boundingBox();
     await expect(logo).toHaveAttribute('href', 'https://www.trilemma.foundation/');
-    await expect(logo.locator('img')).toHaveAttribute('src', '/foundation/symbol.svg');
+    await expect(logo.locator('img')).toHaveAttribute('src', '/foundation/logos/trilemma-foundation-logo-dark.png');
     await expect(logo.locator('img')).toHaveAttribute('alt', '');
     await expect.poll(() => logo.locator('img').evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     expect(box!.y).toBe(0);
