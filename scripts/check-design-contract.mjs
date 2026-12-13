@@ -164,7 +164,38 @@ function stylesheetImports(source) {
   return imports;
 }
 
-/** Host global CSS must import tokens.css before chrome.css. */
+/**
+ * The @import rules a browser honours in a stylesheet: top-level imports in the prelude. Only
+ * @charset and statement @layer may precede them. An import after a style rule, inside a block,
+ * in a string or in a comment does not count, so it is not returned. Basenames, in order.
+ */
+function cssPreludeImports(source) {
+  // Comments become spaces; strings stay whole so a "/*" inside one cannot open a comment.
+  const masked = source.replace(
+    /\/\*[\s\S]*?\*\/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'/g,
+    (token) => (token.startsWith("/*") ? token.replace(/[^\n]/g, " ") : token),
+  );
+  const statement =
+    /\s*(?:@charset\s+"[^"\r\n]+"\s*;|@layer\b[^;{}]+;|@import\s*(?:"([^"\r\n]+)"|'([^'\r\n]+)'|url\(\s*(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^"'()\s;]+))\s*\))[^;{}]*;)/iy;
+  const names = [];
+  let position = 0;
+  for (;;) {
+    statement.lastIndex = position;
+    const match = statement.exec(masked);
+    if (!match) break;
+    const path = match.slice(1).find((value) => value !== undefined);
+    if (path !== undefined) {
+      names.push(path.split(/[?#]/, 1)[0].split("/").at(-1));
+    }
+    position = statement.lastIndex;
+  }
+  return names;
+}
+
+/**
+ * Host global CSS must import tokens.css before chrome.css. CSS hosts count only top-level
+ * @import rules in the prelude, which is what browsers apply. Other hosts keep the module scan.
+ */
 function checkHostStyles(root) {
   const config = readConfig(root);
   assert.ok(
@@ -172,8 +203,10 @@ function checkHostStyles(root) {
     `${CONFIG}: name the host's global CSS file(s) in hostStyles`,
   );
   for (const file of config.hostStyles) {
-    const css = readFileSync(resolve(root, file), "utf8");
-    const imports = stylesheetImports(css);
+    const source = readFileSync(resolve(root, file), "utf8");
+    const imports = file.endsWith(".css")
+      ? cssPreludeImports(source)
+      : stylesheetImports(source);
     const tokens = imports.indexOf("tokens.css");
     const chrome = imports.indexOf("chrome.css");
     assert.ok(tokens !== -1, `${file}: must import tokens.css`);
