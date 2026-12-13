@@ -98,12 +98,12 @@ export function DatasetTable({
     <Table className="table-fixed">
       <TableCaption className="sr-only">{tableCopy.caption}</TableCaption>
       <colgroup>
-        <col style={{ width: "38%" }} />
+        <col style={{ width: "34%" }} />
         <col style={{ width: "14%" }} />
         <col style={{ width: "14%" }} />
         <col style={{ width: "14%" }} />
-        <col style={{ width: "10%" }} />
-        <col style={{ width: "10%" }} />
+        <col style={{ width: "12%" }} />
+        <col style={{ width: "12%" }} />
       </colgroup>
       <TableHeader>
         <TableRow className="hover:bg-transparent">
