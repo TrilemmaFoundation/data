@@ -4,18 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-[var(--tf-radius-button)] border bg-clip-padding text-base font-bold whitespace-normal text-center shadow-[0_4px_4px_0_#0a0a14] transition-[background-color,color,box-shadow,transform] duration-150 outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/35 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center rounded-[var(--tf-radius-button)] border bg-clip-padding text-sm font-semibold whitespace-normal text-center transition-[background-color,color,transform] duration-150 outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/35 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        primary: "border-transparent bg-primary text-primary-foreground hover:bg-[var(--tf-action-primary-hover)] hover:text-[var(--tf-action-primary-hover-foreground)]",
-        secondary: "border-[var(--tf-action-secondary-border)] bg-secondary text-secondary-foreground hover:bg-[var(--tf-action-secondary-hover)]",
-        quiet: "border-transparent bg-transparent text-link shadow-none hover:bg-accent/15",
-        default: "border-transparent bg-primary text-primary-foreground hover:bg-[var(--tf-action-primary-hover)] hover:text-[var(--tf-action-primary-hover-foreground)]",
+        primary: "border-transparent bg-primary text-primary-foreground hover:bg-[var(--tf-accent-hover)]",
+        secondary: "border-current bg-secondary text-secondary-foreground hover:bg-[color-mix(in_srgb,currentColor_8%,transparent)]",
+        quiet: "border-transparent bg-transparent text-link hover:underline",
+        default: "border-transparent bg-primary text-primary-foreground hover:bg-[var(--tf-accent-hover)]",
         outline:
-          "border-[var(--tf-action-secondary-border)] bg-secondary text-secondary-foreground hover:bg-[var(--tf-action-secondary-hover)] aria-expanded:bg-muted aria-expanded:text-foreground",
+          "border-current bg-secondary text-secondary-foreground hover:bg-[color-mix(in_srgb,currentColor_8%,transparent)] aria-expanded:bg-muted aria-expanded:text-foreground",
         ghost:
-          "border-transparent bg-transparent text-muted-foreground shadow-none hover:bg-accent/10 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+          "border-transparent bg-transparent text-muted-foreground hover:bg-accent/10 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
       },
       size: {
         default: "min-h-11 gap-2 px-5 py-2",

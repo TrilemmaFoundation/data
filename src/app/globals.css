@@ -7,12 +7,11 @@
   --container-reading: var(--tf-width-reading);
   --container-content: var(--tf-width-content);
   --container-wide: var(--tf-width-wide);
-  --color-feature-foreground: var(--tf-on-dark);
-  --color-link: var(--tf-azure-bold);
+  --color-label: var(--tf-label);
+  --color-paper: var(--tf-paper);
+  --color-link: var(--tf-link);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand-navy: var(--brand-navy);
-  --color-brand-black: var(--brand-black);
   --font-sans: var(--tf-font-body);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--tf-font-display);
@@ -50,26 +49,21 @@
 
 :root {
   color-scheme: light;
-  --brand-navy: var(--tf-primary-navy);
-  --brand-black: var(--tf-ink-black);
-  --brand-orange: var(--tf-digital-amber);
-  --brand-blue: var(--tf-azure-bold);
-  --brand-white: var(--tf-ghost-white);
   --background: var(--tf-bg);
   --foreground: var(--tf-text);
   --card: var(--tf-surface);
-  --card-foreground: var(--tf-ink-black);
+  --card-foreground: var(--tf-text);
   --popover: var(--tf-surface);
-  --popover-foreground: var(--tf-ink-black);
+  --popover-foreground: var(--tf-text);
   --primary: var(--tf-accent);
   --primary-foreground: var(--tf-on-accent);
   --secondary: transparent;
   --secondary-foreground: var(--tf-text);
-  --muted: color-mix(in srgb, var(--tf-soft-periwinkle) 12%, var(--tf-ghost-white));
+  --muted: var(--tf-paper);
   --muted-foreground: var(--tf-text-muted);
-  --accent: var(--tf-soft-periwinkle);
-  --accent-foreground: var(--tf-primary-navy);
-  --destructive: var(--tf-destructive);
+  --accent: var(--tf-line-light);
+  --accent-foreground: var(--tf-text);
+  --destructive: var(--tf-danger);
   --border: var(--tf-border);
   --input: var(--tf-border-control);
   --ring: var(--tf-focus);
@@ -96,7 +90,7 @@
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
   ::selection {
-    background: color-mix(in srgb, var(--tf-gold) 35%, transparent);
+    background: color-mix(in srgb, var(--tf-blue) 20%, transparent);
   }
 }
 
@@ -106,11 +100,11 @@
   }
 
   .surface {
-    @apply rounded-xl border border-border bg-card shadow-[0_12px_32px_rgba(10,10,20,0.08)];
+    @apply rounded-xl border border-border bg-card;
   }
 
   .eyebrow {
-    @apply text-xs font-bold tracking-[0.2em] text-link uppercase;
+    @apply font-heading text-xs font-semibold tracking-[0.18em] text-label uppercase;
   }
 }
 
@@ -134,26 +128,25 @@
   h1, h2, h3 { font-weight: 700; }
   h4, h5, h6 { font-weight: 600; }
   h1, h2 { letter-spacing: -0.01em; }
-  h1, h2, h3, h4 { color: var(--tf-primary-navy); }
   :is(input, select, textarea) { color-scheme: light; }
   :is(section, h2, h3)[id] { scroll-margin-top: 1rem; }
 }
 
 @layer components {
-  .feature-surface { border: 1px solid var(--tf-soft-periwinkle); border-radius: var(--tf-radius-card); background: var(--tf-primary-navy); color: var(--tf-on-dark); box-shadow: 0 12px 32px rgba(10,10,20,.08); }
-  .feature-surface a:focus-visible { --tw-ring-color: var(--tf-focus-dark); --tw-ring-offset-color: var(--tf-primary-navy); }
-
-  .app-card, .app-detail-header {
-    --app-highlight: color-mix(in srgb, var(--app-accent) 55%, white 45%);
-    border: 1px solid color-mix(in srgb, var(--app-accent) 55%, white 45%);
-    border-left-width: 3px;
-    background: radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--app-accent) 15%, transparent), transparent 65%), color-mix(in srgb, var(--tf-primary-navy) 72%, var(--app-accent) 28%);
-    color: var(--tf-on-dark);
-    box-shadow: 0 12px 32px rgba(10,10,20,.1);
+  /* Partner accents (--app-accent) live only inside the identity tile. */
+  .app-card {
+    border: 1px solid var(--tf-border);
+    border-radius: var(--tf-radius-card);
+    background: var(--tf-surface);
+    color: var(--tf-text);
   }
-  .app-card { transition: border-color 150ms ease, box-shadow 150ms ease; }
-  .app-card:hover, .app-card:focus-within { border-color: var(--app-highlight); box-shadow: 0 16px 36px rgba(10,10,20,.16); }
-  .app-card h2, .app-detail-header h1 { color: var(--tf-on-dark); }
+  .app-card:hover, .app-card:focus-within { border-color: var(--tf-link); }
+  .app-detail-header {
+    border-radius: var(--tf-radius-card);
+    background: var(--tf-ink);
+    color: var(--tf-paper);
+  }
+  .app-detail-header h1 { color: var(--tf-paper); }
   .app-mark {
     display: inline-flex;
     overflow: hidden;
@@ -162,19 +155,23 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: .75rem;
-    background: rgba(255,255,255,.06);
-    color: var(--app-highlight);
-    font-weight: 700;
+    border-radius: var(--tf-radius-sm);
+    background: var(--app-accent);
+    color: var(--tf-ink);
+    font-family: var(--tf-font-display);
+    font-weight: 600;
   }
+  .app-mark-wordmark { width: auto; min-width: 2.5rem; padding: 0.25rem 0.5rem; background: var(--tf-ink); }
   .app-mark-titanskies img { transform: scale(1.8); }
   .app-detail-header .app-mark { width: 3rem; height: 3rem; font-size: 1.25rem; }
   .app-identity { flex-wrap: wrap; line-height: 1.15; }
   .app-identity-name { flex: none; max-width: 100%; }
-  .app-card .app-identity:hover, .app-detail-link { color: var(--app-highlight); }
-  .app-actions a { border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.06); color: var(--tf-on-dark); }
-  .app-actions .app-action-featured { border-color: var(--app-highlight); }
-  .app-actions a:hover { border-color: var(--app-highlight); background: rgba(255,255,255,.14); }
-  .app-card a:focus-visible, .app-detail-header a:focus-visible { --tw-ring-color: var(--tf-focus-dark); --tw-ring-offset-color: color-mix(in srgb, var(--tf-primary-navy) 72%, var(--app-accent) 28%); }
+  .app-card .app-identity:hover { color: var(--tf-link); }
+  .app-actions a {
+    border: 1px solid currentColor;
+    color: inherit;
+  }
+  .app-actions a:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+  .app-card a:focus-visible, .app-detail-header a:focus-visible { --tw-ring-color: var(--tf-focus); --tw-ring-offset-color: var(--tf-surface); }
+  .app-detail-header a:focus-visible { --tw-ring-color: var(--tf-periwinkle); --tw-ring-offset-color: var(--tf-ink); }
 }
