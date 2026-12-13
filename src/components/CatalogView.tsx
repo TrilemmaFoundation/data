@@ -98,16 +98,15 @@ export function CatalogView({
   return (
     <>
       <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-2 sm:px-6 sm:pt-8">
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-          <section aria-labelledby="catalog-hero-title" className="min-w-0">
-            <h1
-              id="catalog-hero-title"
-              className="font-heading text-3xl font-bold leading-tight tracking-tight text-balance text-foreground sm:text-4xl lg:whitespace-nowrap"
-            >
-              {catalogCopy.heroTitle}
-            </h1>
-          </section>
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 lg:flex-col lg:items-end">
+        <section aria-labelledby="catalog-hero-title" className="min-w-0">
+          <h1
+            id="catalog-hero-title"
+            className="font-heading text-[2.5rem] font-bold leading-tight tracking-tight text-balance text-foreground"
+          >
+            {catalogCopy.heroTitle}
+          </h1>
+        </section>
+        <div className="mt-2 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <p className="sr-only">{catalogCopy.catalogEyebrow}</p>
             <h2
               id="results-title"
@@ -121,7 +120,7 @@ export function CatalogView({
               {catalogCopy.resultStatus(results.length)}
             </p>
             {paginated.totalPages > 1 && (
-              <span className="hidden text-xs whitespace-nowrap text-muted-foreground lg:block">
+              <span className="text-xs whitespace-nowrap text-muted-foreground">
                 {catalogCopy.pageSummary(
                   paginated.page,
                   paginated.totalPages,
@@ -130,7 +129,6 @@ export function CatalogView({
                 )}
               </span>
             )}
-          </div>
         </div>
 
         <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">{trustSummary}</p>
@@ -140,7 +138,7 @@ export function CatalogView({
           aria-labelledby="results-title"
           className="pt-6"
         >
-          <h2 className="text-xl font-semibold text-foreground">{catalogCopy.catalogSectionTitle}</h2>
+          <h2 className="eyebrow">{catalogCopy.catalogSectionTitle}</h2>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1 sm:min-w-48 lg:max-w-xs xl:max-w-sm">
               <label htmlFor="dataset-search" className="sr-only">
@@ -217,7 +215,7 @@ export function CatalogView({
 
           {results.length === 0 ? (
             <div className="surface mt-4 px-6 py-8 text-center">
-              <h3 className="text-lg font-semibold text-foreground">{catalogCopy.emptyTitle}</h3>
+              <h3 className="font-heading text-base font-semibold text-foreground">{catalogCopy.emptyTitle}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{catalogCopy.emptyDescription}</p>
               <Button className="mt-4" onClick={() => onFiltersChange(EMPTY_FILTERS)}>
                 {catalogCopy.clearFiltersLabel}
@@ -267,7 +265,7 @@ export function CatalogView({
         <div className="flex h-full flex-col">
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-background px-5 py-4 backdrop-blur">
             <div>
-              <h2 id="filter-dialog-title" className="text-lg font-semibold">{catalogCopy.drawerTitle}</h2>
+              <h2 id="filter-dialog-title" className="font-heading text-base font-semibold">{catalogCopy.drawerTitle}</h2>
               <p id="filter-dialog-description" className="sr-only">{catalogCopy.drawerDescription}</p>
             </div>
             <button

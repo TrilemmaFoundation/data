@@ -163,7 +163,7 @@ export function ContributeStudio({
             href={CONTRIBUTE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center font-semibold text-link hover:text-foreground"
+            className="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:text-foreground"
           >
             {contributeCopy.githubLabel}
           </a>

@@ -81,14 +81,14 @@ export default async function CollectionDetailPage({
           <p className="mt-3">
             <a
               href={collection.foundation_url}
-              className="font-semibold text-link hover:text-foreground"
+              className="font-semibold text-link underline underline-offset-4 hover:text-foreground"
             >
               {collectionsCopy.foundationLinkLabel}
             </a>
           </p>
         )}
         <p className="mt-4">
-          <Link href={catalogLink} className="font-semibold text-link hover:text-foreground">
+          <Link href={catalogLink} className="font-semibold text-link underline underline-offset-4 hover:text-foreground">
             {collectionsCopy.catalogLinkLabel}
           </Link>
         </p>

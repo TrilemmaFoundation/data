@@ -44,17 +44,17 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
           <AppIdentity app={app} level={1} />
           {app.status && <Badge variant="outline" className="border-paper/50 bg-transparent text-paper">{appsCopy.statusLabels[app.status]}</Badge>}
         </div>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-foreground">{app.summary}</p>
+        <p className="mt-3 max-w-3xl text-base leading-7 text-paper">{app.summary}</p>
         <div className="mt-5"><AppActions app={app} /></div>
       </div>
 
       <section aria-labelledby="app-sources-title" className="mt-10">
-        <h2 id="app-sources-title" className="text-2xl font-semibold">{appsCopy.sourcesTitle}</h2>
+        <h2 id="app-sources-title" className="eyebrow">{appsCopy.sourcesTitle}</h2>
         <p className="mt-2 max-w-3xl text-base leading-7 text-muted-foreground">{app.sourceIntro}</p>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{appsCopy.sourceDisclosure}</p>
         <p className="mt-3 text-sm text-muted-foreground">
           {appsCopy.reviewedLabel} <time dateTime={app.reviewedAt}>{app.reviewedAt}</time> ·{" "}
-          <a href={app.sourceEvidenceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-link hover:underline">
+          <a href={app.sourceEvidenceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-link underline underline-offset-4">
             {appsCopy.sourceEvidenceLabel}<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </p>
@@ -63,7 +63,7 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
           <ul className="mt-2 flex flex-wrap gap-2">
             {Array.from(groups.keys(), (group) => (
               <li key={group}>
-                <a href={`#source-group-${anchorId(group)}`} className="inline-flex min-h-11 items-center rounded-full border border-border bg-white px-3 text-sm font-semibold text-link hover:underline">
+                <a href={`#source-group-${anchorId(group)}`} className="inline-flex min-h-11 items-center rounded-full border border-border bg-white px-3 text-sm font-semibold text-link underline underline-offset-4">
                   {group}
                 </a>
               </li>
@@ -72,7 +72,7 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
         </nav>
         {Array.from(groups, ([group, sources]) => (
           <section key={group} aria-labelledby={`source-group-${anchorId(group)}`} className="mt-8">
-            <h3 id={`source-group-${anchorId(group)}`} className="text-xl font-semibold">{group}</h3>
+            <h3 id={`source-group-${anchorId(group)}`} className="eyebrow">{group}</h3>
             {group === "National Warnings" && (
               <details className="mt-4 rounded-xl border border-border bg-white p-4">
                 <summary className="cursor-pointer font-semibold text-link">Jump to a country</summary>
@@ -80,7 +80,7 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
                   <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                     {sources.map((source) => (
                       <li key={source.name}>
-                        <a href={`#source-${anchorId(source.name)}`} className="inline-flex min-h-11 w-full items-center rounded-lg border border-border px-3 py-2 text-sm text-link hover:underline">
+                        <a href={`#source-${anchorId(source.name)}`} className="inline-flex min-h-11 w-full items-center rounded-lg border border-border px-3 py-2 text-sm text-link underline underline-offset-4">
                           {source.name.replace(/ warning systems$/, "")}
                         </a>
                       </li>
@@ -92,10 +92,10 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
             <ul className="mt-4 grid gap-4 md:grid-cols-2">
               {sources.map((source) => (
                 <li key={source.name} id={group === "National Warnings" ? `source-${anchorId(source.name)}` : undefined} className="rounded-xl border border-border bg-white p-5">
-                  <h4 className="text-lg font-semibold text-foreground">{source.name}</h4>
-                  <p className="mt-2 text-sm"><strong>{appsCopy.sourceRoleLabel}:</strong> {source.role}</p>
-                  <p className="mt-1 text-sm"><strong>{appsCopy.sourceAvailabilityLabel}:</strong> {source.availability}</p>
-                  {source.coverage && <p className="mt-1 text-sm"><strong>{appsCopy.sourceCoverageLabel}:</strong> {source.coverage}</p>}
+                  <h4 className="font-heading text-base font-semibold text-foreground">{source.name}</h4>
+                  <p className="mt-2 text-sm"><span>{appsCopy.sourceRoleLabel}:</span> {source.role}</p>
+                  <p className="mt-1 text-sm"><span>{appsCopy.sourceAvailabilityLabel}:</span> {source.availability}</p>
+                  {source.coverage && <p className="mt-1 text-sm"><span>{appsCopy.sourceCoverageLabel}:</span> {source.coverage}</p>}
                   {source.details && <p className="mt-2 text-sm leading-6 text-muted-foreground">{source.details}</p>}
                   {source.systems && (
                     <details className="mt-3 rounded-lg border border-border p-3 text-sm">
@@ -105,11 +105,11 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
                           <li key={system.id} className="border-t border-border pt-3">
                             <p className="font-semibold">{system.name} <span className="font-normal text-muted-foreground">({system.status.replaceAll("_", " ")})</span></p>
                             <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                              <a href={system.officialUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Official source<span className="sr-only"> for {system.name} (opens in a new tab)</span></a>
-                              {system.accessUrl && system.accessUrl !== system.officialUrl && <a href={system.accessUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Access path<span className="sr-only"> for {system.name} (opens in a new tab)</span></a>}
-                              {system.termsUrl && <a href={system.termsUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Reuse terms<span className="sr-only"> for {system.name} (opens in a new tab)</span></a>}
-                              {system.guideId && <Link href={datasetPath(system.guideId)} className="text-link hover:underline">Data guide<span className="sr-only"> for {system.name}</span></Link>}
-                              {system.guideIds?.map((guide) => <Link key={guide.id} href={datasetPath(guide.id)} className="text-link hover:underline">{guide.label} guide<span className="sr-only"> for {system.name}</span></Link>)}
+                              <a href={system.officialUrl} target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">Official source<span className="sr-only"> for {system.name} (opens in a new tab)</span></a>
+                              {system.accessUrl && system.accessUrl !== system.officialUrl && <a href={system.accessUrl} target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">Access path<span className="sr-only"> for {system.name} (opens in a new tab)</span></a>}
+                              {system.termsUrl && <a href={system.termsUrl} target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">Reuse terms<span className="sr-only"> for {system.name} (opens in a new tab)</span></a>}
+                              {system.guideId && <Link href={datasetPath(system.guideId)} className="text-link underline underline-offset-4">Data guide<span className="sr-only"> for {system.name}</span></Link>}
+                              {system.guideIds?.map((guide) => <Link key={guide.id} href={datasetPath(guide.id)} className="text-link underline underline-offset-4">{guide.label} guide<span className="sr-only"> for {system.name}</span></Link>)}
                             </div>
                             {system.noGuideReason && <p className="mt-1 text-muted-foreground">{system.noGuideReason}</p>}
                           </li>
@@ -118,31 +118,31 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
                     </details>
                   )}
                   <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
-                    <a href={source.officialUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+                    <a href={source.officialUrl} target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">
                       {appsCopy.officialSourceLabel}<span className="sr-only"> for {source.name} (opens in a new tab)</span>
                     </a>
                     {source.additionalUrls?.map(({ label, href }) => (
-                      <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+                      <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">
                         {label}<span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     ))}
                     {source.evidenceUrl && (
-                      <a href={source.evidenceUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+                      <a href={source.evidenceUrl} target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">
                         {appsCopy.sourceEvidenceLabel}<span className="sr-only"> for {source.name} (opens in a new tab)</span>
                       </a>
                     )}
                     {source.guideId && (
-                      <Link href={datasetPath(source.guideId)} className="text-link hover:underline">
+                      <Link href={datasetPath(source.guideId)} className="text-link underline underline-offset-4">
                         {appsCopy.guideLabel}<span className="sr-only"> for {source.name}</span>
                       </Link>
                     )}
                     {source.guideIds?.map((guide) => (
-                      <Link key={guide.id} href={datasetPath(guide.id)} className="text-link hover:underline">
+                      <Link key={guide.id} href={datasetPath(guide.id)} className="text-link underline underline-offset-4">
                         {guide.label} guide<span className="sr-only"> for {source.name}</span>
                       </Link>
                     ))}
                     {source.relatedGuideId && (
-                      <Link href={datasetPath(source.relatedGuideId)} className="text-link hover:underline">
+                      <Link href={datasetPath(source.relatedGuideId)} className="text-link underline underline-offset-4">
                         {appsCopy.relatedGuideLabel}<span className="sr-only"> for {source.name}</span>
                       </Link>
                     )}

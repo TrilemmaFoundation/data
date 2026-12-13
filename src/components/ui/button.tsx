@@ -19,7 +19,7 @@ const buttonVariants = cva(
       },
       size: {
         default: "min-h-11 gap-2 px-5 py-2",
-        sm: "min-h-11 gap-1.5 px-3 text-[0.8rem] [&_svg:not([class*='size-'])]:size-3.5",
+        sm: "min-h-11 gap-1.5 px-3 text-sm [&_svg:not([class*='size-'])]:size-3.5",
         lg: "min-h-13 gap-2 px-5 text-base",
       },
     },

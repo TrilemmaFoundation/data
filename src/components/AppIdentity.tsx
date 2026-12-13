@@ -28,7 +28,7 @@ export function AppIdentity({ app, level }: { app: AppEntry; level: 1 | 2 }) {
   );
 
   return (
-    <Heading className={level === 1 ? "min-w-0 font-heading text-[2.5rem] font-bold leading-tight" : "min-w-0 text-xl font-semibold"}>
+    <Heading className={level === 1 ? "min-w-0 font-heading text-[2.5rem] font-bold leading-tight" : "min-w-0 font-heading text-base font-semibold"}>
       {level === 2 ? (
         <Link href={appPath(app.slug)} className="app-identity inline-flex max-w-full items-center gap-3 rounded-sm">
           {content}

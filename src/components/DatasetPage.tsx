@@ -182,7 +182,7 @@ export function DatasetPage({
           {dataset.replacement_id ? (
             <Link
               href={datasetPath(dataset.replacement_id)}
-              className="mt-2 inline-flex font-semibold text-link hover:text-foreground"
+              className="mt-2 inline-flex font-semibold text-link underline underline-offset-4 hover:text-foreground"
             >
               {datasetGuideCopy.replacementLabel}
             </Link>
@@ -200,7 +200,7 @@ export function DatasetPage({
         <h1 className="font-heading text-[2.5rem] font-bold leading-tight tracking-tight text-balance text-foreground">
           {dataset.name}
         </h1>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">
+        <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground sm:text-base">
           {dataset.description}
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -230,14 +230,14 @@ export function DatasetPage({
           href={DATASET_ISSUE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-link hover:text-foreground"
+          className="mt-4 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-link underline underline-offset-4 hover:text-foreground"
         >
           {datasetGuideCopy.feedbackLabel}
         </a>
       </header>
 
       <section className="surface mt-6 p-5 sm:p-6" aria-labelledby="at-a-glance">
-        <h2 id="at-a-glance" className="text-xl font-semibold text-foreground">
+        <h2 id="at-a-glance" className="eyebrow">
           {datasetGuideCopy.atAGlanceTitle}
         </h2>
         <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -279,7 +279,7 @@ export function DatasetPage({
             <span className="grid size-9 place-items-center rounded-full border border-border bg-card font-semibold text-link">
               1
             </span>
-            <h3 className="mt-5 text-xl font-semibold text-foreground">
+            <h3 className="mt-5 eyebrow">
               {datasetGuideCopy.setupTitle}
             </h3>
             <ul className="mt-4 space-y-3 text-base leading-relaxed text-muted-foreground">
@@ -296,13 +296,13 @@ export function DatasetPage({
             <span className="grid size-9 place-items-center rounded-full border border-border bg-card font-semibold text-link">
               2
             </span>
-            <h3 className="mt-5 text-xl font-semibold text-foreground">
+            <h3 className="mt-5 eyebrow">
               {datasetGuideCopy.accessTitle}
             </h3>
             <ol className="mt-4 space-y-3 text-base leading-relaxed text-muted-foreground">
               {guide.access_steps.map((item, index) => (
                 <li key={item} className="flex gap-3">
-                  <span className="font-mono text-xs font-bold text-muted-foreground">{index + 1}.</span>
+                  <span className="font-mono text-xs text-muted-foreground">{index + 1}.</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -311,7 +311,7 @@ export function DatasetPage({
               href={dataset.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-link hover:text-foreground"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-link underline underline-offset-4 hover:text-foreground"
             >
               {datasetGuideCopy.officialSourceLabel}{" "}
               <ExternalLink className="size-4" aria-hidden="true" />
@@ -341,7 +341,7 @@ export function DatasetPage({
               aria-label={datasetGuideCopy.pythonExampleAriaLabel}
             >
               <p className="mb-4 font-mono text-xs text-muted-foreground">{installCommand}</p>
-              <pre className="min-w-max font-mono text-[0.82rem] leading-6 text-muted-foreground">
+              <pre className="min-w-max font-mono text-sm leading-6 text-muted-foreground">
                 <code>{guide.python.code}</code>
               </pre>
             </div>
@@ -367,12 +367,12 @@ export function DatasetPage({
                     {datasetGuideCopy.firstProjectEyebrow}
                   </p>
                 </div>
-                <h3 className="mt-2 text-xl font-semibold text-foreground">{guide.first_project.title}</h3>
+                <h3 className="mt-2 eyebrow">{guide.first_project.title}</h3>
                 <p className="mt-2 text-base leading-relaxed text-muted-foreground">{guide.first_project.goal}</p>
                 <ol className="mt-5 grid gap-3 md:grid-cols-3">
                   {guide.first_project.steps.map((step, index) => (
                     <li key={step} className="rounded-lg border border-border bg-background p-4 text-base leading-relaxed text-muted-foreground">
-                      <span className="mb-2 block font-mono text-xs font-bold text-muted-foreground">
+                      <span className="mb-2 block font-mono text-xs text-muted-foreground">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       {step}
@@ -388,7 +388,7 @@ export function DatasetPage({
       {related.length > 0 && (
         <section className="mt-10" aria-labelledby="related-title">
           <div className="surface p-6 sm:p-7">
-            <h2 id="related-title" className="text-xl font-semibold text-foreground">
+            <h2 id="related-title" className="eyebrow">
               {datasetGuideCopy.relatedTitle}
             </h2>
             <ul className="mt-4 grid gap-3 md:grid-cols-3">
@@ -415,7 +415,7 @@ export function DatasetPage({
           <div className="flex items-start gap-4">
             <TerminalSquare className="mt-1 size-6 shrink-0 text-muted-foreground" aria-hidden="true" />
             <div className="min-w-0 flex-1">
-              <h2 id="explore-title" className="text-xl font-semibold text-foreground">
+              <h2 id="explore-title" className="eyebrow">
                 {datasetGuideCopy.detailsTitle}
               </h2>
               <p className="mt-2 text-base leading-relaxed text-muted-foreground">
@@ -471,7 +471,7 @@ export function DatasetPage({
                   href={FEEDBACK_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-link hover:text-foreground"
+                  className="font-semibold text-link underline underline-offset-4 hover:text-foreground"
                 >
                   {siteCopy.feedbackLabel}
                 </a>

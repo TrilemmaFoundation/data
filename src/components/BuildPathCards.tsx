@@ -15,7 +15,7 @@ export function BuildPathCards({ collections }: { collections: CollectionCardMod
   return (
     <section aria-labelledby="build-paths-title" className="mt-8">
       <div className="max-w-3xl">
-        <h2 id="build-paths-title" className="text-xl font-semibold text-foreground">
+        <h2 id="build-paths-title" className="eyebrow">
           {catalogCopy.buildPathsTitle}
         </h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -29,7 +29,7 @@ export function BuildPathCards({ collections }: { collections: CollectionCardMod
             data-collection-card
             className="surface group relative flex h-full flex-col p-6"
           >
-            <h3 className="text-lg font-semibold text-balance text-foreground">
+            <h3 className="font-heading text-base font-semibold text-balance text-foreground">
               <Link
                 href={collectionPath(collection.id)}
                 className={cn(stretchedLinkClassName, "rounded-sm hover:text-link")}
@@ -50,7 +50,7 @@ export function BuildPathCards({ collections }: { collections: CollectionCardMod
         ))}
       </div>
       <p className="mt-3 text-sm">
-        <Link href="/collections" className="rounded-sm font-semibold text-link hover:text-foreground">
+        <Link href="/collections" className="rounded-sm font-semibold text-link underline underline-offset-4 hover:text-foreground">
           {collectionsCopy.title}
         </Link>
       </p>

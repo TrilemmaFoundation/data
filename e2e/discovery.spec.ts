@@ -516,9 +516,10 @@ test("application copy reflows across supported viewport widths", async ({ page 
     await page.goto("/");
     const heroTitle = page.getByRole("heading", { name: catalogCopy.heroTitle });
     await expect(heroTitle).toBeVisible();
-    if (width >= 1024) {
-      await expect(heroTitle).toHaveCSS("white-space", "nowrap");
-    }
+    // The results group sits on its own line below the title at every width.
+    const titleBox = (await heroTitle.boundingBox())!;
+    const resultsBox = (await page.locator("#results-title").boundingBox())!;
+    expect(resultsBox.y).toBeGreaterThanOrEqual(titleBox.y + titleBox.height);
     if (width === 360) {
       const lineWidths = await heroTitle.evaluate((element) => {
         const range = document.createRange();

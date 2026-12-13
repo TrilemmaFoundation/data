@@ -57,7 +57,7 @@ export function DatasetCard({
         </div>
         <CardTitle
           aria-hidden="true"
-          className="pt-1 text-lg font-semibold text-balance text-foreground group-hover:text-link"
+          className="pt-1 font-heading text-base font-semibold text-balance text-foreground group-hover:text-link"
         >
           {dataset.name}
         </CardTitle>

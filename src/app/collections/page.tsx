@@ -30,7 +30,7 @@ export default function CollectionsPage() {
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {collections.map((collection) => (
           <article key={collection.id} className="surface group relative p-6">
-            <h2 className="text-xl font-semibold text-foreground">
+            <h2 className="font-heading text-base font-semibold">
               <Link
                 href={collectionPath(collection.id)}
                 className={cn(stretchedLinkClassName, "hover:text-link")}

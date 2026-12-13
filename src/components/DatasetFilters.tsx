@@ -182,7 +182,7 @@ function AdvancedGroup({
     <details className="group rounded-lg border border-border bg-background p-4">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-sm text-sm font-semibold text-foreground marker:content-none">
         <span>{title}{count > 0 ? ` (${count})` : ""}</span>
-        <span aria-hidden="true" className="text-lg text-link transition-transform group-open:rotate-45">+</span>
+        <span aria-hidden="true" className="text-base text-link transition-transform group-open:rotate-45">+</span>
       </summary>
       <fieldset className="mt-4 border-t border-border pt-3">
         <legend className="sr-only">{title}</legend>

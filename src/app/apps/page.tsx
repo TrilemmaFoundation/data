@@ -38,7 +38,7 @@ export default function AppsPage() {
               {app.summary}
             </p>
             <p className="mt-3 mb-2 text-sm font-semibold">
-              <Link href={appPath(app.slug)} className="app-detail-link hover:underline">
+              <Link href={appPath(app.slug)} className="app-detail-link underline underline-offset-4">
                 {appsCopy.detailsLabel}<span className="sr-only">: {app.title}</span>
               </Link>
             </p>

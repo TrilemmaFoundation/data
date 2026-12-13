@@ -57,7 +57,7 @@ export default async function ThemePage({
         <p className="mt-4">
           <Link
             href={catalogHref({ theme })}
-            className="font-semibold text-link hover:text-foreground"
+            className="font-semibold text-link underline underline-offset-4 hover:text-foreground"
           >
             {collectionsCopy.browseThemeLabel}
           </Link>

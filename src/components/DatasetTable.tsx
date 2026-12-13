@@ -140,7 +140,7 @@ export function DatasetTable({
                 <div className="flex min-w-0 items-start gap-1.5">
                   <Link
                     href={`/datasets/${dataset.id}`}
-                    className="min-w-0 rounded-sm text-[0.9375rem] leading-snug font-semibold text-foreground hover:text-link"
+                    className="min-w-0 rounded-sm text-sm leading-snug font-semibold text-foreground hover:text-link"
                     title={`${dataset.description} — ${dataset.provider}`}
                   >
                     <span className="block truncate">{dataset.name}</span>
