@@ -84,7 +84,7 @@ test("search preserves typed spaces and finds dataset formats", async ({ page })
   ).toBeVisible();
 });
 
-test("search replaces the URL once per edit", async ({ page }) => {
+test("search keeps the typed value and the URL in sync", async ({ page }) => {
   await page.goto("/");
   const search = page.getByLabel(catalogCopy.searchLabel);
   await search.fill("earth");
@@ -164,37 +164,36 @@ test("leaving the catalog restores the browser's scroll restoration mode", async
   });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
+  await expect.poll(() => page.evaluate(() => history.scrollRestoration)).toBe("manual");
+
   await page.getByRole("link", { name: "AEMET Spain CAP Warnings" }).click();
   await expect(page).toHaveURL(/\/datasets\/aemet-cap-warnings\/?$/);
-  expect(await page.evaluate(() => history.scrollRestoration)).toBe(
-    await page.evaluate(() => (window as unknown as { __initialScrollRestoration?: string }).__initialScrollRestoration),
-  );
+  const initial = await page.evaluate(() => (window as unknown as { __initialScrollRestoration?: string }).__initialScrollRestoration);
+  await expect.poll(() => page.evaluate(() => history.scrollRestoration)).toBe(initial);
 });
 
-test("an external pushState to the catalog updates the controls", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/");
-  await page.evaluate(() => history.pushState(history.state, "", "/?theme=Technology%20%26%20Cybersecurity&difficulty=beginner"));
-  await expect(page.locator("#desktop-dataset-theme")).toHaveValue("Technology & Cybersecurity");
-  await expect(page.locator("#desktop-dataset-difficulty")).toHaveValue("beginner");
-  await expect(page).toHaveURL((url) => url.searchParams.get("theme") === "Technology & Cybersecurity");
-});
-
-test("leaving the catalog for a dataset keeps Next links and Back working", async ({ page }) => {
+test("Next links and Back keep working after leaving the catalog, and external pushState still updates the controls", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   await page.locator("#desktop-dataset-theme").selectOption("Technology & Cybersecurity");
   await expect(page).toHaveURL((url) => url.searchParams.get("theme") === "Technology & Cybersecurity");
+  // A full page load would clear this marker, so it proves every navigation below is client-side.
+  await page.evaluate(() => {
+    (window as unknown as { __clientNavMarker?: boolean }).__clientNavMarker = true;
+  });
 
-  await page.getByRole("link", { name: "CISA Known Exploited Vulnerabilities Catalog" }).click();
-  await expect(page).toHaveURL(/\/datasets\/cisa-known-exploited-vulnerabilities\/?$/);
+  for (let cycle = 0; cycle < 3; cycle++) {
+    await page.getByRole("link", { name: "CISA Known Exploited Vulnerabilities Catalog" }).click();
+    await expect(page).toHaveURL(/\/datasets\/cisa-known-exploited-vulnerabilities\/?$/);
+    await page.goBack();
+    await expect(page).toHaveURL((url) => url.searchParams.get("theme") === "Technology & Cybersecurity");
+    await expect(page.locator("#desktop-dataset-theme")).toHaveValue("Technology & Cybersecurity");
+  }
+  expect(await page.evaluate(() => (window as unknown as { __clientNavMarker?: boolean }).__clientNavMarker)).toBe(true);
 
-  await page.goBack();
-  await expect(page).toHaveURL((url) => url.searchParams.get("theme") === "Technology & Cybersecurity");
-  await expect(page.locator("#desktop-dataset-theme")).toHaveValue("Technology & Cybersecurity");
-
-  await page.getByRole("link", { name: "CISA Known Exploited Vulnerabilities Catalog" }).click();
-  await expect(page).toHaveURL(/\/datasets\/cisa-known-exploited-vulnerabilities\/?$/);
+  await page.evaluate(() => history.pushState(history.state, "", "/?theme=Markets%20%26%20Economics&difficulty=beginner"));
+  await expect(page.locator("#desktop-dataset-theme")).toHaveValue("Markets & Economics");
+  await expect(page.locator("#desktop-dataset-difficulty")).toHaveValue("beginner");
 });
 
 test("catalog controls keep the history stack unchanged and pagination adds one entry", async ({ page }) => {

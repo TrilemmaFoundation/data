@@ -10,9 +10,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
 const outputPath = join(root, "public", "og-image.png");
 
-const [logo, poppins, inter] = await Promise.all([
+const [logo, poppins, poppinsBold, inter] = await Promise.all([
   readFile(join(root, "public", "foundation", "logos", "trilemma-foundation-logo-white.png")),
   readFile(join(root, "public", "foundation", "fonts", "poppins-latin-600-normal.woff2")),
+  readFile(join(root, "public", "foundation", "fonts", "poppins-latin-700-normal.woff2")),
   readFile(join(root, "public", "foundation", "fonts", "inter-latin-400-normal.woff2")),
 ]);
 
@@ -22,13 +23,14 @@ const html = `<!doctype html>
 <meta charset="utf-8" />
 <style>
   @font-face { font-family: "Poppins"; font-weight: 600; src: url(data:font/woff2;base64,${poppins.toString("base64")}) format("woff2"); }
+  @font-face { font-family: "Poppins"; font-weight: 700; src: url(data:font/woff2;base64,${poppinsBold.toString("base64")}) format("woff2"); }
   @font-face { font-family: "Inter"; font-weight: 400; src: url(data:font/woff2;base64,${inter.toString("base64")}) format("woff2"); }
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
   body { background: #101521; color: #F6F5F0; font-family: Inter, Arial, sans-serif; }
   .card { box-sizing: border-box; width: 1200px; height: 630px; padding: 80px; display: flex; flex-direction: column; justify-content: space-between; }
   .logo { display: block; width: 300px; height: auto; }
   .label { margin: 0 0 24px; font-family: Poppins, Arial, sans-serif; font-weight: 600; font-size: 20px; line-height: 1; letter-spacing: 0.18em; text-transform: uppercase; color: #E3B656; }
-  .title { margin: 0; max-width: 960px; font-family: Poppins, Arial, sans-serif; font-weight: 700; font-size: 72px; line-height: 1.1; letter-spacing: -0.01em; color: #F6F5F0; }
+  .title { margin: 0; max-width: 960px; font-family: Poppins, Arial, sans-serif; font-weight: 700; font-size: 64px; line-height: 1.1; letter-spacing: -0.01em; color: #F6F5F0; }
   .url { margin: 32px 0 0; font-size: 24px; line-height: 1.55; color: #AAB2C6; }
 </style>
 </head>

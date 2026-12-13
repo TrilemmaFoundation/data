@@ -16,6 +16,7 @@ import {
   isCanonicalPage,
   searchStringToCatalogState,
 } from "@/lib/filter-params";
+import { subscribeToPushState } from "@/lib/history-adoption";
 import type { VocabularySnapshot } from "@/lib/vocabulary-snapshot";
 import { CatalogView } from "@/components/CatalogView";
 import type { CollectionCardModel } from "@/components/BuildPathCards";
@@ -70,6 +71,8 @@ export function DiscoveryView({
       const nextSearch = query ? `?${query}` : "";
       locationSearchRef.current = nextSearch;
       setLocationSearch(nextSearch);
+      // replaceState is not observed: these writes already update state, and the app
+      // never depends on external replaces. Only pushState needs adoption.
       window.history[push ? "pushState" : "replaceState"](
         window.history.state,
         "",
@@ -119,21 +122,10 @@ export function DiscoveryView({
     applyLocation();
     const onPopState = () => applyLocation();
     window.addEventListener("popstate", onPopState);
-
-    // Next's router wraps pushState as well, and in the first load it wraps ours after
-    // we install. Restore ours only while it is still outermost; otherwise leave it in
-    // place as a pass-through so that we never drop the router's wrapper.
-    let mounted = true;
-    const previousPushState = history.pushState;
-    const pushStateWithAdoption: History["pushState"] = (...args) => {
-      previousPushState.apply(history, args);
-      if (mounted) applyLocation();
-    };
-    history.pushState = pushStateWithAdoption;
+    const unsubscribePushState = subscribeToPushState(history, applyLocation);
     return () => {
-      mounted = false;
+      unsubscribePushState();
       window.removeEventListener("popstate", onPopState);
-      if (history.pushState === pushStateWithAdoption) history.pushState = previousPushState;
       history.scrollRestoration = previousScrollRestoration;
     };
   }, [datasets, filterOptions, pathname, updateState, vocabulary]);
