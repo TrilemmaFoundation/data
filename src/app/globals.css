@@ -13,9 +13,16 @@
   --color-foreground: var(--foreground);
   --color-brand-navy: var(--brand-navy);
   --color-brand-black: var(--brand-black);
-  --font-sans: var(--font-roboto);
+  --font-sans: var(--tf-font-body);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-roboto);
+  --font-heading: var(--tf-font-display);
+  --shadow: none;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -48,25 +55,25 @@
   --brand-orange: var(--tf-digital-amber);
   --brand-blue: var(--tf-azure-bold);
   --brand-white: var(--tf-ghost-white);
-  --background: var(--tf-ghost-white);
-  --foreground: var(--tf-ink-black);
-  --card: var(--tf-ghost-white);
+  --background: var(--tf-bg);
+  --foreground: var(--tf-text);
+  --card: var(--tf-surface);
   --card-foreground: var(--tf-ink-black);
-  --popover: var(--tf-ghost-white);
+  --popover: var(--tf-surface);
   --popover-foreground: var(--tf-ink-black);
-  --primary: var(--tf-soft-periwinkle);
-  --primary-foreground: var(--tf-primary-navy);
-  --secondary: var(--tf-peach-glow);
-  --secondary-foreground: var(--tf-primary-navy);
+  --primary: var(--tf-accent);
+  --primary-foreground: var(--tf-on-accent);
+  --secondary: transparent;
+  --secondary-foreground: var(--tf-text);
   --muted: color-mix(in srgb, var(--tf-soft-periwinkle) 12%, var(--tf-ghost-white));
-  --muted-foreground: var(--tf-primary-navy);
+  --muted-foreground: var(--tf-text-muted);
   --accent: var(--tf-soft-periwinkle);
   --accent-foreground: var(--tf-primary-navy);
   --destructive: var(--tf-destructive);
-  --border: var(--tf-soft-periwinkle);
-  --input: var(--tf-azure-bold);
-  --ring: var(--tf-azure-bold);
-  --radius: 1rem;
+  --border: var(--tf-border);
+  --input: var(--tf-border-control);
+  --ring: var(--tf-focus);
+  --radius: var(--tf-radius-card);
 }
 
 @layer base {
@@ -89,7 +96,7 @@
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
   ::selection {
-    background: rgb(255 153 64 / 0.35);
+    background: color-mix(in srgb, var(--tf-gold) 35%, transparent);
   }
 }
 
@@ -123,7 +130,11 @@
 
 @layer base {
   body { font-size: 16px; line-height: 1.625; overflow-wrap: anywhere; }
-  h1, h2, h3, h4 { color: var(--tf-primary-navy); letter-spacing: -.025em; }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--tf-font-display); line-height: 1.1; }
+  h1, h2, h3 { font-weight: 700; }
+  h4, h5, h6 { font-weight: 600; }
+  h1, h2 { letter-spacing: -0.01em; }
+  h1, h2, h3, h4 { color: var(--tf-primary-navy); }
   :is(input, select, textarea) { color-scheme: light; }
   :is(section, h2, h3)[id] { scroll-margin-top: 1rem; }
 }

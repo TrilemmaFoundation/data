@@ -44,7 +44,7 @@ export function pageSocialMetadata(path: string, title: string, description: str
       description,
       images: [
         {
-          url: "/foundation-white.webp",
+          url: "/foundation/logos/trilemma-foundation-logo-white.png",
           width: 1500,
           height: 303,
           alt: "Trilemma Foundation",
@@ -57,7 +57,7 @@ export function pageSocialMetadata(path: string, title: string, description: str
       description,
       images: [
         {
-          url: "/foundation-white.webp",
+          url: "/foundation/logos/trilemma-foundation-logo-white.png",
           alt: "Trilemma Foundation",
         },
       ],
