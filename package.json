@@ -21,8 +21,7 @@
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check:design": "node scripts/check-design-contract.mjs",
-    "check:brand": "node scripts/check-brand.mjs"
+    "check:design": "node scripts/check-design-contract.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

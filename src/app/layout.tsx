@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Roboto } from "next/font/google";
 import { SiteHeader } from "@/components/SiteChrome";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageviewAnalytics } from "@/components/PageviewAnalytics";
 import { FEEDBACK_URL, FOUNDATION_URL, SITE_URL } from "@/lib/seo";
 import { siteCopy } from "@/content/site-copy";
 import "./globals.css";
+
+const roboto = Roboto({
+  variable: "--font-roboto",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -33,7 +39,7 @@ export const metadata: Metadata = {
     description: siteCopy.metadataDescription,
     images: [
       {
-        url: "/foundation/logos/trilemma-foundation-logo-white.png",
+        url: "/foundation-white.webp",
         width: 1500,
         height: 303,
         alt: siteCopy.foundationName,
@@ -44,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteCopy.name,
     description: siteCopy.metadataDescription,
-    images: ["/foundation/logos/trilemma-foundation-logo-white.png"],
+    images: ["/foundation-white.webp"],
   },
   icons: {
     apple: "/apple-touch-icon.png",
@@ -55,24 +61,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistMono.variable} h-full antialiased`}
+      className={`${roboto.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <link
-          rel="preload"
-          href="/foundation/fonts/poppins-latin-700-normal.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/foundation/fonts/inter-latin-400-normal.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-      </head>
       <body className="flex min-h-full flex-col">
         <a href="#main-content" className="skip-link">
           {siteCopy.skipLinkLabel}

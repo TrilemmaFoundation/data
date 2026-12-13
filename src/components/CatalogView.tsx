@@ -107,7 +107,7 @@ export function CatalogView({
               {catalogCopy.heroTitle}
             </h1>
           </section>
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 lg:flex-col lg:items-end">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <p className="sr-only">{catalogCopy.catalogEyebrow}</p>
             <h2
               id="results-title"
@@ -121,14 +121,17 @@ export function CatalogView({
               {catalogCopy.resultStatus(results.length)}
             </p>
             {paginated.totalPages > 1 && (
-              <span className="hidden text-xs whitespace-nowrap text-muted-foreground lg:block">
-                {catalogCopy.pageSummary(
-                  paginated.page,
-                  paginated.totalPages,
-                  paginated.start,
-                  paginated.end,
-                )}
-              </span>
+              <>
+                <span className="hidden text-muted-foreground lg:inline" aria-hidden="true">·</span>
+                <span className="hidden text-xs whitespace-nowrap text-muted-foreground lg:inline">
+                  {catalogCopy.pageSummary(
+                    paginated.page,
+                    paginated.totalPages,
+                    paginated.start,
+                    paginated.end,
+                  )}
+                </span>
+              </>
             )}
           </div>
         </div>
@@ -206,7 +209,7 @@ export function CatalogView({
                   key={chip.key}
                   type="button"
                   onClick={() => onFiltersChange(chip.next)}
-                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border border-input bg-card/80 px-3 text-left text-xs font-medium break-all whitespace-normal text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
+                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 text-left text-xs font-medium break-all whitespace-normal text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
                   aria-label={catalogCopy.removeFilter(chip.label)}
                 >
                   {chip.label} <X className="size-3.5 shrink-0" aria-hidden="true" />
