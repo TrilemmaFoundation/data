@@ -18,7 +18,7 @@ formats:
 license: U.S. Government public data / federal copyright guidance
 license_url: https://www.usa.gov/government-copyright
 url_checks:
-  source_marker: LDA filings Download API
+  source_marker: API Documentation - V1
   license_marker: federal government materials
 domains:
   - Public Policy

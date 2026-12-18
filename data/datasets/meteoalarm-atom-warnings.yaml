@@ -16,7 +16,7 @@ formats:
 license: CC BY 4.0-equivalent warning feed with additional redistribution conditions; analytical use requires attribution.
 license_url: https://www.meteoalarm.org/en/live/terms-and-conditions/
 url_checks:
-  source_marker: Legacy RSS Feeds Have Been Sunset
+  source_marker: meteoalarm-legacy-atom-austria
   license_marker: Terms and Conditions
 domains:
   - Weather
