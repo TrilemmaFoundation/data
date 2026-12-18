@@ -4,7 +4,7 @@ description: >
   Civil aviation accident and incident investigations for building safety
   monitors and event-history tools.
 theme: Geospatial & Infrastructure
-url: https://www.ntsb.gov/Pages/AviationQuery.aspx
+url: https://my.ntsb.gov/aviation
 access_type:
   - download
   - api
@@ -19,7 +19,7 @@ formats:
 license: U.S. Government public data / federal copyright guidance
 license_url: https://www.usa.gov/government-copyright
 url_checks:
-  source_marker: Aviation Accident Database
+  source_marker: "<title>NTSB CAROL</title>"
   license_marker: federal government materials
 domains:
   - Aviation

@@ -14,11 +14,11 @@ size_gb_max: 0.01
 formats:
   - CSV
   - ZIP
-license: BEA information is public domain unless stated otherwise; cite BEA as source.
+license: BEA generally permits reuse without specific permission unless otherwise stated. Cite BEA as the source.
 license_url: https://www.bea.gov/help/faq/147
 url_checks:
   source_marker: Regional Price Parities
-  license_marker: information posted on this web site is in the public domain
+  license_marker: information posted on this website may be used or reproduced without specific permission
 domains:
   - Regional Economics
   - Inflation

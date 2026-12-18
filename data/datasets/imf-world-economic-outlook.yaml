@@ -19,7 +19,7 @@ license: IMF website and data terms and conditions
 license_url: https://www.imf.org/en/about/copyright-and-terms
 url_checks:
   source_marker: World Economic Outlook
-  license_marker: The Use of IMF Data
+  license_marker: free access and free reuse of IMF Data does not imply a right
 domains:
   - International Economics
   - Macroeconomics

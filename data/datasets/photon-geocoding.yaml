@@ -11,12 +11,12 @@ size_gb_min: 0
 size_gb_max: 0.001
 formats: [GeoJSON]
 license: >
-  Komoot permits reasonable free use of its public demo without uptime guarantees;
+  Komoot allows very occasional searches on its demo server and offers no uptime guarantee.
   OpenStreetMap-derived data requires ODbL attribution and share-alike compliance.
 license_url: https://github.com/komoot/photon/blob/master/README.md
 url_checks:
   source_marker: '"name":"Zurich","'
-  license_marker: number of requests stay in a reasonable
+  license_marker: very occasional searches to make
 domains: [Geography]
 data_types: [Geospatial]
 tasks: [Search, Mapping]
