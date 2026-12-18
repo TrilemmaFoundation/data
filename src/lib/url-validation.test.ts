@@ -1138,3 +1138,15 @@ describe("pinned agent reuse", () => {
     vi.unstubAllGlobals();
   });
 });
+
+it("rejects a response from a different host even if body cancellation fails", async () => {
+  const response = {
+    status: 200, ok: true, url: "https://other.example/page",
+    headers: new Headers(), body: { cancel: vi.fn().mockRejectedValue(new Error("closed")) },
+  } as unknown as Response;
+  const result = await checkUrl("https://example.com/page", {
+    fetchImpl: vi.fn().mockResolvedValue(response), expectedMarker: "expected",
+  });
+  expect(result.ok).toBe(false);
+  expect(result.messages.join(" ")).toContain("unexpected host");
+});

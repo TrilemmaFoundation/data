@@ -96,3 +96,12 @@ describe("maintainers", () => {
     ).toThrow(/Missing maintainer/);
   });
 });
+
+it("accepts known routing overrides", () => {
+  const result = parseMaintainers({
+    maintainers: [{ id: "team", label: "Team", contact: "https://example.com" }],
+    routing: { default: "team", overrides: { dataset: "team" } },
+  });
+  expect(result.errors).toEqual([]);
+  expect(result.registry?.routing.overrides.dataset).toBe("team");
+});

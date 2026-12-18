@@ -349,3 +349,15 @@ describe("validateProviderContracts", () => {
     expect(maxInFlight).toBe(1);
   });
 });
+
+it.each([
+  ["content-length", "999999999", "provider response exceeds"],
+  ["content-type", "image/png", "unexpected provider content type"],
+])("preserves the provider error when cancellation fails for %s", async (key, value, expected) => {
+  const response = {
+    status: 200, ok: true, headers: new Headers({ [key]: value }),
+    body: { cancel: vi.fn().mockRejectedValue(new Error("closed")) },
+  } as unknown as Response;
+  const errors = await checkProviderContract("nasa-firms", { fetchImpl: vi.fn().mockResolvedValue(response) });
+  expect(errors[0]).toContain(expected);
+});

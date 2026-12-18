@@ -101,3 +101,7 @@ describe("reconcileFilterChange", () => {
     });
   });
 });
+
+it("returns no chips for inactive filters", () => {
+  expect(activeChips(EMPTY_FILTERS)).toEqual([]);
+});
