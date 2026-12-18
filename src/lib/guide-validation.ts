@@ -1,4 +1,4 @@
-import { isChicagoTitleCase, toChicagoTitleCase } from "./chicago-title-case";
+import { isChicagoTitleCase, toChicagoGuideTitleCase, toChicagoTitleCase } from "./chicago-title-case";
 import { getProviderContract } from "./provider-contracts";
 import type { Dataset } from "./schema";
 
@@ -400,9 +400,9 @@ export function validateGuideCopy(dataset: Dataset): string[] {
     );
   }
 
-  if (!isChicagoTitleCase(dataset.getting_started.first_project.title)) {
+  if (dataset.getting_started.first_project.title !== toChicagoGuideTitleCase(dataset.getting_started.first_project.title)) {
     messages.push(
-      `getting_started.first_project.title must use Chicago Title Case ("${toChicagoTitleCase(dataset.getting_started.first_project.title)}")`,
+      `getting_started.first_project.title must use Chicago Title Case ("${toChicagoGuideTitleCase(dataset.getting_started.first_project.title)}")`,
     );
   }
 

@@ -1,50 +1,46 @@
-import { describe, expect, it } from "vitest";
-import * as nav from "./nav";
-import {
-  isAppsPath,
-  isCollectionsPath,
-  isContributePath,
-  isDatasetsPath,
-} from "./nav";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { SiteHeader } from "@/components/SiteChrome";
+
+const route = vi.hoisted(() => ({ pathname: "/" }));
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => route.pathname,
+}));
+
+/** Labels of the header links marked aria-current="page" on a route. */
+function currentLabels(pathname: string): string[] {
+  route.pathname = pathname;
+  const html = renderToStaticMarkup(createElement(SiteHeader));
+  const labels = [...html.matchAll(/<a\b[^>]*aria-current="page"[^>]*>([^<]*)<\/a>/g)].map(
+    (match) => match[1],
+  );
+  return [...new Set(labels)];
+}
 
 describe("primary navigation current paths", () => {
-  it("treats catalog, guides, and theme landings as Datasets", () => {
-    expect(isDatasetsPath("/")).toBe(true);
-    expect(isDatasetsPath("/datasets/nws-weather-api")).toBe(true);
-    expect(isDatasetsPath("/datasets/nws-weather-api/")).toBe(true);
-    expect(isDatasetsPath("/themes/environment-hazards")).toBe(true);
-    expect(isDatasetsPath("/themes/environment-hazards/")).toBe(true);
-    expect(isDatasetsPath("/collections")).toBe(false);
-    expect(isDatasetsPath("/apps")).toBe(false);
-    expect(isDatasetsPath("/compare")).toBe(false);
-    expect(isDatasetsPath("/contribute")).toBe(false);
-  });
-
-  it("scopes the other primary destinations to their routes", () => {
-    expect(isAppsPath("/apps")).toBe(true);
-    expect(isAppsPath("/apps/")).toBe(true);
-    expect(isAppsPath("/apps/travelcanary")).toBe(true);
-    expect(isAppsPath("/apps/travelcanary/")).toBe(true);
-    expect(isAppsPath("/app")).toBe(false);
-    expect(isAppsPath("/apps-extra")).toBe(false);
-    expect(isAppsPath("/datasets/apps")).toBe(false);
-    expect(isCollectionsPath("/collections")).toBe(true);
-    expect(isCollectionsPath("/collections/")).toBe(true);
-    expect(isCollectionsPath("/collections/first-builds")).toBe(true);
-    expect(isContributePath("/contribute")).toBe(true);
-    expect(isContributePath("/contribute/")).toBe(true);
-    expect(isCollectionsPath("/")).toBe(false);
-    expect(isCollectionsPath("/apps")).toBe(false);
-    expect(isContributePath("/apps")).toBe(false);
-    expect(isContributePath("/collections")).toBe(false);
-  });
-
-  it("does not treat /compare as a primary destination", () => {
-    expect(nav).not.toHaveProperty("isComparePath");
-    expect(isDatasetsPath("/compare/")).toBe(false);
-    expect(isCollectionsPath("/compare")).toBe(false);
-    expect(isCollectionsPath("/compare/")).toBe(false);
-    expect(isContributePath("/compare")).toBe(false);
-    expect(isContributePath("/compare/")).toBe(false);
+  it.each<[string, string[]]>([
+    ["/", ["Datasets"]],
+    ["/datasets/nws-weather-api", ["Datasets"]],
+    ["/datasets/nws-weather-api/", ["Datasets"]],
+    ["/themes/environment-hazards", ["Datasets"]],
+    ["/themes/environment-hazards/", ["Datasets"]],
+    ["/datasets/apps", ["Datasets"]],
+    ["/collections", ["Build Paths"]],
+    ["/collections/", ["Build Paths"]],
+    ["/collections/first-builds", ["Build Paths"]],
+    ["/apps", ["Apps"]],
+    ["/apps/", ["Apps"]],
+    ["/apps/travelcanary", ["Apps"]],
+    ["/apps/travelcanary/", ["Apps"]],
+    ["/app", []],
+    ["/apps-extra", []],
+    ["/contribute", ["Contribute"]],
+    ["/contribute/", ["Contribute"]],
+    ["/compare", []],
+    ["/compare/", []],
+  ])("marks the matching header link current on %s", (pathname, labels) => {
+    expect(currentLabels(pathname)).toEqual(labels);
   });
 });

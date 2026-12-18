@@ -133,7 +133,7 @@ describe("reviewed app catalog", () => {
     const travelCanary = getAppBySlug("travelcanary")!;
     expect(nationalWarningSystems.sourceRevision).toBe(travelCanary.sourceRevision);
     expect(nationalWarningSystems.reviewedAt).toBe(travelCanary.reviewedAt);
-    const countries = travelCanary.sources.filter(({ group }) => group === "National warnings");
+    const countries = travelCanary.sources.filter(({ group }) => group === "National Warnings");
     expect(countries).toHaveLength(45);
     expect(countries.flatMap(({ systems }) => systems ?? [])).toHaveLength(83);
     expect(countries.flatMap(({ systems }) => systems?.map(({ id }) => id) ?? []).sort()).toEqual(

@@ -331,7 +331,7 @@ const STATUS_EXCEPTIONS = new Map<string, UrlStatusException>([
     },
   ],
   [
-    "https://www.fema.gov/openfema-data-page/fima-nfip-redacted-claims-v2",
+    "https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3",
     {
       statuses: [503],
       reason:

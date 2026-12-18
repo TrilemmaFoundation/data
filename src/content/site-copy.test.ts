@@ -57,9 +57,11 @@ describe("site copy", () => {
     for (const value of values) {
       expect(isChicagoTitleCase(value), value).toBe(true);
     }
-    expect(isChicagoTitleCase(siteCopy.termsLabel)).toBe(true);
-    expect(siteCopy.termsLabel).toBe("Terms and Conditions");
-    expect(isChicagoTitleCase(siteCopy.foundationAriaLabel)).toBe(true);
+    expect(isChicagoTitleCase(siteCopy.productLabel)).toBe(true);
+    expect(isChicagoTitleCase(siteCopy.datasetsNavigationLabel)).toBe(true);
+    expect(isChicagoTitleCase(siteCopy.appsNavigationLabel)).toBe(true);
+    expect(isChicagoTitleCase(siteCopy.collectionsNavigationLabel)).toBe(true);
+    expect(isChicagoTitleCase(siteCopy.contributeLabel)).toBe(true);
     expect(isChicagoTitleCase(catalogCopy.searchLabel)).toBe(true);
     expect(isChicagoTitleCase(catalogCopy.activeFiltersAriaLabel)).toBe(true);
     expect(isChicagoTitleCase(catalogCopy.paginationLabel)).toBe(true);

@@ -79,7 +79,7 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--foundation-shell-height, 52px) + 16px);
+    scroll-padding-top: calc(var(--foundation-shell-height, var(--tf-header-height)) + 16px);
   }
   button,
   a,
@@ -166,11 +166,4 @@
   .app-actions .app-action-featured { border-color: var(--app-highlight); }
   .app-actions a:hover { border-color: var(--app-highlight); background: rgba(255,255,255,.14); }
   .app-card a:focus-visible, .app-detail-header a:focus-visible { --tw-ring-color: var(--tf-focus-dark); --tw-ring-offset-color: color-mix(in srgb, var(--tf-primary-navy) 72%, var(--app-accent) 28%); }
-}
-
-.data-header { position: sticky; top: 0; z-index: 60; }
-
-@media (max-width: 359px) {
-  .foundation-local-inner { justify-content: space-between; column-gap: 8px; }
-  .foundation-local-brand { flex-basis: 100%; }
 }

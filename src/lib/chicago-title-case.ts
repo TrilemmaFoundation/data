@@ -146,3 +146,11 @@ export function toChicagoTitleCase(value: string): string {
 export function isChicagoTitleCase(value: string): boolean {
   return value === toChicagoTitleCase(value);
 }
+
+/** Chicago 18th edition capitalizes prepositions of five or more letters. */
+export function toChicagoGuideTitleCase(value: string): string {
+  return toChicagoTitleCase(value).replace(
+    /\b(about|across|against|around|inside|within)\b/g,
+    (word) => word[0]!.toUpperCase() + word.slice(1),
+  );
+}

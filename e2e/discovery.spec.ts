@@ -273,7 +273,7 @@ test("long active filters do not create mobile horizontal scrolling", async ({ p
 
 test("header and footer expose shared and local destinations", async ({ page }) => {
   await page.goto("/");
-  const local = page.getByRole("navigation", { name: "Data navigation" });
+  const local = page.getByRole("navigation", { name: "Primary", exact: true });
   const datasets = local.getByRole("link", { name: "Datasets", exact: true });
   await expect(datasets).toHaveAttribute("href", "/");
   await expect(datasets).toHaveAttribute("aria-current", "page");
@@ -284,7 +284,7 @@ test("header and footer expose shared and local destinations", async ({ page }) 
     await expect(local.getByRole("link", { name: label, exact: true })).toHaveAttribute("aria-current", "page");
     await expect(datasets).not.toHaveAttribute("aria-current");
   }
-  const legal = page.getByRole("navigation", { name: "Legal links" });
+  const legal = page.locator("footer.foundation-footer");
   for (const [label, href] of [["Charter", FOUNDATION_CHARTER_URL], ["Privacy Policy", FOUNDATION_PRIVACY_URL], ["Terms and Conditions", FOUNDATION_TERMS_URL]]) {
     await expect(legal.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
   }

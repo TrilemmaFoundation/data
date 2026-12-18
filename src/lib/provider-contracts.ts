@@ -963,12 +963,12 @@ const contractDefinitions = {
     ),
   },
   "fema-nfip-redacted-claims": {
-    url: "https://www.fema.gov/api/open/v2/FimaNfipClaims?$top=1",
+    url: "https://www.fema.gov/api/open/v3/NfipClaims?$top=1",
     contentTypes: ["application/json"],
     validate: jsonValidator(
       z.object({
-        FimaNfipClaims: z.array(z.object({
-          id: z.string(),
+        NfipClaims: z.array(z.object({
+          id: z.number(),
           state: z.string().optional(),
         }).passthrough()).min(1),
       }),
@@ -995,7 +995,7 @@ const contractDefinitions = {
     ),
   },
   "noaa-ndbc-buoys": {
-    url: "https://www.ndbc.noaa.gov/data/realtime2/41001.txt",
+    url: "https://www.ndbc.noaa.gov/data/realtime2/41013.txt",
     range: "bytes=0-2048",
     contentTypes: ["text/plain", "text/csv", "application/octet-stream"],
     validate(body: Uint8Array) {
@@ -1301,7 +1301,7 @@ const validBodies = {
     results: [{ mdr_report_key: "123" }],
   }),
   "fema-nfip-redacted-claims": JSON.stringify({
-    FimaNfipClaims: [{ id: "abc", state: "FL" }],
+    NfipClaims: [{ id: 123, state: "FL" }],
   }),
   "ripe-stat": JSON.stringify({
     data: { resource: "8.8.8.0/24" },

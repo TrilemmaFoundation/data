@@ -3,7 +3,7 @@ import { Geist_Mono, Roboto } from "next/font/google";
 import { SiteHeader } from "@/components/SiteChrome";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageviewAnalytics } from "@/components/PageviewAnalytics";
-import { FOUNDATION_URL, SITE_URL } from "@/lib/seo";
+import { FEEDBACK_URL, FOUNDATION_URL, SITE_URL } from "@/lib/seo";
 import { siteCopy } from "@/content/site-copy";
 import "./globals.css";
 
@@ -68,8 +68,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {siteCopy.skipLinkLabel}
         </a>
         <SiteHeader />
-        <main id="main-content" className="flex-1" tabIndex={-1}>
+        <main
+          id="main-content"
+          className="flex-1 pt-[var(--foundation-shell-height,var(--tf-header-height))]"
+          tabIndex={-1}
+        >
           {children}
+          <aside aria-label="About the catalog" className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-muted-foreground sm:px-6">
+            <p className="max-w-reading">{siteCopy.footerSummary}</p>
+            <a href={FEEDBACK_URL} className="inline-flex min-h-11 items-center text-link underline underline-offset-4">{siteCopy.feedbackLabel}</a>
+          </aside>
         </main>
         <SiteFooter />
         <PageviewAnalytics />

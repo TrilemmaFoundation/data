@@ -33,7 +33,7 @@ test("the seven Apps routes are exported and show the right project", async ({ p
     expect(response.ok(), slug).toBe(true);
     await page.goto(`/apps/${slug}`);
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Data navigation" }).getByRole("link", { name: "Apps", exact: true })).toHaveAttribute("aria-current", "page");
+    await expect(page.getByRole("navigation", { name: "Primary", exact: true }).getByRole("link", { name: "Apps", exact: true })).toHaveAttribute("aria-current", "page");
     await expect(page.getByRole("heading", { level: 2, name: "Data Sources" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Apps", exact: true }).last()).toHaveAttribute("href", "/apps");
     await expect(page.getByRole("link", { name: /Official Source/ }).first()).toBeVisible();
@@ -49,8 +49,10 @@ test("the seven Apps routes are exported and show the right project", async ({ p
 test("Apps is a primary header destination on listing and details", async ({ page }) => {
   for (const path of ["/apps", "/apps/travelcanary", "/apps/stackingsats/"]) {
     await page.goto(path);
-    const nav = page.getByRole("navigation", { name: "Data navigation" });
-    await expect(nav.locator("a")).toHaveText(["Data", "Datasets", "Apps", "Build Paths", "Contribute"]);
+    const header = page.locator("header.foundation-header");
+    const nav = header.getByRole("navigation", { name: "Primary", exact: true });
+    await expect(header.locator(".foundation-site-name")).toHaveText("Data");
+    await expect(nav.getByRole("link")).toHaveText(["Datasets", "Apps", "Build Paths", "Contribute"]);
     await expect(nav.getByRole("link", { name: "Apps", exact: true })).toHaveAttribute("aria-current", "page");
     await expect(nav.getByRole("link", { name: "Datasets", exact: true })).not.toHaveAttribute("aria-current");
   }
@@ -222,9 +224,9 @@ test("TravelCanary source groups and countries have usable jump links", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/apps/travelcanary");
   const groups = page.getByRole("navigation", { name: "Data source groups" });
-  await groups.getByRole("link", { name: "National warnings" }).click();
+  await groups.getByRole("link", { name: "National Warnings" }).click();
   await expect(page).toHaveURL(/#source-group-national-warnings$/);
-  await expect(page.getByRole("heading", { name: "National warnings" })).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "National Warnings" })).toBeInViewport();
   const countries = page.getByRole("navigation", { name: "National warning countries" });
   await page.getByText("Jump to a country", { exact: true }).click();
   await countries.getByRole("link", { name: "Germany (DE)" }).click();

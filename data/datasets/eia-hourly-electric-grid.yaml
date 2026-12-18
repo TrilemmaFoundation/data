@@ -5,7 +5,7 @@ description: >
   building grid monitors, demand alerts, and energy forecasting tools.
 
 theme: Geospatial & Infrastructure
-url: https://www.eia.gov/opendata/index.php/api
+url: https://www.eia.gov/opendata/documentation.php
 access_type:
   - api
   - download
@@ -20,7 +20,7 @@ formats:
 license: U.S. Public Domain with EIA source acknowledgment
 license_url: https://www.eia.gov/about/copyrights_reuse.php
 url_checks:
-  source_marker: Opendata - U.S. Energy Information Administration (EIA)
+  source_marker: API Technical Documentation
   license_marker: Public domain and use of EIA content
 
 domains:
@@ -86,7 +86,7 @@ getting_started:
       grid["value"] = pd.to_numeric(grid["value"], errors="coerce")
       print(grid[["period", "respondent-name", "type-name", "value", "value-units"]].head())
   first_project:
-    title: Monitor Demand against the Day-Ahead Forecast
+    title: Monitor Demand Against the Day-Ahead Forecast
     goal: Test whether forecast errors for one balancing authority can trigger a useful grid-demand alert.
     steps:
       - Separate demand and day-ahead forecast rows by their documented type codes.

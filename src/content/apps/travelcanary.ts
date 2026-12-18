@@ -15,7 +15,7 @@ export const travelCanary = {
   sourceIntro: "These are the source families and pinned inputs in the reviewed TravelCanary revision, including optional and unavailable connectors. A listing does not establish that a feed is running, healthy, or applicable to a destination. Warnings can contribute only within reviewed source geometry; forecasts, observations, satellite detections, news, and travel advice are context or discovery.",
   sources: [
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "MeteoAlarm / EUMETNET warnings",
       role: "Official severe-weather and related hazard warnings; keyless Atom primary feed and optional authenticated EDR recovery.",
       availability: "Configured. Country and destination mappings vary; EDR recovery requires a token and does not add coverage independently.",
@@ -24,7 +24,7 @@ export const travelCanary = {
       guideId: "meteoalarm-atom-warnings",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "USGS earthquake feeds",
       role: "Primary earthquake event evidence, including the product's published application feeds and ShakeMap context.",
       availability: "Configured; individual destinations receive evidence only when the event and coverage checks apply.",
@@ -32,7 +32,7 @@ export const travelCanary = {
       guideId: "usgs-earthquakes",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "Copernicus EFFIS",
       role: "Fire-danger forecasts and active-fire context; danger forecast does not confirm a fire.",
       availability: "Configured; active-fire detections and perimeters are complementary and do not establish official wildfire-warning coverage.",
@@ -44,7 +44,7 @@ export const travelCanary = {
       ],
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "NASA FIRMS thermal detections",
       role: "Satellite hotspot context alongside EFFIS active-fire data; detections are not confirmed wildfire perimeters.",
       availability: "Optional; the FIRMS path needs an operator MAP_KEY and cannot establish warning coverage.",
@@ -52,7 +52,7 @@ export const travelCanary = {
       guideId: "nasa-firms",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "Copernicus EMS Rapid Mapping",
       role: "Complementary maps for wildfire, flood, industrial, and other emergency events.",
       availability: "Configured as non-blocking context; a Rapid Mapping activation is not current warning coverage.",
@@ -60,7 +60,7 @@ export const travelCanary = {
       guideId: "copernicus-rapid-mapping-activations",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "GDACS disaster alerts",
       role: "Hourly disaster-event discovery used to route checks to independent official sources.",
       availability: "Configured for discovery only; GDACS never changes risk or satisfies warning coverage.",
@@ -68,7 +68,7 @@ export const travelCanary = {
       guideId: "gdacs-disaster-alerts",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "Copernicus Global Flood Monitoring",
       role: "Satellite flood corroboration.",
       availability: "Environment-gated and non-blocking; no official flood-warning coverage credit.",
@@ -79,7 +79,7 @@ export const travelCanary = {
       ],
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "EMSC Seismic Portal",
       role: "Preliminary earthquake fallback when primary USGS evidence is unavailable.",
       availability: "Configured as fallback; unmatched reports cannot replace ShakeMap intensity or establish monitoring coverage.",
@@ -87,7 +87,7 @@ export const travelCanary = {
       guideId: "emsc-earthquake-events",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "SLF avalanche bulletins",
       role: "Official avalanche warnings for mapped Swiss bulletin regions.",
       availability: "Configured; limited to destinations intersecting reviewed bulletin geometry.",
@@ -95,7 +95,7 @@ export const travelCanary = {
       guideId: "slf-avalanche-bulletins",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "Avalanche.report / EAWS bulletins",
       role: "Official avalanche warnings for licensed, reviewed Alpine regions.",
       availability: "Configured only for mapped feed regions; additional region intersections remain gated pending bulletin verification.",
@@ -103,7 +103,7 @@ export const travelCanary = {
       guideId: "avalanche-report-bulletins",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "European Environment Agency air quality",
       role: "Observed station pollutants and European AQI context.",
       availability: "Configured with partial monitoring only at mapped operational stations; modeled or gap-filled values cannot establish an all-clear.",
@@ -111,7 +111,7 @@ export const travelCanary = {
       guideId: "eea-air-quality-index-stations",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "GDELT news discovery",
       role: "Corroborated civil-unrest and security news context.",
       availability: "Gated; requires three independently owned reviewed publishers and never establishes monitoring coverage.",
@@ -119,7 +119,7 @@ export const travelCanary = {
       noGuideReason: "The pinned GDELT Geo 2.0 API returned HTTP 404 for a bounded query on 2026-09-28; a runnable exact-feed example could not be verified.",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "Vigicrues flood warnings",
       role: "Official French river-section flood warnings.",
       availability: "Configured; only destinations mapped to official river sections qualify.",
@@ -127,7 +127,7 @@ export const travelCanary = {
       guideId: "vigicrues-flood-vigilance-rss",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "Swiss FOEN flood-warning map",
       role: "Official Swiss flood-warning map sampled at destination geometry.",
       availability: "Configured for the mapped Swiss footprint; a warning-map pixel is not a local water-level measurement.",
@@ -135,7 +135,7 @@ export const travelCanary = {
       guideId: "foen-flood-warning-map",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "Austria eHYD flood stages",
       role: "Official flood-warning stages at mapped hydrographic stations.",
       availability: "Configured; raw water levels do not score as warnings.",
@@ -143,7 +143,7 @@ export const travelCanary = {
       guideId: "ehyd-current-flood-stages",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "NASA EONET",
       role: "Recent wildfire and volcano event context.",
       availability: "Environment-gated, non-blocking, and not a local warning source.",
@@ -151,7 +151,7 @@ export const travelCanary = {
       guideId: "nasa-eonet-events",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "Copernicus European Drought Observatory",
       role: "Dekadal agricultural and ecosystem drought context.",
       availability: "Environment-gated; not an immediate emergency warning.",
@@ -159,7 +159,7 @@ export const travelCanary = {
       guideId: "copernicus-edo-drought-indicator",
     },
     {
-      group: "Hazard and discovery feeds",
+      group: "Hazard and Discovery Feeds",
       name: "UK FCDO travel advice",
       role: "Whole-country security and travel-advice context.",
       availability: "Environment-gated; the text does not imply sub-country warning geometry.",
@@ -167,7 +167,7 @@ export const travelCanary = {
       guideId: "fcdo-travel-advice",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Open-Meteo weather forecasts",
       role: "Hourly modeled point-weather forecasts for local conditions.",
       availability: "Configured but restricted to accepted noncommercial use and local-conditions activation; forecasts are not observations or warnings.",
@@ -175,7 +175,7 @@ export const travelCanary = {
       guideId: "open-meteo-weather-forecast",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Open-Meteo air-quality forecasts and Copernicus CAMS",
       role: "Modeled air-quality, dust, and UV context served by Open-Meteo using CAMS data.",
       availability: "Configured but restricted to accepted noncommercial use and local-conditions activation; model values are not station observations.",
@@ -184,7 +184,7 @@ export const travelCanary = {
       guideId: "open-meteo-air-quality",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Open-Meteo marine forecasts",
       role: "Nearby offshore wave and marine forecasts for reviewed coastal destinations.",
       availability: "Configured but restricted to accepted noncommercial use and local-conditions activation; unsupported coasts remain outside the mapped product.",
@@ -192,7 +192,7 @@ export const travelCanary = {
       guideId: "open-meteo-marine",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "MET Norway Locationforecast",
       role: "Fallback point weather forecast.",
       availability: "Configured when local conditions are activated; forecast values are not observations or official warnings.",
@@ -201,7 +201,7 @@ export const travelCanary = {
       guideId: "met-norway-locationforecast",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "NOAA Aviation Weather Center METAR and station cache",
       role: "Airport weather observations at reviewed representative stations; the pinned station cache maps airports to destinations.",
       availability: "Configured when local conditions are activated; airport readings are not destination-wide weather conditions or aviation advice.",
@@ -210,7 +210,7 @@ export const travelCanary = {
       guideId: "awc-metar-stations",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "IPMA weather observations and seismic records",
       role: "Portuguese station observations and recent regional earthquake context.",
       availability: "Configured but restricted to accepted noncommercial use and local-conditions activation; measurements do not establish warning coverage.",
@@ -221,7 +221,7 @@ export const travelCanary = {
       ],
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "IGN regional earthquakes",
       role: "Candidate Spanish regional earthquake context.",
       availability: "Gated and not connected until RSS event time, corrections, and deletion lifecycle are verified.",
@@ -229,7 +229,7 @@ export const travelCanary = {
       guideId: "ign-spain-earthquake-rss",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "ARSO hydrology",
       role: "Provisional Slovenian river observations at reviewed stations.",
       availability: "Configured for local conditions; reference-level crossings are factual context, not official flood warnings.",
@@ -237,7 +237,7 @@ export const travelCanary = {
       guideId: "arso-current-hydrology",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Ireland OPW water levels",
       role: "Provisional Irish gauge observations relative to local gauge zero.",
       availability: "Configured for local conditions; unchecked station data are not flood warnings.",
@@ -246,7 +246,7 @@ export const travelCanary = {
       guideId: "opw-ireland-water-levels",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Rijkswaterstaat Waterdata",
       role: "Dutch station water levels with quality-code and NAP-datum checks; pinned station metadata maps locations.",
       availability: "Configured for local conditions; observations are not flood warnings.",
@@ -254,7 +254,7 @@ export const travelCanary = {
       guideId: "rijkswaterstaat-current-water-levels",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "VMM Waterinfo",
       role: "Candidate Belgian river-level observations.",
       availability: "Gated: reviewed live group yielded rainfall, while water-level groups, quality codes, mappings, and HIC access remain unapproved.",
@@ -262,7 +262,7 @@ export const travelCanary = {
       noGuideReason: "Waterinfo says automated VMM requests require a dedicated token requested from the operator; no authorized water-level token or reviewed level group was available for an exact runnable example. The tested anonymous group contained rainfall, not this feed.",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Lithuanian Hydrometeorological Service",
       role: "Candidate river and station observations.",
       availability: "Gated until exact station mappings and vertical-reference metadata are reviewed.",
@@ -270,7 +270,7 @@ export const travelCanary = {
       guideId: "meteo-lt-hydrology-observations",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Finnish Environment Institute SYKE",
       role: "Candidate hydrological station observations.",
       availability: "Gated pending OData fixture, quality flag, datum, and station-mapping review.",
@@ -278,7 +278,7 @@ export const travelCanary = {
       guideId: "syke-hydrology-water-levels",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Cyprus air-quality network",
       role: "Candidate air-quality station observations.",
       availability: "Gated pending local-time, instrument-flag, and station-mapping review.",
@@ -286,7 +286,7 @@ export const travelCanary = {
       noGuideReason: "Cyprus publishes this feed under CC BY-SA, but its official all-stations JSON endpoints returned HTTP 403 to a bounded automated request on 2026-09-28; an exact runnable Python example could not be verified.",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Bulgarian NIMH hydrology",
       role: "Candidate daily hydrological observations.",
       availability: "Gated pending timestamp, reuse, and station-area review; daily values cannot imply current flood warnings.",
@@ -294,7 +294,7 @@ export const travelCanary = {
       noGuideReason: "The official daily runoff CSV and Python access work, but NIMH's current open-data pages no longer expose the reuse conditions indexed in earlier copies; permitted analysis cannot be confirmed from a live source.",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Fintraffic Digitraffic",
       role: "Current accident-associated road closures matched by official geometry.",
       availability: "Configured for local conditions; nearby context is not complete disruption coverage or route advice.",
@@ -302,7 +302,7 @@ export const travelCanary = {
       guideId: "fintraffic-digitraffic-road-messages",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "SMHI water-shortage information",
       role: "Candidate Swedish water-shortage messages.",
       availability: "Gated until informational-message validity and reuse lifecycle fixtures pass review.",
@@ -310,7 +310,7 @@ export const travelCanary = {
       guideId: "smhi-water-shortage-messages",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Krisinformation infrastructure notices",
       role: "Official Swedish infrastructure and crisis notices, reduced to fixed factual categories.",
       availability: "Configured for local conditions; regional notices do not prove a destination-wide interruption.",
@@ -318,7 +318,7 @@ export const travelCanary = {
       guideId: "krisinformation-news",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "NDW open traffic data",
       role: "Dutch serious road incidents and complete closures intersecting destinations.",
       availability: "Configured for local conditions; not route advice.",
@@ -326,7 +326,7 @@ export const travelCanary = {
       guideId: "ndw-road-closures",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Autobahn GmbH traffic information",
       role: "German motorway closures and warnings intersecting destinations.",
       availability: "Configured but restricted to accepted operator use and local-conditions activation; not complete transport monitoring.",
@@ -334,7 +334,7 @@ export const travelCanary = {
       noGuideReason: "The operator's API portal requires an Autobahn employee ID; the community autobahn.api.bund.dev endpoint is not an operator-published reuse grant for the exact closure feed, so access and terms do not qualify.",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Electricity Authority of Cyprus",
       role: "Candidate current and scheduled power interruptions by district.",
       availability: "Gated: five public district pages exceeded the reviewed eight-second source budget.",
@@ -342,7 +342,7 @@ export const travelCanary = {
       noGuideReason: "The reviewed official district pages exceeded the product's eight-second source budget, and no official machine-readable outage contract or terms permitting automated analysis were verified for a runnable exact-feed guide.",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "Enemalta outages",
       role: "Candidate Maltese current and planned electricity interruptions.",
       availability: "Gated: the official planned-outage response exceeded the approved 512 KiB limit.",
@@ -350,7 +350,7 @@ export const travelCanary = {
       noGuideReason: "The official terms allow only personal, noncommercial reproduction of true copies and do not establish permission for transformed outage analysis; the planned-outage response also exceeded the product's 512 KiB gate.",
     },
     {
-      group: "Local conditions",
+      group: "Local Conditions",
       name: "PSE Energy Compass",
       role: "Polish national electricity-use recommendations, not local outages.",
       availability: "Configured for local conditions; advice describes system-wide conditions only.",
@@ -358,7 +358,7 @@ export const travelCanary = {
       guideId: "pse-energy-compass",
     },
     {
-      group: "Pinned inputs",
+      group: "Pinned Inputs",
       name: "GeoNames destination gazetteer",
       role: "Pinned place names and representative coordinates for the 679-destination catalog.",
       availability: "Pinned catalog input, not a live feed; regional matching areas are TravelCanary approximations.",
@@ -367,7 +367,7 @@ export const travelCanary = {
       guideId: "geonames-daily-gazetteer",
     },
     {
-      group: "Pinned inputs",
+      group: "Pinned Inputs",
       name: "Eurostat GISCO NUTS 2024 geometry",
       role: "Pinned NUTS-2 region mapping used to match destinations to MeteoAlarm warnings.",
       availability: "Pinned geographic input; a regional polygon alone does not establish warning coverage.",
@@ -376,7 +376,7 @@ export const travelCanary = {
       guideId: "eurostat-gisco-nuts-2024",
     },
     {
-      group: "Pinned inputs",
+      group: "Pinned Inputs",
       name: "EAWS avalanche regions",
       role: "Pinned avalanche micro-region geometry used for candidate bulletin-to-destination intersections.",
       availability: "Pinned geographic review input; new region matches remain gated until bulletin and seasonal scope review.",
@@ -385,7 +385,7 @@ export const travelCanary = {
       guideId: "eaws-avalanche-regions",
     },
     {
-      group: "Pinned inputs",
+      group: "Pinned Inputs",
       name: "Smithsonian Global Volcanism Program Holocene volcanoes",
       role: "Pinned volcano locations used to decide where volcanic hazard checks apply.",
       availability: "Pinned reference data, not a live eruption feed.",
@@ -396,7 +396,7 @@ export const travelCanary = {
     // National warning partitions are a separate, explicitly reviewed matrix.
     // Each country entry below names every configured, gated, or blocked system.
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Andorra (AD) warning systems",
       role: "Official national and direct warning sources reviewed for Andorra.",
       availability: "National civil-alert partition not enabled; 1 active, 2 gated systems listed.",
@@ -408,7 +408,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.AD,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Albania (AL) warning systems",
       role: "Official national and direct warning sources reviewed for Albania.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -417,7 +417,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.AL,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Austria (AT) warning systems",
       role: "Official national and direct warning sources reviewed for Austria.",
       availability: "National civil-alert partition enabled; 1 active system listed.",
@@ -426,7 +426,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.AT,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Bosnia and Herzegovina (BA) warning systems",
       role: "Official national and direct warning sources reviewed for Bosnia and Herzegovina.",
       availability: "National civil-alert partition not enabled; 3 gated systems listed.",
@@ -438,7 +438,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.BA,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Belgium (BE) warning systems",
       role: "Official national and direct warning sources reviewed for Belgium.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -447,7 +447,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.BE,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Bulgaria (BG) warning systems",
       role: "Official national and direct warning sources reviewed for Bulgaria.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -456,7 +456,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.BG,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Belarus (BY) warning systems",
       role: "Official national and direct warning sources reviewed for Belarus.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -465,7 +465,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.BY,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Switzerland (CH) warning systems",
       role: "Official national and direct warning sources reviewed for Switzerland.",
       availability: "National civil-alert partition not enabled; 1 blocked system listed.",
@@ -474,7 +474,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.CH,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Cyprus (CY) warning systems",
       role: "Official national and direct warning sources reviewed for Cyprus.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -483,7 +483,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.CY,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Czechia (CZ) warning systems",
       role: "Official national and direct warning sources reviewed for Czechia.",
       availability: "National civil-alert partition enabled; 1 active system listed.",
@@ -492,7 +492,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.CZ,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Germany (DE) warning systems",
       role: "Official national and direct warning sources reviewed for Germany.",
       availability: "National civil-alert partition enabled; 2 active, 1 gated systems listed.",
@@ -505,7 +505,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.DE,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Denmark (DK) warning systems",
       role: "Official national and direct warning sources reviewed for Denmark.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -514,7 +514,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.DK,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Estonia (EE) warning systems",
       role: "Official national and direct warning sources reviewed for Estonia.",
       availability: "National civil-alert partition not enabled; 1 blocked system listed.",
@@ -523,7 +523,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.EE,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Spain (ES) warning systems",
       role: "Official national and direct warning sources reviewed for Spain.",
       availability: "National civil-alert partition enabled; 2 active systems listed.",
@@ -535,7 +535,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.ES,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Finland (FI) warning systems",
       role: "Official national and direct warning sources reviewed for Finland.",
       availability: "National civil-alert partition not enabled; 1 active, 1 blocked systems listed.",
@@ -547,7 +547,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.FI,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "France (FR) warning systems",
       role: "Official national and direct warning sources reviewed for France.",
       availability: "National civil-alert partition enabled; 1 active, 1 gated systems listed.",
@@ -559,7 +559,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.FR,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "United Kingdom (GB) warning systems",
       role: "Official national and direct warning sources reviewed for United Kingdom.",
       availability: "National civil-alert partition enabled; 1 active, 5 gated systems listed.",
@@ -574,7 +574,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.GB,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Greece (GR) warning systems",
       role: "Official national and direct warning sources reviewed for Greece.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -583,7 +583,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.GR,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Croatia (HR) warning systems",
       role: "Official national and direct warning sources reviewed for Croatia.",
       availability: "National civil-alert partition not enabled; 1 active, 1 blocked systems listed.",
@@ -595,7 +595,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.HR,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Hungary (HU) warning systems",
       role: "Official national and direct warning sources reviewed for Hungary.",
       availability: "National civil-alert partition not enabled; 1 blocked system listed.",
@@ -604,7 +604,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.HU,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Ireland (IE) warning systems",
       role: "Official national and direct warning sources reviewed for Ireland.",
       availability: "National civil-alert partition not enabled; 1 active, 1 blocked systems listed.",
@@ -616,7 +616,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.IE,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Iceland (IS) warning systems",
       role: "Official national and direct warning sources reviewed for Iceland.",
       availability: "National civil-alert partition not enabled; 1 active, 2 gated systems listed.",
@@ -628,7 +628,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.IS,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Italy (IT) warning systems",
       role: "Official national and direct warning sources reviewed for Italy.",
       availability: "National civil-alert partition enabled; 1 active, 1 gated, 1 blocked systems listed.",
@@ -641,7 +641,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.IT,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Liechtenstein (LI) warning systems",
       role: "Official national and direct warning sources reviewed for Liechtenstein.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -650,7 +650,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.LI,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Lithuania (LT) warning systems",
       role: "Official national and direct warning sources reviewed for Lithuania.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -659,7 +659,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.LT,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Luxembourg (LU) warning systems",
       role: "Official national and direct warning sources reviewed for Luxembourg.",
       availability: "National civil-alert partition enabled; 1 active system listed.",
@@ -668,7 +668,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.LU,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Latvia (LV) warning systems",
       role: "Official national and direct warning sources reviewed for Latvia.",
       availability: "National civil-alert partition enabled; 1 active, 1 gated systems listed.",
@@ -680,7 +680,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.LV,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Monaco (MC) warning systems",
       role: "Official national and direct warning sources reviewed for Monaco.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -689,7 +689,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.MC,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Moldova (MD) warning systems",
       role: "Official national and direct warning sources reviewed for Moldova.",
       availability: "National civil-alert partition not enabled; 3 gated systems listed.",
@@ -701,7 +701,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.MD,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Montenegro (ME) warning systems",
       role: "Official national and direct warning sources reviewed for Montenegro.",
       availability: "National civil-alert partition not enabled; 3 gated systems listed.",
@@ -713,7 +713,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.ME,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "North Macedonia (MK) warning systems",
       role: "Official national and direct warning sources reviewed for North Macedonia.",
       availability: "National civil-alert partition not enabled; 3 gated systems listed.",
@@ -725,7 +725,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.MK,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Malta (MT) warning systems",
       role: "Official national and direct warning sources reviewed for Malta.",
       availability: "National civil-alert partition not enabled; 1 blocked system listed.",
@@ -734,7 +734,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.MT,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Netherlands (NL) warning systems",
       role: "Official national and direct warning sources reviewed for Netherlands.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -743,7 +743,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.NL,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Norway (NO) warning systems",
       role: "Official national and direct warning sources reviewed for Norway.",
       availability: "National civil-alert partition enabled; 2 active, 3 gated systems listed.",
@@ -757,7 +757,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.NO,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Poland (PL) warning systems",
       role: "Official national and direct warning sources reviewed for Poland.",
       availability: "National civil-alert partition enabled; 1 active system listed.",
@@ -766,7 +766,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.PL,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Portugal (PT) warning systems",
       role: "Official national and direct warning sources reviewed for Portugal.",
       availability: "National civil-alert partition not enabled; 1 active, 2 gated, 1 blocked systems listed.",
@@ -780,7 +780,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.PT,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Romania (RO) warning systems",
       role: "Official national and direct warning sources reviewed for Romania.",
       availability: "National civil-alert partition not enabled; 1 blocked system listed.",
@@ -789,7 +789,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.RO,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Serbia (RS) warning systems",
       role: "Official national and direct warning sources reviewed for Serbia.",
       availability: "National civil-alert partition not enabled; 3 gated systems listed.",
@@ -801,7 +801,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.RS,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Sweden (SE) warning systems",
       role: "Official national and direct warning sources reviewed for Sweden.",
       availability: "National civil-alert partition enabled; 1 active, 1 gated systems listed.",
@@ -813,7 +813,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.SE,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Slovenia (SI) warning systems",
       role: "Official national and direct warning sources reviewed for Slovenia.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -822,7 +822,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.SI,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Slovakia (SK) warning systems",
       role: "Official national and direct warning sources reviewed for Slovakia.",
       availability: "National civil-alert partition not enabled; 1 gated, 1 blocked systems listed.",
@@ -834,7 +834,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.SK,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "San Marino (SM) warning systems",
       role: "Official national and direct warning sources reviewed for San Marino.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -843,7 +843,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.SM,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Türkiye (TR) warning systems",
       role: "Official national and direct warning sources reviewed for Türkiye.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -852,7 +852,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.TR,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Vatican City (VA) warning systems",
       role: "Official national and direct warning sources reviewed for Vatican City.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
@@ -861,7 +861,7 @@ export const travelCanary = {
       systems: nationalWarningSystems.countries.VA,
     },
     {
-      group: "National warnings",
+      group: "National Warnings",
       name: "Kosovo (XK) warning systems",
       role: "Official national and direct warning sources reviewed for Kosovo.",
       availability: "National civil-alert partition not enabled; 1 gated system listed.",
