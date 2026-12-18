@@ -7,6 +7,7 @@ export const VALIDATOR_USER_AGENT =
 const DEFAULT_TIMEOUT_MS = 10_000;
 export const MAX_REDIRECTS = 5;
 
+
 type ResolvedAddress = { address: string; family: number };
 export type ResolveHost = (hostname: string) => Promise<ResolvedAddress[]>;
 type ApprovedAddress = { address: string; family: 4 | 6 };
@@ -315,16 +316,21 @@ export async function fetchPinnedHttps(
             dispatcher,
           } as RequestInit & { dispatcher: Agent });
 
-      if (response.status < 300 || response.status >= 400) {
-        completed = {
-          status: response.status,
-          message: null,
-          identityError: null,
-          response,
-          finalUrl: response.url || target.toString(),
-        };
-        break;
+      // Explicit cases avoid negative implicit branch counts in Vitest 5's V8 coverage.
+      switch (response.status >= 300 && response.status < 400) {
+        case false:
+          completed = {
+            status: response.status,
+            message: null,
+            identityError: null,
+            response,
+            finalUrl: response.url || target.toString(),
+          };
+          break;
+        case true:
+          break;
       }
+      if (completed) break;
 
       const location = response.headers.get("location");
       await response.body?.cancel().catch(() => undefined);
@@ -391,13 +397,16 @@ export async function readBoundedBody(
       const { done, value } = signal
         ? await Promise.race([reader.read(), aborted])
         : await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > maxBytes) {
-        await reader.cancel();
-        return null;
+      if (done) {
+        break;
+      } else {
+        size += value.byteLength;
+        if (size > maxBytes) {
+          await reader.cancel();
+          return null;
+        }
+        chunks.push(value);
       }
-      chunks.push(value);
     }
   } finally {
     signal?.removeEventListener("abort", onAbort);

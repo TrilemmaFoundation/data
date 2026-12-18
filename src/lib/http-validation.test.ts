@@ -148,7 +148,7 @@ describe("pinned HTTP helpers", () => {
     vi.useFakeTimers();
     try {
       const fetchImpl = vi.fn(
-        (_url: string | URL, init?: RequestInit) =>
+        (_url: Parameters<typeof fetch>[0], init?: RequestInit) =>
           new Promise<Response>((_resolve, reject) => {
             init?.signal?.addEventListener("abort", () => {
               reject(init.signal?.reason instanceof Error
@@ -172,5 +172,35 @@ describe("pinned HTTP helpers", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe("cleanup errors", () => {
+  it("preserves redirect validation when cancelling the response fails", async () => {
+    const response = { status: 302, headers: new Headers(), body: { cancel: vi.fn().mockRejectedValue(new Error("closed")) } } as unknown as Response;
+    const result = await fetchPinnedHttps("https://example.com", { fetchImpl: vi.fn().mockResolvedValue(response) });
+    expect(result.identityError).toContain("without a Location header");
+  });
+
+  it("aborts a request at its own timeout", async () => {
+    const fetchImpl = vi.fn((_url: Parameters<typeof fetch>[0], init?: RequestInit) =>
+      new Promise<Response>((_resolve, reject) => init?.signal?.addEventListener("abort", () => reject(new Error("timed out")))));
+    const result = await fetchPinnedHttps("https://example.com", { fetchImpl, timeoutMs: 5 });
+    expect(result.message).toContain("timed out");
+  });
+
+  it("rejects an already-aborted read even if stream cancellation fails", async () => {
+    const stream = new ReadableStream<Uint8Array>({ cancel: () => Promise.reject(new Error("closed")) });
+    const controller = new AbortController();
+    controller.abort(new Error("expired"));
+    await expect(readBoundedBody(new Response(stream), 100, controller.signal)).rejects.toThrow("expired");
+  });
+
+  it("rejects a pending read even if stream cancellation fails", async () => {
+    const stream = new ReadableStream<Uint8Array>({ cancel: () => Promise.reject(new Error("closed")) });
+    const controller = new AbortController();
+    const result = readBoundedBody(new Response(stream), 100, controller.signal);
+    controller.abort(new Error("expired"));
+    await expect(result).rejects.toThrow("expired");
   });
 });
