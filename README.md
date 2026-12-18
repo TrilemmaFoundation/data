@@ -162,7 +162,7 @@ contributed Python. After pushes to `main`, every Monday, and on manual
 dispatch, GitHub Actions runs configured provider-contract checks in the
 dataset-validation job and runs `npm run maintenance-report` in a separate
 live-maintenance job so URL checks do not share a 15-minute clock with
-provider contracts. The report performs the live source and data-terms URL
+provider contracts. The live provider checker retries a timeout or HTTP 502/504 once after five seconds. It respects Retry-After by leaving that response for a later run. Rate limits, access denials and invalid data remain failures. The report performs the live source and data-terms URL
 pass, writes `reports/maintenance-report.*`, and fails only after those
 artifacts exist. Weekly and
 manual runs also execute a small allowlisted Python runtime canary that cannot
