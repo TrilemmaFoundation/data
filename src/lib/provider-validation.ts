@@ -19,6 +19,7 @@ const TIMEOUT_MS = 10_000;
 type ProviderValidationOptions = {
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
+  retryTransient?: boolean;
   concurrency?: number;
   resolveHost?: ResolveHost;
 };
@@ -44,71 +45,87 @@ export async function checkProviderContract(
   const agents = new Map();
   const { url, contentTypes, range, validate } = contract;
 
-  async function request() {
+  function request(canRetry: false): Promise<string[]>;
+  function request(canRetry: boolean): Promise<string[] | null>;
+  async function request(canRetry: boolean): Promise<string[] | null> {
     const controller = new AbortController();
     const timer = setTimeout(
       () => controller.abort(),
       options.timeoutMs ?? TIMEOUT_MS,
     );
     try {
-      const result = await fetchPinnedHttps(url, {
-        fetchImpl: options.fetchImpl,
-        resolveHost: options.resolveHost,
-        signal: controller.signal,
-        agents,
-        headers: {
-          Accept: contentTypes.join(", "),
-          "User-Agent": VALIDATOR_USER_AGENT,
-          ...(range ? { Range: range } : {}),
-        },
-      });
-      if (result.identityError) return [result.identityError];
-      if (!result.response) {
-        return [providerRequestFailure(url, result.message)];
-      }
-
-      const response = result.response;
-      if (!response.ok) return [`provider contract returned HTTP ${response.status}`];
-
-      const declaredLength = Number(response.headers.get("content-length") ?? 0);
-      if (declaredLength > MAX_RESPONSE_BYTES) {
-        await response.body?.cancel().catch(() => undefined);
-        return [`provider response exceeds ${MAX_RESPONSE_BYTES} bytes`];
-      }
-
-      const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
-      const mediaType = mediaTypeOf(contentType);
-      if (!contentTypes.some((type) => mediaType === mediaTypeOf(type))) {
-        await response.body?.cancel().catch(() => undefined);
-        return [`unexpected provider content type: ${contentType || "missing"}`];
-      }
-
-      const body = await readBoundedBody(
-        response,
-        MAX_RESPONSE_BYTES,
-        controller.signal,
-      );
-      if (!body) {
-        return [`provider response exceeds ${MAX_RESPONSE_BYTES} bytes`];
-      }
-
-      const validationError = validate(body);
-      return validationError ? [validationError] : [];
-    } finally {
-      clearTimeout(timer);
+      return await readResponse(controller.signal, canRetry).finally(() => clearTimeout(timer));
+    } catch (error) {
+      if (canRetry && controller.signal.aborted) return null;
+      return [
+        `provider contract request failed: ${error instanceof Error ? error.message : String(error)}`,
+      ];
     }
   }
 
-  let errors: string[];
-  try {
-    errors = await request();
-  } catch (error) {
-    errors = [
-      `provider contract request failed: ${error instanceof Error ? error.message : String(error)}`,
-    ];
+  async function readResponse(signal: AbortSignal, canRetry: boolean) {
+    const result = await fetchPinnedHttps(url, {
+      fetchImpl: options.fetchImpl,
+      resolveHost: options.resolveHost,
+      signal,
+      agents,
+      headers: {
+        Accept: contentTypes.join(", "),
+        "User-Agent": VALIDATOR_USER_AGENT,
+        ...(range ? { Range: range } : {}),
+      },
+    });
+    if (result.identityError) return [result.identityError];
+    if (!result.response) {
+      if (canRetry && signal.aborted) return null;
+      return [providerRequestFailure(url, result.message)];
+    }
+
+    const response = result.response;
+    if (!response.ok) {
+      await response.body?.cancel().catch(() => undefined);
+      if (
+        canRetry &&
+        (response.status === 502 || response.status === 504) &&
+        !response.headers.has("retry-after")
+      ) return null;
+      return [`provider contract returned HTTP ${response.status}`];
+    }
+
+    const declaredLength = Number(response.headers.get("content-length") ?? 0);
+    if (declaredLength > MAX_RESPONSE_BYTES) {
+      await response.body?.cancel().catch(() => undefined);
+      return [`provider response exceeds ${MAX_RESPONSE_BYTES} bytes`];
+    }
+
+    const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
+    const mediaType = mediaTypeOf(contentType);
+    if (!contentTypes.some((type) => mediaType === mediaTypeOf(type))) {
+      await response.body?.cancel().catch(() => undefined);
+      return [`unexpected provider content type: ${contentType || "missing"}`];
+    }
+
+    const body = await readBoundedBody(
+      response,
+      MAX_RESPONSE_BYTES,
+      signal,
+    );
+    if (!body) {
+      return [`provider response exceeds ${MAX_RESPONSE_BYTES} bytes`];
+    }
+
+    const validationError = validate(body);
+    return validationError ? [validationError] : [];
   }
-  await closePinnedAgents(agents);
-  return errors;
+
+  try {
+    const first = await request(options.retryTransient === true);
+    if (first !== null) return first;
+    await new Promise((resolve) => setTimeout(resolve, 5_000));
+    return await request(false);
+  } finally {
+    await closePinnedAgents(agents);
+  }
 }
 
 export async function validateProviderContracts(

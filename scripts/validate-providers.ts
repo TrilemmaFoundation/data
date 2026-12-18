@@ -4,7 +4,7 @@ import { sanitizeDiagnostic } from "../src/lib/diagnostics";
 
 async function main() {
   const datasets = getAllDatasets();
-  const errors = await validateProviderContracts(datasets);
+  const errors = await validateProviderContracts(datasets, { retryTransient: true });
   if (errors.size === 0) {
     console.log("✓ Configured provider contracts are valid.");
     return;
