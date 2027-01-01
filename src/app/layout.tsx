@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Roboto } from "next/font/google";
 import { SiteHeader } from "@/components/SiteChrome";
 import { SiteFooter } from "@/components/SiteFooter";
+import { AnchorHistory } from "@/components/AnchorHistory";
 import { PageviewAnalytics } from "@/components/PageviewAnalytics";
 import { FEEDBACK_URL, FOUNDATION_URL, SITE_URL } from "@/lib/seo";
 import { siteCopy } from "@/content/site-copy";
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
   description: siteCopy.metadataDescription,
   referrer: "strict-origin-when-cross-origin",
   applicationName: siteCopy.name,
+  formatDetection: { telephone: false },
   authors: [{ name: siteCopy.foundationName, url: FOUNDATION_URL }],
   creator: siteCopy.foundationName,
   publisher: siteCopy.foundationName,
@@ -61,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${roboto.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
@@ -81,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <PageviewAnalytics />
+        <AnchorHistory />
       </body>
     </html>
   );

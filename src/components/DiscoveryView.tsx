@@ -50,6 +50,7 @@ export function DiscoveryView({
   const pendingSearchRef = useRef<string | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const resultsTitleRef = useRef<HTMLHeadingElement>(null);
+  const scrollToResultsRef = useRef(false);
 
   const updateState = useCallback(
     (nextFilters: Filters, nextSort: CatalogSort, nextPage = 1, push = false) => {
@@ -67,10 +68,11 @@ export function DiscoveryView({
       locationSearchRef.current = nextSearch;
       pendingSearchRef.current = nextSearch;
       setLocationSearch(nextSearch);
-      router[push ? "push" : "replace"](
-        query ? `${pathname}?${query}` : pathname,
-        { scroll: false },
-      );
+      const url = query ? `${pathname}?${query}` : pathname;
+      // A page change pushes before the new rows render. WebKit saves the scroll
+      // position at push time, so a later push would save it clamped.
+      if (push) window.history.pushState(null, "", url);
+      else router.replace(url, { scroll: false });
     },
     [datasets, pathname, router, vocabulary],
   );
@@ -88,7 +90,10 @@ export function DiscoveryView({
         window.location.search,
       );
       if (nextSearch === null) return;
-      if (source === "popstate") {
+      if (source === "popstate") scrollToResultsRef.current = false;
+      // Only a re-run of this effect can see a URL that router.replace has not
+      // written yet. A push or Back is a real navigation, so it always applies.
+      if (source !== "init") {
         pendingSearchRef.current = null;
       } else if (pendingSearchRef.current !== null) {
         if (nextSearch === pendingSearchRef.current) pendingSearchRef.current = null;
@@ -117,17 +122,41 @@ export function DiscoveryView({
     const onPopState = () => applyLocation("popstate");
     window.addEventListener("popstate", onPopState);
     const history = window.history;
-    history.scrollRestoration = "manual";
-    const pushState = history.pushState.bind(history);
-    history.pushState = (...args: Parameters<History["pushState"]>) => {
-      pushState(...args);
-      applyLocation("history");
+    // Next patches pushState too, and on a direct load it wraps this wrapper.
+    // Cleanup must not remove that patch, so a buried wrapper only passes through.
+    const previousPushState = history.pushState;
+    let active = true;
+    const pushState = (...args: Parameters<History["pushState"]>) => {
+      previousPushState.apply(history, args);
+      if (!active) return;
+      // Next pushes from an insertion effect, where React forbids state updates.
+      queueMicrotask(() => {
+        if (active) applyLocation("history");
+      });
+      // Scroll only after the push, so Back returns to where the old page was left.
+      if (scrollToResultsRef.current) {
+        scrollToResultsRef.current = false;
+        requestAnimationFrame(() => {
+          const title = resultsTitleRef.current;
+          const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+          if (title && title.getBoundingClientRect().top < headerBottom) {
+            title.scrollIntoView({ block: "start" });
+          }
+        });
+      }
     };
+    history.pushState = pushState;
     return () => {
+      active = false;
       window.removeEventListener("popstate", onPopState);
-      history.pushState = pushState;
+      if (history.pushState === pushState) history.pushState = previousPushState;
     };
   }, [datasets, filterOptions, pathname, updateState, vocabulary]);
+
+  const { results, paginated } = useMemo(
+    () => deriveCatalogPage(datasets, filters, sort, requestedPage, vocabulary),
+    [datasets, filters, requestedPage, sort, vocabulary],
+  );
 
   const handleChange = useCallback(
     (next: Filters) => {
@@ -163,15 +192,12 @@ export function DiscoveryView({
 
   const handlePageChange = useCallback(
     (page: number) => {
+      if (page === paginated.page) return;
+      scrollToResultsRef.current = true;
       updateState(filtersRef.current, sortRef.current, page, true);
       resultsTitleRef.current?.focus({ preventScroll: true });
     },
-    [updateState],
-  );
-
-  const { results, paginated } = useMemo(
-    () => deriveCatalogPage(datasets, filters, sort, requestedPage, vocabulary),
-    [datasets, filters, requestedPage, sort, vocabulary],
+    [paginated.page, updateState],
   );
 
   return (

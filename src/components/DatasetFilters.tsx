@@ -61,23 +61,26 @@ function FilterSelect({
     <label
       htmlFor={id}
       className={cn(
-        "min-w-0 font-semibold text-foreground",
-        compact ? "flex-1 text-xs" : "block text-sm",
+        "font-semibold text-foreground",
+        compact ? "min-w-[9em] flex-1 text-xs" : "block min-w-0 text-sm",
         className,
       )}
     >
       <span className={compact ? "sr-only" : "block"}>{label}</span>
-      <select
-        id={id}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className={cn(
-          "h-11 w-full min-w-0 rounded-[10px] border border-input bg-background text-sm font-medium text-foreground shadow-[0_4px_4px_rgba(10,10,20,0.3)]",
-          compact ? "mt-0 px-2" : "mt-1.5 px-3",
-        )}
-      >
-        {children}
-      </select>
+      {/* WebKit on Linux draws a long value past the select, so the wrapper clips it, below the shadow. */}
+      <span className="-m-1 -mb-2 block min-w-0 overflow-hidden p-1 pb-2">
+        <select
+          id={id}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          className={cn(
+            "h-11 w-full min-w-0 rounded-[10px] border border-input bg-background text-sm pointer-coarse:text-base font-medium text-foreground shadow-[0_4px_4px_rgba(10,10,20,0.3)]",
+            compact ? "mt-0 px-2" : "mt-1.5 px-3",
+          )}
+        >
+          {children}
+        </select>
+      </span>
     </label>
   );
 }
@@ -95,7 +98,7 @@ export function DatasetQuickFilters({
       className={cn(
         compact
           ? "flex min-w-0 flex-1 gap-2"
-          : "grid gap-2 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3",
+          : "grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-2 lg:gap-3",
         className,
       )}
     >
@@ -206,8 +209,12 @@ export function DatasetFilters({ options, filters, onChange }: DatasetFiltersPro
         <Button
           variant="ghost"
           size="sm"
-          disabled={!hasActiveFilters}
-          onClick={() => onChange(EMPTY_FILTERS)}
+          // aria-disabled keeps keyboard focus here once the filters are cleared.
+          aria-disabled={!hasActiveFilters}
+          className="aria-disabled:pointer-events-none aria-disabled:opacity-50"
+          onClick={() => {
+            if (hasActiveFilters) onChange(EMPTY_FILTERS);
+          }}
         >
           {filterCopy.clearAllLabel}
         </Button>

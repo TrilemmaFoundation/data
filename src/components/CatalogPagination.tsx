@@ -14,7 +14,7 @@ function visiblePages(page: number, totalPages: number): Array<number | "ellipsi
 }
 
 const controlClass =
-  "inline-flex h-8 items-center justify-center rounded-[10px] border text-xs font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex h-8 pointer-coarse:h-11 items-center justify-center rounded-[10px] border text-xs font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50";
 
 export function CatalogPagination({
   page,
@@ -34,13 +34,13 @@ export function CatalogPagination({
   if (totalPages <= 1) return null;
   return (
     <nav
-      className="mt-1.5 flex flex-col gap-1 border-t border-border pt-1.5 lg:flex-row lg:items-center lg:justify-end"
+      className="@container mt-4 flex flex-col gap-1 border-t border-border pt-1.5 lg:mt-1.5 lg:flex-row lg:items-center lg:justify-end"
       aria-label={catalogCopy.paginationLabel}
     >
       <p className="text-center text-xs text-muted-foreground lg:sr-only" aria-live="polite">
         {catalogCopy.pageStatus(page, totalPages, start, end, total)}
       </p>
-      <div className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 sm:w-auto sm:grid-cols-[auto_minmax(16rem,max-content)_auto] sm:justify-end">
+      <div className="flex w-full flex-wrap items-center justify-center gap-1 @min-[34rem]:grid @min-[34rem]:w-auto @min-[34rem]:grid-cols-[auto_minmax(16rem,max-content)_auto] @min-[34rem]:justify-end">
         <button
           type="button"
           className={cn(controlClass, "gap-1 border-border px-2.5 text-foreground hover:border-primary/60")}
@@ -49,17 +49,17 @@ export function CatalogPagination({
         >
           <ChevronLeft className="size-3.5" aria-hidden="true" /> {catalogCopy.previousPageLabel}
         </button>
-        <div className="flex min-w-0 items-center justify-center gap-1">
+        <div className="order-first flex min-w-0 basis-full flex-wrap items-center justify-center gap-1 @min-[34rem]:order-none">
           {visiblePages(page, totalPages).map((item, index) =>
             item === "ellipsis" ? (
-              <span key={`ellipsis-${index}`} className="grid h-8 min-w-5 place-items-center text-xs" aria-hidden="true">…</span>
+              <span key={`ellipsis-${index}`} className="grid h-8 pointer-coarse:h-11 min-w-5 place-items-center text-xs" aria-hidden="true">…</span>
             ) : (
               <button
                 key={item}
                 type="button"
                 className={cn(
                   controlClass,
-                  "min-w-8 px-2",
+                  "min-w-8 pointer-coarse:min-w-11 px-2",
                   item === page
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card text-foreground hover:border-primary/60",
