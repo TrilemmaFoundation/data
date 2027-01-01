@@ -46,7 +46,7 @@ function ConceptPills({
       <h3 className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
         {label}
       </h3>
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className="mt-2 flex flex-wrap gap-2 pointer-coarse:gap-y-0">
         {values.map((value) => {
           const badge = (
             <Badge
@@ -57,7 +57,11 @@ function ConceptPills({
             </Badge>
           );
           return hrefFor ? (
-            <Link key={value} href={hrefFor(value)} className="rounded-full">
+            <Link
+              key={value}
+              href={hrefFor(value)}
+              className="rounded-full pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:items-center pointer-coarse:justify-center"
+            >
               {badge}
             </Link>
           ) : (
@@ -273,7 +277,7 @@ export function DatasetPage({
         </div>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-2">
-          <article className="surface p-6">
+          <article className="surface min-w-0 p-6">
             <span className="grid size-9 place-items-center rounded-full bg-primary/15 font-bold text-link">
               1
             </span>
@@ -290,7 +294,7 @@ export function DatasetPage({
             </ul>
           </article>
 
-          <article className="surface p-6">
+          <article className="surface min-w-0 p-6">
             <span className="grid size-9 place-items-center rounded-full bg-primary/15 font-bold text-link">
               2
             </span>
@@ -299,8 +303,8 @@ export function DatasetPage({
             </h3>
             <ol className="mt-4 space-y-3 text-base leading-relaxed text-muted-foreground">
               {guide.access_steps.map((item, index) => (
-                <li key={item} className="flex gap-3">
-                  <span className="font-mono text-xs font-bold text-muted-foreground">{index + 1}.</span>
+                <li key={item} className="flex items-baseline gap-3">
+                  <span className="shrink-0 font-mono text-xs font-bold text-muted-foreground">{index + 1}.</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -316,7 +320,7 @@ export function DatasetPage({
             </a>
           </article>
 
-          <article className="surface overflow-hidden lg:col-span-2">
+          <article className="surface min-w-0 overflow-hidden lg:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
               <div className="flex items-center gap-3">
                 <span className="grid size-9 place-items-center rounded-full bg-primary/15 font-bold text-link">
@@ -353,7 +357,7 @@ export function DatasetPage({
             )}
           </article>
 
-          <article className="surface p-6 lg:col-span-2">
+          <article className="surface min-w-0 p-6 lg:col-span-2">
             <div className="flex gap-4">
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/15 font-bold text-link">
                 4

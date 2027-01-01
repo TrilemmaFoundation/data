@@ -16,7 +16,7 @@ export default defineConfig({
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "firefox", testMatch: "**/design-experience.spec.ts", use: { ...devices["Desktop Firefox"], permissions: [] } },
-    { name: "webkit", testMatch: "**/design-experience.spec.ts", use: { ...devices["Desktop Safari"], permissions: [] } },
+    { name: "webkit", testMatch: ["**/design-experience.spec.ts", "**/ui-audit.spec.ts"], use: { ...devices["Desktop Safari"], permissions: [] } },
   ],
   webServer: {
     command: "npx serve out --listen 43917 --no-clipboard",

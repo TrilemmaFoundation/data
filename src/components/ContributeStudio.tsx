@@ -82,7 +82,7 @@ export function ContributeStudio({
             </label>
             <select
               id="theme-guide"
-              className="h-11 min-w-0 max-w-full rounded-[10px] border border-input bg-background px-3 text-sm text-foreground"
+              className="h-11 min-w-0 max-w-full rounded-[10px] border border-input bg-background overflow-hidden px-3 text-sm pointer-coarse:text-base text-foreground"
               value={selectedTheme}
               onChange={(event) => {
                 updateYaml((current) =>
@@ -102,7 +102,7 @@ export function ContributeStudio({
             </label>
             <select
               id="difficulty-guide"
-              className="h-11 min-w-0 max-w-full rounded-[10px] border border-input bg-background px-3 text-sm text-foreground"
+              className="h-11 min-w-0 max-w-full rounded-[10px] border border-input bg-background overflow-hidden px-3 text-sm pointer-coarse:text-base text-foreground"
               value={selectedDifficulty}
               onChange={(event) => {
                 updateYaml((current) =>
@@ -125,7 +125,7 @@ export function ContributeStudio({
           value={yamlText}
           onChange={(event) => updateYaml(() => event.target.value)}
           spellCheck={false}
-          className="min-h-[28rem] w-full rounded-xl border border-input bg-background p-4 font-mono text-xs text-foreground"
+          className="min-h-[28rem] w-full rounded-xl border border-input bg-background p-4 font-mono text-xs pointer-coarse:text-base text-foreground"
         />
         <p className="text-sm text-muted-foreground">{contributeCopy.pythonNotice}</p>
         {parsed.issues.length > 0 && (

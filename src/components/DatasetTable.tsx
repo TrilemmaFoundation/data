@@ -55,12 +55,12 @@ function SortHeader({
   return (
     <TableHead
       scope="col"
-      className="sticky top-[var(--foundation-shell-height,var(--tf-header-height))] z-[1] bg-card"
+      className="sticky top-[var(--foundation-shell-height,var(--tf-header-height))] z-[1] bg-card first:rounded-tl-[calc(var(--radius-xl)-1px)] last:rounded-tr-[calc(var(--radius-xl)-1px)]"
       aria-sort={sorted ? sorted === "asc" ? "ascending" : "descending" : undefined}
     >
       <button
         type="button"
-        className="inline-flex min-h-8 items-center gap-1 rounded-sm text-left uppercase hover:text-foreground"
+        className="inline-flex min-h-8 pointer-coarse:min-h-11 items-center gap-1 rounded-sm text-left uppercase hover:text-foreground"
         onClick={() => onSortChange(nextSort(column, sort))}
         aria-label={tableCopy.sortBy(label, sorted)}
       >
@@ -95,7 +95,7 @@ export function DatasetTable({
   const featured = new Set(featuredIds);
   if (featuredId) featured.add(featuredId);
   return (
-    <Table className="table-fixed">
+    <Table className="table-fixed @max-[56rem]:hyphens-auto @max-[56rem]:[&_:is(th,td)]:px-1.5">
       <TableCaption className="sr-only">{tableCopy.caption}</TableCaption>
       <colgroup>
         <col style={{ width: "38%" }} />
@@ -116,7 +116,7 @@ export function DatasetTable({
               onSortChange={onSortChange}
             />
           ))}
-          <TableHead scope="col" className="sticky top-[var(--foundation-shell-height,var(--tf-header-height))] z-[1] bg-card">
+          <TableHead scope="col" className="sticky top-[var(--foundation-shell-height,var(--tf-header-height))] z-[1] bg-card first:rounded-tl-[calc(var(--radius-xl)-1px)] last:rounded-tr-[calc(var(--radius-xl)-1px)]">
             <span className="inline-flex min-h-8 items-center">{tableCopy.formatsLabel}</span>
           </TableHead>
           {SORT_HEADERS.slice(3).map((column) => (
@@ -137,15 +137,15 @@ export function DatasetTable({
           return (
             <TableRow key={dataset.id}>
               <TableCell>
-                <div className="flex min-w-0 items-start gap-1.5">
+                <div className="flex min-w-0 flex-wrap items-start gap-1.5 @min-[56rem]:flex-nowrap">
                   <Link
                     href={`/datasets/${dataset.id}`}
                     className="min-w-0 rounded-sm text-[0.9375rem] leading-snug font-semibold text-foreground hover:text-link"
                     title={`${dataset.description} — ${dataset.provider}`}
                   >
-                    <span className="block truncate">{dataset.name}</span>
+                    <span className="block @min-[56rem]:truncate">{dataset.name}</span>
                     <span
-                      className="block truncate text-xs font-normal leading-4 text-muted-foreground"
+                      className="block @min-[56rem]:truncate text-xs font-normal leading-4 text-muted-foreground"
                       aria-hidden="true"
                     >
                       {dataset.first_project_title}
@@ -159,12 +159,12 @@ export function DatasetTable({
                 </div>
               </TableCell>
               <TableCell>
-                <span className="text-xs whitespace-nowrap text-muted-foreground" title={dataset.theme}>
+                <span className="text-xs @min-[56rem]:whitespace-nowrap text-muted-foreground" title={dataset.theme}>
                   {tableCopy.themeShort[dataset.theme]}
                 </span>
               </TableCell>
               <TableCell>
-                <p className="flex items-center gap-1 text-xs whitespace-nowrap text-foreground">
+                <p className="flex items-center gap-1 text-xs @min-[56rem]:whitespace-nowrap text-foreground @max-[56rem]:flex-wrap">
                   <span className="font-medium">{accessLabel(dataset)}</span>
                   <span className="text-muted-foreground" aria-hidden="true">·</span>
                   <KeyRound className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -174,7 +174,7 @@ export function DatasetTable({
                 </p>
               </TableCell>
               <TableCell>
-                <p className="text-xs whitespace-nowrap text-muted-foreground">
+                <p className="text-xs @min-[56rem]:whitespace-nowrap text-muted-foreground">
                   {formats[0]}
                   {formats.length > 1 && (
                     <span className="text-muted-foreground" aria-label={tableCopy.moreFormats(formats.length - 1)}>
@@ -184,12 +184,12 @@ export function DatasetTable({
                 </p>
               </TableCell>
               <TableCell>
-                <span className="text-xs font-medium whitespace-nowrap text-muted-foreground">
+                <span className="text-xs font-medium @min-[56rem]:whitespace-nowrap text-muted-foreground">
                   {toChicagoTitleCase(dataset.difficulty)}
                 </span>
               </TableCell>
               <TableCell>
-                <span className="text-xs font-medium whitespace-nowrap text-muted-foreground">
+                <span className="text-xs font-medium @min-[56rem]:whitespace-nowrap text-muted-foreground">
                   {toChicagoTitleCase(dataset.update_frequency)}
                 </span>
               </TableCell>

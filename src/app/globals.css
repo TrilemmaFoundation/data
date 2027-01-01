@@ -122,7 +122,7 @@
 }
 
 @layer base {
-  body { font-size: 16px; line-height: 1.625; overflow-wrap: anywhere; }
+  body { font-size: 1rem; line-height: 1.625; overflow-wrap: anywhere; }
   h1, h2, h3, h4 { color: var(--tf-primary-navy); letter-spacing: -.025em; }
   :is(input, select, textarea) { color-scheme: light; }
   :is(section, h2, h3)[id] { scroll-margin-top: 1rem; }
@@ -166,4 +166,25 @@
   .app-actions .app-action-featured { border-color: var(--app-highlight); }
   .app-actions a:hover { border-color: var(--app-highlight); background: rgba(255,255,255,.14); }
   .app-card a:focus-visible, .app-detail-header a:focus-visible { --tw-ring-color: var(--tf-focus-dark); --tw-ring-offset-color: color-mix(in srgb, var(--tf-primary-navy) 72%, var(--app-accent) 28%); }
+}
+
+/* WebKit does not paint box-shadow rings on native selects and checkboxes. */
+select:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Keep the page still behind the open filter drawer. */
+html:has(#catalog-filter-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/*
+ * The static HTML is unfiltered page 1 and the URL state applies after hydration.
+ * Without this, WebKit's scroll anchoring shifts the restored position on reload.
+ */
+html:has(#dataset-catalog) {
+  overflow-anchor: none;
 }

@@ -10,6 +10,8 @@ import { appVisuals } from "@/content/app-visuals";
 import { appsCopy } from "@/content/site-copy";
 import { appPath, APPS_PATH, datasetPath, pageSocialMetadata } from "@/lib/seo";
 
+// Taller hit area on touch; the text itself looks the same.
+const sourceLinkClass = "text-link hover:underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center";
 const anchorId = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
 
 export function generateStaticParams() {
@@ -78,7 +80,7 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
             <h3 id={`source-group-${anchorId(group)}`} className="text-xl font-semibold">{group}</h3>
             {group === "National Warnings" && (
               <details className="mt-4 rounded-xl border border-[var(--tf-soft-periwinkle)] bg-white p-4">
-                <summary className="cursor-pointer font-semibold text-link">Jump to a country</summary>
+                <summary className="cursor-pointer font-semibold text-link pointer-coarse:-my-3 pointer-coarse:py-3">Jump to a country</summary>
                 <nav aria-label="National warning countries">
                   <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                     {sources.map((source) => (
@@ -102,17 +104,17 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
                   {source.details && <p className="mt-2 text-sm leading-6 text-muted-foreground">{source.details}</p>}
                   {source.systems && (
                     <details className="mt-3 rounded-lg border border-[var(--tf-soft-periwinkle)] p-3 text-sm">
-                      <summary className="cursor-pointer font-semibold">Review {source.systems.length} named warning {source.systems.length === 1 ? "system" : "systems"}</summary>
+                      <summary className="cursor-pointer font-semibold pointer-coarse:-my-3 pointer-coarse:py-3">Review {source.systems.length} named warning {source.systems.length === 1 ? "system" : "systems"}</summary>
                       <ul className="mt-3 space-y-3">
                         {source.systems.map((system) => (
                           <li key={system.id} className="border-t border-[var(--tf-soft-periwinkle)] pt-3">
                             <p className="font-semibold">{system.name} <span className="font-normal text-muted-foreground">({system.status.replaceAll("_", " ")})</span></p>
-                            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                              <a href={system.officialUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Official source<span className="sr-only"> for {system.name} (opens in a new tab)</span></a>
-                              {system.accessUrl && system.accessUrl !== system.officialUrl && <a href={system.accessUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Access path<span className="sr-only"> for {system.name} (opens in a new tab)</span></a>}
-                              {system.termsUrl && <a href={system.termsUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Reuse terms<span className="sr-only"> for {system.name} (opens in a new tab)</span></a>}
-                              {system.guideId && <Link href={datasetPath(system.guideId)} className="text-link hover:underline">Data guide<span className="sr-only"> for {system.name}</span></Link>}
-                              {system.guideIds?.map((guide) => <Link key={guide.id} href={datasetPath(guide.id)} className="text-link hover:underline">{guide.label} guide<span className="sr-only"> for {system.name}</span></Link>)}
+                            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 pointer-coarse:gap-y-0">
+                              <a href={system.officialUrl} target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>Official source<span className="sr-only"> for {system.name} (opens in a new tab)</span></a>
+                              {system.accessUrl && system.accessUrl !== system.officialUrl && <a href={system.accessUrl} target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>Access path<span className="sr-only"> for {system.name} (opens in a new tab)</span></a>}
+                              {system.termsUrl && <a href={system.termsUrl} target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>Reuse terms<span className="sr-only"> for {system.name} (opens in a new tab)</span></a>}
+                              {system.guideId && <Link href={datasetPath(system.guideId)} className={sourceLinkClass}>Data guide<span className="sr-only"> for {system.name}</span></Link>}
+                              {system.guideIds?.map((guide) => <Link key={guide.id} href={datasetPath(guide.id)} className={sourceLinkClass}>{guide.label} guide<span className="sr-only"> for {system.name}</span></Link>)}
                             </div>
                             {system.noGuideReason && <p className="mt-1 text-muted-foreground">{system.noGuideReason}</p>}
                           </li>
@@ -120,32 +122,32 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
                       </ul>
                     </details>
                   )}
-                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
-                    <a href={source.officialUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold pointer-coarse:gap-y-0">
+                    <a href={source.officialUrl} target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>
                       {appsCopy.officialSourceLabel}<span className="sr-only"> for {source.name} (opens in a new tab)</span>
                     </a>
                     {source.additionalUrls?.map(({ label, href }) => (
-                      <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+                      <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>
                         {label}<span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     ))}
                     {source.evidenceUrl && (
-                      <a href={source.evidenceUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+                      <a href={source.evidenceUrl} target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>
                         {appsCopy.sourceEvidenceLabel}<span className="sr-only"> for {source.name} (opens in a new tab)</span>
                       </a>
                     )}
                     {source.guideId && (
-                      <Link href={datasetPath(source.guideId)} className="text-link hover:underline">
+                      <Link href={datasetPath(source.guideId)} className={sourceLinkClass}>
                         {appsCopy.guideLabel}<span className="sr-only"> for {source.name}</span>
                       </Link>
                     )}
                     {source.guideIds?.map((guide) => (
-                      <Link key={guide.id} href={datasetPath(guide.id)} className="text-link hover:underline">
+                      <Link key={guide.id} href={datasetPath(guide.id)} className={sourceLinkClass}>
                         {guide.label} guide<span className="sr-only"> for {source.name}</span>
                       </Link>
                     ))}
                     {source.relatedGuideId && (
-                      <Link href={datasetPath(source.relatedGuideId)} className="text-link hover:underline">
+                      <Link href={datasetPath(source.relatedGuideId)} className={sourceLinkClass}>
                         {appsCopy.relatedGuideLabel}<span className="sr-only"> for {source.name}</span>
                       </Link>
                     )}

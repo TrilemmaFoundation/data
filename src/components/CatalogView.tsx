@@ -61,6 +61,12 @@ export function CatalogView({
   const activeFilterTriggerRef = useRef<HTMLButtonElement | null>(null);
   const desktopFilterTriggerRef = useRef<HTMLButtonElement>(null);
 
+  // Removing a filter also removes the button that did it, so hand focus on first.
+  const removeFilters = (next: Filters) => {
+    resultsTitleRef.current?.focus({ preventScroll: true });
+    onFiltersChange(next);
+  };
+
   const restoreFilterTriggerFocus = useCallback(() => {
     const activeTrigger = activeFilterTriggerRef.current;
     const visibleTrigger = activeTrigger?.offsetParent
@@ -98,11 +104,11 @@ export function CatalogView({
   return (
     <>
       <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-2 sm:px-6 sm:pt-8">
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+        <div className="@container flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <section aria-labelledby="catalog-hero-title" className="min-w-0">
             <h1
               id="catalog-hero-title"
-              className="font-heading text-3xl font-bold leading-tight tracking-tight text-balance text-foreground sm:text-4xl lg:whitespace-nowrap"
+              className="font-heading text-3xl font-bold leading-tight tracking-tight text-balance text-foreground sm:text-4xl @min-[48rem]:whitespace-nowrap"
             >
               {catalogCopy.heroTitle}
             </h1>
@@ -144,7 +150,7 @@ export function CatalogView({
           className="pt-6"
         >
           <h2 className="text-xl font-semibold text-foreground">{catalogCopy.catalogSectionTitle}</h2>
-          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center lg:flex-wrap">
             <div className="min-w-0 flex-1 sm:min-w-48 lg:max-w-xs xl:max-w-sm">
               <label htmlFor="dataset-search" className="sr-only">
                 {catalogCopy.searchLabel}
@@ -165,14 +171,14 @@ export function CatalogView({
                 />
               </div>
             </div>
-            <div className="flex min-w-0 items-center gap-2 max-sm:w-full lg:flex-1">
+            <div className="flex min-w-0 items-center gap-2 max-sm:w-full lg:min-w-[30rem] lg:flex-1">
               <DatasetQuickFilters
                 idPrefix="desktop"
                 options={filterOptions}
                 filters={filters}
                 onChange={onFiltersChange}
                 compact
-                className="hidden min-w-0 flex-1 lg:flex"
+                className="hidden min-w-0 flex-1 flex-wrap lg:flex"
               />
               <button
                 ref={desktopFilterTriggerRef}
@@ -201,14 +207,14 @@ export function CatalogView({
 
           {chips.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-2" aria-label={catalogCopy.activeFiltersAriaLabel}>
-              <Button variant="ghost" onClick={() => onFiltersChange(EMPTY_FILTERS)}>
+              <Button variant="ghost" onClick={() => removeFilters(EMPTY_FILTERS)}>
                 {filterCopy.clearAllLabel}
               </Button>
               {chips.map((chip) => (
                 <button
                   key={chip.key}
                   type="button"
-                  onClick={() => onFiltersChange(chip.next)}
+                  onClick={() => removeFilters(chip.next)}
                   className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 text-left text-xs font-medium break-all whitespace-normal text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
                   aria-label={catalogCopy.removeFilter(chip.label)}
                 >
@@ -222,13 +228,13 @@ export function CatalogView({
             <div className="surface mt-4 px-6 py-8 text-center">
               <h3 className="text-lg font-semibold text-foreground">{catalogCopy.emptyTitle}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{catalogCopy.emptyDescription}</p>
-              <Button className="mt-4" onClick={() => onFiltersChange(EMPTY_FILTERS)}>
+              <Button className="mt-4" onClick={() => removeFilters(EMPTY_FILTERS)}>
                 {catalogCopy.clearFiltersLabel}
               </Button>
             </div>
           ) : (
             <>
-              <div className="mt-1.5 grid gap-4 sm:grid-cols-2 lg:hidden">
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:hidden">
                 {paginated.items.map((dataset) => (
                   <DatasetCard
                     key={dataset.id}
@@ -237,7 +243,7 @@ export function CatalogView({
                   />
                 ))}
               </div>
-              <div className="surface mt-1.5 hidden lg:block">
+              <div className="surface @container mt-1.5 hidden lg:block">
                 <DatasetTable
                   datasets={paginated.items}
                   sort={sort}
@@ -282,7 +288,7 @@ export function CatalogView({
               <X aria-hidden="true" />
             </button>
           </div>
-          <div className="min-h-0 flex-1 space-y-7 overflow-y-auto p-5 pb-6">
+          <div className="min-h-0 flex-1 space-y-7 overflow-y-auto overscroll-contain p-5 pb-6">
             <DatasetQuickFilters
               idPrefix="drawer"
               options={filterOptions}
