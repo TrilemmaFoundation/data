@@ -80,41 +80,46 @@ export function ContributeStudio({
             <label className="text-sm font-semibold text-foreground" htmlFor="theme-guide">
               Theme
             </label>
-            <select
-              id="theme-guide"
-              className="h-11 min-w-0 max-w-full rounded-[10px] border border-input bg-background overflow-hidden px-3 text-sm pointer-coarse:text-base text-foreground"
-              value={selectedTheme}
-              onChange={(event) => {
-                updateYaml((current) =>
-                  replaceContributionField(current, "theme", event.target.value),
-                );
-              }}
-            >
-              <option value="" disabled>Select Theme</option>
-              {DATASET_THEMES.map((theme) => (
-                <option key={theme}>{theme}</option>
-              ))}
-            </select>
+            {/* WebKit on Linux draws a long value past the select, so the wrapper clips it. */}
+            <div className="-m-1 grid min-w-0 overflow-hidden p-1">
+              <select
+                id="theme-guide"
+                className="h-11 min-w-0 max-w-full rounded-[10px] border border-input bg-background px-3 text-sm pointer-coarse:text-base text-foreground"
+                value={selectedTheme}
+                onChange={(event) => {
+                  updateYaml((current) =>
+                    replaceContributionField(current, "theme", event.target.value),
+                  );
+                }}
+              >
+                <option value="" disabled>Select Theme</option>
+                {DATASET_THEMES.map((theme) => (
+                  <option key={theme}>{theme}</option>
+                ))}
+              </select>
+            </div>
           </div>
           <div className="grid min-w-0 gap-2">
             <label className="text-sm font-semibold text-foreground" htmlFor="difficulty-guide">
               Difficulty
             </label>
-            <select
-              id="difficulty-guide"
-              className="h-11 min-w-0 max-w-full rounded-[10px] border border-input bg-background overflow-hidden px-3 text-sm pointer-coarse:text-base text-foreground"
-              value={selectedDifficulty}
-              onChange={(event) => {
-                updateYaml((current) =>
-                  replaceContributionField(current, "difficulty", event.target.value),
-                );
-              }}
-            >
-              <option value="" disabled>Select Difficulty</option>
-              {DIFFICULTIES.map((difficulty) => (
-                <option key={difficulty}>{difficulty}</option>
-              ))}
-            </select>
+            <div className="-m-1 grid min-w-0 overflow-hidden p-1">
+              <select
+                id="difficulty-guide"
+                className="h-11 min-w-0 max-w-full rounded-[10px] border border-input bg-background px-3 text-sm pointer-coarse:text-base text-foreground"
+                value={selectedDifficulty}
+                onChange={(event) => {
+                  updateYaml((current) =>
+                    replaceContributionField(current, "difficulty", event.target.value),
+                  );
+                }}
+              >
+                <option value="" disabled>Select Difficulty</option>
+                {DIFFICULTIES.map((difficulty) => (
+                  <option key={difficulty}>{difficulty}</option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
         <label htmlFor="dataset-yaml" className="block text-sm font-semibold text-foreground">

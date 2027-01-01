@@ -364,3 +364,12 @@ test("history: Back to an in-page link after a search keeps the search", async (
   await expect(count).toHaveText(total);
   await expect(search).toHaveValue("");
 });
+
+test("a select that draws past its box does not widen the page", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/contribute");
+  await enlargeText(page);
+  // WebKit on Linux ignores overflow on a select; a wider font makes the value longer.
+  await page.addStyleTag({ content: "select { overflow: visible !important; font-family: Verdana, monospace !important }" });
+  expect(await sidewaysOverflow(page)).toBeLessThanOrEqual(0);
+});

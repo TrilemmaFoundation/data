@@ -67,17 +67,20 @@ function FilterSelect({
       )}
     >
       <span className={compact ? "sr-only" : "block"}>{label}</span>
-      <select
-        id={id}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className={cn(
-          "h-11 w-full min-w-0 overflow-hidden rounded-[10px] border border-input bg-background text-sm pointer-coarse:text-base font-medium text-foreground shadow-[0_4px_4px_rgba(10,10,20,0.3)]",
-          compact ? "mt-0 px-2" : "mt-1.5 px-3",
-        )}
-      >
-        {children}
-      </select>
+      {/* WebKit on Linux draws a long value past the select, so the wrapper clips it, below the shadow. */}
+      <span className="-m-1 -mb-2 block min-w-0 overflow-hidden p-1 pb-2">
+        <select
+          id={id}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          className={cn(
+            "h-11 w-full min-w-0 rounded-[10px] border border-input bg-background text-sm pointer-coarse:text-base font-medium text-foreground shadow-[0_4px_4px_rgba(10,10,20,0.3)]",
+            compact ? "mt-0 px-2" : "mt-1.5 px-3",
+          )}
+        >
+          {children}
+        </select>
+      </span>
     </label>
   );
 }
