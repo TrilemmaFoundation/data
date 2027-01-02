@@ -1,7 +1,6 @@
 @import "../design/tokens.css";
 @import "../design/chrome.css";
 @import "tailwindcss";
-@import "shadcn/tailwind.css";
 
 @theme inline {
   --container-reading: var(--tf-width-reading);
