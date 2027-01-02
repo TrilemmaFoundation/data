@@ -15,10 +15,10 @@ formats:
   - JSON
   - CSV
 license: MIT license advertised by Bitview's OpenAPI for the provider API; this example uses chain-derived supply data.
-license_url: https://github.com/bitcoinresearchkit/mono/blob/main/LICENSE
+license_url: https://github.com/bitvieworg/bitview/blob/main/LICENSE
 url_checks:
   source_marker: Free Bitcoin on-chain analytics API
-  license_marker: Copyright (c) 2026 Bitcoin Research Kit
+  license_marker: Copyright (c) 2026 Bitview
 domains:
   - Finance
   - Research

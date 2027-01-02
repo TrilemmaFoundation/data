@@ -14,7 +14,7 @@ license: BLS publications are public domain; cite BLS and keep the release year 
 license_url: https://www.bls.gov/bls/linksite.htm
 url_checks:
   source_marker: County High-Level
-  license_marker: everything that we publish, both in hard copy and electronically, is in the public domain
+  license_marker: You are free to use our public domain material
 domains: [Labor Economics]
 data_types: [Tabular]
 tasks: [Community Comparison]
