@@ -274,7 +274,6 @@ export const DatasetSchema = z
 export type Dataset = z.infer<typeof DatasetSchema>;
 export type DatasetTheme = z.infer<typeof DatasetThemeSchema>;
 export type CatalogStatus = z.infer<typeof CatalogStatusSchema>;
-export type AccessProfile = z.infer<typeof AccessProfileSchema>;
 export type FrictionLevel = (typeof FRICTION_LEVELS)[number];
 
 export function isActiveDataset(dataset: { catalog_status?: CatalogStatus }): boolean {

@@ -45,9 +45,6 @@
   color-scheme: light;
   --brand-navy: var(--tf-primary-navy);
   --brand-black: var(--tf-ink-black);
-  --brand-orange: var(--tf-digital-amber);
-  --brand-blue: var(--tf-azure-bold);
-  --brand-white: var(--tf-ghost-white);
   --background: var(--tf-ghost-white);
   --foreground: var(--tf-ink-black);
   --card: var(--tf-ghost-white);

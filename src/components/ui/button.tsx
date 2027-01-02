@@ -8,9 +8,6 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground hover:bg-link hover:text-[var(--tf-ghost-white)]",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-[var(--tf-digital-amber)]",
-        quiet: "bg-transparent text-link shadow-none hover:bg-accent/15",
         default: "bg-primary text-primary-foreground hover:bg-link hover:text-[var(--tf-ghost-white)]",
         outline:
           "border-brand-black bg-secondary text-secondary-foreground hover:bg-[var(--tf-digital-amber)] aria-expanded:bg-muted aria-expanded:text-foreground",

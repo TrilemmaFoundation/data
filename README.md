@@ -170,7 +170,7 @@ No application code changes required.
 
 ## Catalog
 
-The catalog currently contains 160 operational datasets spanning natural
+The catalog currently contains operational datasets spanning natural
 hazards, weather, water, climate, flood risk, drought, space weather, global
 disaster alerts, public health, clinical research, cybersecurity, package
 graphs, legislation, sanctions screening, government spending and procurement,
