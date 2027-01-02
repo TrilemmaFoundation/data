@@ -620,3 +620,12 @@ for (const width of [320, 390, 768, 1023, 1024, 1280, 1536]) {
     await expect(search).toBeInViewport({ ratio: 1 });
   });
 }
+
+test("Bitview is discoverable as a dataset guide with a runnable notebook", async ({ page }) => {
+  await page.goto("/?q=Bitview");
+  await expect(page.getByRole("link", { name: "Bitview Bitcoin Series" })).toBeVisible();
+  await page.getByRole("link", { name: "Bitview Bitcoin Series" }).click();
+  await expect(page).toHaveURL(/\/datasets\/bitview-bitcoin-series\/?$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Bitview Bitcoin Series" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Open in Colab/ })).toHaveAttribute("href", /bitview-bitcoin-series\.ipynb/);
+});
