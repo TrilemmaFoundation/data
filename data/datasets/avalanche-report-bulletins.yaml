@@ -10,11 +10,11 @@ free_to_access: true
 size_gb_min: 0
 size_gb_max: 0.001
 formats: [JSON]
-license: CC BY 4.0 for Avalanche.report data; credit the issuing regional warning service and Avalanche.report.
-license_url: https://avalanche.report/more/open-data
+license: CC BY 4.0 for bulletins from the Tyrol, Bolzano, Trento, and Carinthia warning services; credit the issuing service, link to the original, and mark any changes.
+license_url: https://avalanche.report/content/more/open-data/en.html
 url_checks:
   source_marker: avalancheActivity
-  license_marker: All data provided, such as the avalanche report
+  license_marker: Avalanche Bulletins (CC BY 4.0)
 domains: [Natural Hazards]
 data_types: [Event Data, Geospatial]
 tasks: [Monitoring, Mapping]
@@ -28,9 +28,10 @@ last_verified: 2026-09-28
 getting_started:
   overview: >
     Avalanche.report publishes daily regional CAAML JSON partitions, including
-    AT-02 used by TravelCanary. Start with two archived January 2026 bulletin
-    records; an archived bulletin is not a current warning, and no bulletin
-    may be published outside its season.
+    AT-02 for Carinthia. Start with two archived January 2026 bulletin
+    records. The license does not cover bulletins from other European warning
+    services in the same folder. An archived bulletin is not a current warning,
+    and no bulletin may be published outside its season.
   prerequisites: [Python 3.10 or newer, An internet connection, The requests Python package]
   access_steps:
     - Read the official open-data licence and CAAML access description.
@@ -42,7 +43,9 @@ getting_started:
       import requests
 
       url = "https://static.avalanche.report/eaws_bulletins/2026-01-31/2026-01-31-AT-02.json"
-      response = requests.get(url, timeout=20)
+      # The provider asks for a unique User-Agent. Use your own app's name.
+      headers = {"User-Agent": "my-avalanche-app/1.0"}
+      response = requests.get(url, headers=headers, timeout=20)
       response.raise_for_status()
       for bulletin in response.json()["bulletins"][:2]:
           print(bulletin["bulletinID"], bulletin.get("validTime"))

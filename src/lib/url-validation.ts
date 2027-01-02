@@ -81,15 +81,6 @@ const STATUS_EXCEPTIONS = new Map<string, UrlStatusException>([
     },
   ],
   [
-    "https://avalanche.report/more/open-data",
-    {
-      statuses: [200],
-      reason: "Avalanche.report serves a JavaScript shell to automated checks; official CC BY page independently reviewed 2026-09-28",
-      expires: "2026-11-12",
-      skipIdentity: true,
-    },
-  ],
-  [
     "https://www.coinbase.com/legal/market_data",
     {
       statuses: [403],
@@ -139,15 +130,6 @@ const STATUS_EXCEPTIONS = new Map<string, UrlStatusException>([
       statuses: [403],
       reason:
         "NHTSA blocks automated validation from some regions; reconfirmed 2026-09-27",
-      expires: "2026-11-11",
-    },
-  ],
-  [
-    "https://www.noaa.gov/disclaimer",
-    {
-      statuses: [403],
-      reason:
-        "NOAA blocks automated validation from some regions; reconfirmed 2026-09-27",
       expires: "2026-11-11",
     },
   ],

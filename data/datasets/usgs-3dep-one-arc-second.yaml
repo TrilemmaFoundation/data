@@ -27,7 +27,7 @@ source_type: government
 last_verified: 2026-09-28
 getting_started:
   overview: >
-    The National Map stages 3DEP one arc-second GeoTIFF tiles, including historical versions pinned by HouseHunter.
+    The National Map stages 3DEP one arc-second GeoTIFF tiles, including historical versions.
     Start with one small coastal tile; a bare raster value cannot be interpreted without no-data, unit, and datum metadata.
   prerequisites: [Python 3.10 or newer, An internet connection, The requests and rasterio Python packages]
   access_steps:

@@ -22,17 +22,17 @@ data_types: [Tabular, Time Series]
 tasks: [Monitoring]
 difficulty: intermediate
 geography: [United States]
-temporal_coverage: quarterly submissions, with HouseHunter pinned to 2026Q2
+temporal_coverage: quarterly submissions, including 2026Q2
 update_frequency: quarterly
 provider: U.S. Environmental Protection Agency
 source_type: government
 last_verified: 2026-09-28
 getting_started:
   overview: >
-    HouseHunter pins EPA's 2026Q2 SDWIS bulk ZIP, not the ECHO web-service
-    response. Start with a bounded byte range from the current official archive
+    EPA publishes its SDWIS submission as a quarterly bulk ZIP, separate from the
+    ECHO web-service response. Start with a bounded byte range from the current official archive
     to verify its ZIP member and submission quarter. The current URL may advance;
-    do not use a later quarter as if it were HouseHunter's pinned input.
+    record the quarter and do not treat a later one as the same data.
   prerequisites: [Python 3.10 or newer, An internet connection, The requests Python package]
   access_steps:
     - Read EPA's bulk-download dictionary and public-domain notice.

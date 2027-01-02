@@ -1,38 +1,38 @@
 id: usgs-pad-us-4-1
-name: USGS PAD-US 4.1 Public Access
+name: USGS PAD-US Public Access
 description: >
   USGS protected-area polygons and public-access attributes for measuring nearby open-land context in residential comparisons.
 theme: Geospatial & Infrastructure
-url: https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_gaz_combined/MapServer/0?f=json
+url: https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/PADUS_Public_Access/FeatureServer/0?f=json
 access_type: [api, download]
 api_key_required: false
 free_to_access: true
 size_gb_min: 0
 size_gb_max: 20
 formats: [JSON, Geodatabase]
-license: U.S. Geological Survey PAD-US data are public domain; cite the 4.1 release and retain access-status definitions.
+license: U.S. Geological Survey PAD-US data are public domain; cite PAD-US and retain access-status definitions.
 license_url: https://www.usa.gov/government-copyright
 url_checks:
-  source_marker: PADUS4_1Combined
+  source_marker: PAD-US Public Access
   license_marker: federal government materials
 domains: [Natural Hazards]
 data_types: [Geospatial]
 tasks: [Mapping]
 difficulty: intermediate
 geography: [United States]
-temporal_coverage: PAD-US version 4.1, maintained as an official USGS release
+temporal_coverage: PAD-US Public Access layer, data last edited June 2025
 update_frequency: occasional
 provider: U.S. Geological Survey
 source_type: government
 last_verified: 2026-09-28
 getting_started:
   overview: >
-    The official PAD-US 4.1 combined MapServer publishes ownership and public-access attributes.
-    Start with one feature; a protected designation alone does not mean public access.
+    The official PAD-US Public Access layer publishes protected-area names and access categories.
+    Start with one feature. A protected designation alone does not mean public access, and the code UK means access is unknown.
   prerequisites: [Python 3.10 or newer, An internet connection, The requests Python package]
   access_steps:
-    - Review the USGS PAD-US 4.1 release and public-access field definitions.
-    - Query one feature from the combined MapServer layer.
+    - Review the USGS PAD-US release history and public-access field definitions; the layer does not name its release.
+    - Query one feature from the Public Access layer.
     - Keep the access code separate from the protected-area category.
   python:
     packages: [requests]
@@ -40,7 +40,7 @@ getting_started:
       import requests
 
       response = requests.get(
-          "https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_gaz_combined/MapServer/0/query",
+          "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/PADUS_Public_Access/FeatureServer/0/query",
           params={"where": "1=1", "outFields": "OBJECTID,Unit_Nm,Pub_Access",
                   "returnGeometry": "false", "resultRecordCount": 1, "f": "json"},
           timeout=25,
@@ -52,6 +52,6 @@ getting_started:
     title: Inspect Protected-Area Access
     goal: Show one PAD-US unit and its published public-access code.
     steps:
-      - Fetch one PAD-US 4.1 feature.
+      - Fetch one PAD-US feature.
       - Display its unit name and access code.
       - Explain why unknown access cannot be counted as freely accessible land.

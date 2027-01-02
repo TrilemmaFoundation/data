@@ -20,7 +20,7 @@ data_types: [Time Series]
 tasks: [Agency Comparison]
 difficulty: intermediate
 geography: [United States]
-temporal_coverage: agency summaries for 2023-2025 in HouseHunter's pinned manifest
+temporal_coverage: agency summaries, including 2023-2025
 update_frequency: annual
 provider: Federal Bureau of Investigation
 source_type: government

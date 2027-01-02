@@ -23,14 +23,14 @@ data_types: [Tabular]
 tasks: [Mapping]
 difficulty: intermediate
 geography: [United States]
-temporal_coverage: December 2025 filing pinned by HouseHunter; later filings are separate vintages
+temporal_coverage: December 2025 filing; later filings are separate vintages
 update_frequency: occasional
 provider: Federal Communications Commission
 source_type: government
 last_verified: 2026-09-28
 getting_started:
   overview: >
-    HouseHunter pins the FCC's December 2025 Fixed Broadband Summary by
+    This guide uses the FCC's December 2025 Fixed Broadband Summary by
     Geography Type for county 100/20 availability shares. Download that public
     ZIP from the map's Data Download page, then read only a few rows locally.
     Its share describes reported serviceable locations, not actual subscriptions,
@@ -61,7 +61,7 @@ getting_started:
                       break
   first_project:
     title: Inspect County Broadband Availability
-    goal: Read a few residential county 100/20 shares from the pinned FCC filing.
+    goal: Read a few residential county 100/20 shares from the December 2025 FCC filing.
     steps:
       - Download and retain the dated December 2025 summary ZIP.
       - Compare county rows only within the same residential and technology category.

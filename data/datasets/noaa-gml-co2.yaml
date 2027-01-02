@@ -15,10 +15,10 @@ formats:
   - CSV
   - Text
 license: U.S. Government public data / NOAA disclaimer
-license_url: https://www.noaa.gov/disclaimer
+license_url: https://gml.noaa.gov/about/disclaimer.html
 url_checks:
   source_marker: Trends in CO2 - NOAA Global Monitoring Laboratory
-  license_marker: NOAA Disclaimer and Copyright
+  license_marker: information on government servers are in the public domain
 domains:
   - Climate
   - Environmental Science

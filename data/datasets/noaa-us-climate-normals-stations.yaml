@@ -28,7 +28,7 @@ last_verified: 2026-09-28
 getting_started:
   overview: >
     NCEI publishes annual/seasonal and monthly v1.0.1 station TAR.GZ archives.
-    Start with the Central Park monthly station CSV from the exact archive HouseHunter pins.
+    Start with the Central Park monthly station CSV from the monthly archive.
     A 30-year station normal is a climatological baseline, not a current forecast,
     and a station may not represent a whole county.
   prerequisites: [Python 3.10 or newer, An internet connection, The requests Python package]

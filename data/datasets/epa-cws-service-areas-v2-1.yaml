@@ -1,7 +1,7 @@
 id: epa-cws-service-areas-v2-1
 name: EPA Community Water Service Areas Version 2.1
 description: >
-  EPA's pinned community-water-system boundaries and census-block allocations for local drinking-water coverage analysis.
+  EPA's version 2.1 community-water-system boundaries and census-block allocations for local drinking-water coverage analysis.
 theme: Geospatial & Infrastructure
 url: https://www.epa.gov/ground-water-and-drinking-water/public-water-system-service-areas
 access_type: [download]
@@ -22,17 +22,17 @@ data_types: [Geospatial, Tabular]
 tasks: [Mapping, Monitoring]
 difficulty: intermediate
 geography: [United States]
-temporal_coverage: version 2.1 pinned by HouseHunter, released November 2025
+temporal_coverage: version 2.1, released November 2025
 update_frequency: occasional
 provider: U.S. Environmental Protection Agency
 source_type: government
 last_verified: 2026-09-28
 getting_started:
   overview: >
-    HouseHunter pins EPA's version 2.1 GeoPackage and matching 2020 Census block
-    allocation table from the EPA model's version history. Read only a few
+    EPA's version 2.1 release pairs a GeoPackage with a matching 2020 Census block
+    allocation table in the EPA model's version history. Start with a few
     allocation rows with an HTTP byte range. Version 3 is now current, so do
-    not silently mix it with the pinned version 2.1 or interpret modeled
+    not silently mix it with version 2.1 or interpret modeled
     boundaries as exact household service.
   prerequisites: [Python 3.10 or newer, An internet connection, The requests Python package]
   access_steps:
@@ -58,6 +58,6 @@ getting_started:
     title: Inspect One Water Service Allocation
     goal: Identify the population allocation attached to a water system and census block.
     steps:
-      - Read a few pinned version 2.1 block rows and retain their PWSIDs.
+      - Read a few version 2.1 block rows and retain their PWSIDs.
       - Compare the matching boundary provenance before using the allocation.
       - Explain why modeled service areas do not establish an exact household provider.

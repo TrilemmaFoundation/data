@@ -15,10 +15,10 @@ size_gb_max: 0.05
 formats:
   - JSON
 license: NOAA disclaimer / U.S. public domain
-license_url: https://www.noaa.gov/disclaimer
+license_url: https://www.weather.gov/disclaimer
 url_checks:
   source_marker: SWPC Data Service
-  license_marker: NOAA Disclaimer and Copyright
+  license_marker: Web pages are in the public domain
 domains:
   - Natural Hazards
   - Energy

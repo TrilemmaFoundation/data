@@ -28,7 +28,7 @@ last_verified: 2026-09-28
 getting_started:
   overview: >
     The official CHR&R 2025 ArcGIS county layer includes community-condition
-    measures used by HouseHunter. Start with one county's attributes;
+    measures. Start with one county's attributes;
     measure periods and coverage differ, so the layer is not a current
     measurement of every county condition. Nonprofit or personal use only.
   prerequisites: [Python 3.10 or newer, An internet connection, The requests Python package]

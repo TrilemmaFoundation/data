@@ -27,8 +27,8 @@ source_type: government
 last_verified: 2026-09-28
 getting_started:
   overview: >
-    IPMA publishes regional seismic JSON files, including areas 3 and 7 used
-    by TravelCanary. Start with area 3 and inspect two records; a reported
+    IPMA publishes regional seismic JSON files, including areas 3
+    and 7. Start with area 3 and inspect two records; a reported
     earthquake is contextual information, not an active hazard warning.
   prerequisites: [Python 3.10 or newer, An internet connection, The requests Python package]
   access_steps:

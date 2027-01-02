@@ -18,11 +18,11 @@ formats:
   - JSON
   - CSV
   - NetCDF
-license: U.S. Government public data / NOAA disclaimer
-license_url: https://www.noaa.gov/disclaimer
+license: U.S. Government public data / federal copyright guidance
+license_url: https://www.usa.gov/government-copyright
 url_checks:
   source_marker: NCEI Data Service API User Documentation
-  license_marker: NOAA Disclaimer and Copyright
+  license_marker: federal government materials
 
 domains:
   - Climate
