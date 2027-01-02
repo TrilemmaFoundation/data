@@ -13,6 +13,12 @@ import {
   validateDatasetUrls,
 } from "./url-validation";
 
+// Route undici's fetch through the global one so tests can stub it.
+vi.mock("undici", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("undici")>()),
+  fetch: (input: string | URL | Request, init?: RequestInit) => fetch(input, init),
+}));
+
 const publicResolver = async () => [
   { address: "93.184.216.34", family: 4 },
 ];

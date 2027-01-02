@@ -7,6 +7,12 @@ import {
   validateProviderContracts,
 } from "./provider-validation";
 
+// Route undici's fetch through the global one so tests can stub it.
+vi.mock("undici", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("undici")>()),
+  fetch: (input: string | URL | Request, init?: RequestInit) => fetch(input, init),
+}));
+
 const nasaFirms = providerContracts["nasa-firms"];
 const naturalEarth = providerContracts["natural-earth"];
 const usgs = providerContracts["usgs-earthquakes"];

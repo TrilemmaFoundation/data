@@ -1,6 +1,6 @@
 import { lookup } from "node:dns/promises";
 import { BlockList, type LookupFunction } from "node:net";
-import { Agent } from "undici";
+import { Agent, fetch as undiciFetch } from "undici";
 
 export const VALIDATOR_USER_AGENT =
   "TrilemmaDataCatalogValidator/1.0 (+https://data.trilemma.foundation)";
@@ -185,6 +185,7 @@ export function getPinnedAgent(
   const cached = agents.get(key);
   if (cached) return cached;
   const agent = new Agent({
+    allowH2: false,
     connect: { lookup: createPinnedLookup(address, family) },
   });
   agents.set(key, agent);
@@ -310,10 +311,11 @@ export async function fetchPinnedHttps(
 
       response = await (fetchImpl
         ? fetchImpl(target, requestInit)
-        : fetch(target, {
+        : // Node's built-in fetch bundles an older undici that rejects this Agent.
+          (undiciFetch(target, {
             ...requestInit,
             dispatcher,
-          } as RequestInit & { dispatcher: Agent }));
+          }) as unknown as Promise<Response>));
 
       if (response.status < 300 || response.status >= 400) {
         completed = {

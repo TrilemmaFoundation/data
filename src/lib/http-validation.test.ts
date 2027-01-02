@@ -1,5 +1,7 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { describe, expect, it, vi } from "vitest";
-import { Agent } from "undici";
+import { Agent, fetch as undiciFetch, MockAgent } from "undici";
 import {
   agentCacheKey,
   closePinnedAgents,
@@ -31,6 +33,40 @@ describe("pinned HTTP helpers", () => {
     expect(agentCacheKey("2001:db8::1", 6)).toBe("6:2001:db8::1");
     await closePinnedAgents(agents);
     expect(agents.size).toBe(0);
+  });
+
+  // No fetch stub: a dispatcher and fetch from different undici majors fail here.
+  it("sends a real request through the pinned dispatcher", async () => {
+    const mockAgent = new MockAgent();
+    mockAgent.disableNetConnect();
+    mockAgent.get("https://example.com").intercept({ path: "/data" }).reply(200, "ok");
+    const agents = new Map([
+      [agentCacheKey("93.184.216.34", 4), mockAgent as unknown as Agent],
+    ]);
+    await expect(
+      fetchPinnedHttps("https://example.com/data", {
+        agents,
+        resolveHost: async () => [{ address: "93.184.216.34", family: 4 }],
+      }),
+    ).resolves.toMatchObject({ status: 200, message: null });
+    await closePinnedAgents(agents);
+  });
+
+  it("connects to the pinned address instead of resolving the host again", async () => {
+    const server = createServer((_request, response) => response.end("pinned"));
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const { port } = server.address() as AddressInfo;
+    const agents = new Map();
+    try {
+      // The .invalid domain never resolves, so only the pinned lookup can connect.
+      const response = await undiciFetch(`http://pinned.invalid:${port}/`, {
+        dispatcher: getPinnedAgent(agents, "127.0.0.1", 4),
+      });
+      await expect(response.text()).resolves.toBe("pinned");
+    } finally {
+      await closePinnedAgents(agents);
+      await new Promise((resolve) => server.close(resolve));
+    }
   });
 
   it("resolves numeric hosts through DNS", async () => {
