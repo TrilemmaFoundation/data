@@ -1,5 +1,7 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { describe, expect, it, vi } from "vitest";
-import { Agent, MockAgent } from "undici";
+import { Agent, fetch as undiciFetch, MockAgent } from "undici";
 import {
   agentCacheKey,
   closePinnedAgents,
@@ -48,6 +50,23 @@ describe("pinned HTTP helpers", () => {
       }),
     ).resolves.toMatchObject({ status: 200, message: null });
     await closePinnedAgents(agents);
+  });
+
+  it("connects to the pinned address instead of resolving the host again", async () => {
+    const server = createServer((_request, response) => response.end("pinned"));
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const { port } = server.address() as AddressInfo;
+    const agents = new Map();
+    try {
+      // The .invalid domain never resolves, so only the pinned lookup can connect.
+      const response = await undiciFetch(`http://pinned.invalid:${port}/`, {
+        dispatcher: getPinnedAgent(agents, "127.0.0.1", 4),
+      });
+      await expect(response.text()).resolves.toBe("pinned");
+    } finally {
+      await closePinnedAgents(agents);
+      await new Promise((resolve) => server.close(resolve));
+    }
   });
 
   it("resolves numeric hosts through DNS", async () => {

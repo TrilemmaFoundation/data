@@ -92,7 +92,7 @@ dataset copy is validated by the existing YAML schema and validation commands.
 
 ## Local development
 
-Prerequisites: Node.js 22 and Python 3. Python is used by dataset validation
+Prerequisites: Node.js 22.19 or later in the 22 line, and Python 3. Python is used by dataset validation
 to syntax-check the beginner examples.
 
 ```bash
