@@ -16,10 +16,10 @@ formats:
   - Text
   - CSV
 license: U.S. Government public data / NOAA disclaimer
-license_url: https://www.noaa.gov/disclaimer
+license_url: https://www.weather.gov/disclaimer
 url_checks:
   source_marker: National Data Buoy Center
-  license_marker: NOAA Disclaimer and Copyright
+  license_marker: Web pages are in the public domain
 domains:
   - Weather
   - Marine Operations

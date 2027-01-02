@@ -22,17 +22,17 @@ data_types: [Geospatial, Tabular]
 tasks: [Mapping, Monitoring]
 difficulty: intermediate
 geography: [United States]
-temporal_coverage: version 2.1 pinned by HouseHunter, released November 2025
+temporal_coverage: version 2.1, released November 2025
 update_frequency: occasional
 provider: U.S. Environmental Protection Agency
 source_type: government
 last_verified: 2026-09-28
 getting_started:
   overview: >
-    HouseHunter pins EPA's version 2.1 GeoPackage and matching 2020 Census block
+    This guide uses EPA's version 2.1 GeoPackage and matching 2020 Census block
     allocation table from the EPA model's version history. Read only a few
     allocation rows with an HTTP byte range. Version 3 is now current, so do
-    not silently mix it with the pinned version 2.1 or interpret modeled
+    not silently mix it with version 2.1 or interpret modeled
     boundaries as exact household service.
   prerequisites: [Python 3.10 or newer, An internet connection, The requests Python package]
   access_steps:

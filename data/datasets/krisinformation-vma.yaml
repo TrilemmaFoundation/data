@@ -4,7 +4,7 @@ description: >
   Official Swedish important-public-announcement records from the
   Krisinformation open API for reviewing current local emergency warnings.
 theme: Environment & Hazards
-url: https://www.krisinformation.se/om-krisinformation/for-myndigheter-och-andra-aktorer/oppen-data/
+url: https://www.krisinformation.se/om-krisinformation.se/oppen-data/
 access_type:
   - api
 api_key_required: false
@@ -13,11 +13,11 @@ size_gb_min: 0
 size_gb_max: 0.01
 formats:
   - JSON
-license: Open API for public and commercial applications; cite Krisinformation.se as the source.
-license_url: https://www.krisinformation.se/om-krisinformation/for-myndigheter-och-andra-aktorer/oppen-data/
+license: Open API for public and commercial applications; cite Krisinformation.se as the source. Images and maps may need separate permission.
+license_url: https://www.krisinformation.se/om-krisinformation.se/oppen-data/
 url_checks:
-  source_marker: Krisinformations API
-  license_marker: Ursprungsmärkning
+  source_marker: Krisinformation.se:s API
+  license_marker: du anger var informationen kommer
 domains:
   - Emergency Management
 data_types:
@@ -63,7 +63,8 @@ getting_started:
       alerts = response.json()
       print(f"{len(alerts)} VMA records returned")
       for alert in alerts[:5]:
-          print(alert.get("Identifier"), alert.get("Updated"), alert.get("Counties"))
+          areas = [area.get("description") for area in alert.get("area") or []]
+          print(alert.get("identifier"), alert.get("updated"), areas)
   first_project:
     title: Inspect Current Swedish VMA Alerts
     goal: Check a scoped official response before local alert matching.

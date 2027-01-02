@@ -28,8 +28,8 @@ last_verified: 2026-09-28
 getting_started:
   overview: >
     The 2024 table-based Summary File publishes each detailed table as a pipe-delimited
-    .dat file with estimates and margins. HouseHunter pins B25034, B25035, B25103,
-    B25077, and B08303. Start with one bounded read of B25103; a table value is a
+    .dat file with estimates and margins. Housing and commuting tables include
+    B25034, B25035, B25103, B25077, and B08303. Start with one bounded read of B25103; a table value is a
     survey estimate, and a GEO_ID must be joined to its geography label.
   prerequisites: [Python 3.10 or newer, An internet connection, The requests Python package]
   access_steps:

@@ -20,7 +20,7 @@ data_types: [Tabular]
 tasks: [Community Comparison]
 difficulty: intermediate
 geography: [United States counties]
-temporal_coverage: annual QCEW county averages; HouseHunter pins final 2024 and 2025 archives
+temporal_coverage: annual QCEW county averages, including the final 2024 and 2025 archives
 update_frequency: quarterly
 provider: U.S. Bureau of Labor Statistics
 source_type: government
@@ -28,8 +28,7 @@ last_verified: 2026-09-28
 getting_started:
   overview: >
     BLS publishes County High-Level Excel ZIPs apart from its Public Data API.
-    Start with one row from the 2025 annual-average workbook; HouseHunter also
-    pins 2024. QCEW covers jobs subject to unemployment-insurance laws, not
+    Start with one row from the 2025 annual-average workbook. QCEW covers jobs subject to unemployment-insurance laws, not
     every worker or current job openings.
   prerequisites: [Python 3.10 or newer, An internet connection, The requests and openpyxl Python packages]
   access_steps:

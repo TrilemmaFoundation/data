@@ -541,13 +541,6 @@ describe("checkUrl", () => {
       2,
     ],
     [
-      "https://www.noaa.gov/disclaimer",
-      403,
-      "NOAA blocks automated validation from some regions; reconfirmed 2026-09-27",
-      "2026-11-11",
-      2,
-    ],
-    [
       "https://www.transit.dot.gov/ntd/monthly-ridership",
       403,
       "FTA blocks automated validation from some regions; reconfirmed 2026-09-27",

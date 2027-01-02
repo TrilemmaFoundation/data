@@ -52,8 +52,8 @@ last_verified: 2026-09-27
 getting_started:
   overview: >
     Natural Earth provides compact, public-domain layers designed for clear
-    small-scale maps. Start with the 1:50m ocean mask and 1:10m populated places
-    used as geography inputs by TitanSkies. These generalized layers are not
+    small-scale maps. Start with the 1:50m ocean mask and 1:10m populated places.
+    These generalized layers are not
     authoritative for precise local boundaries or current population counts.
   prerequisites:
     - Python 3.10 or newer

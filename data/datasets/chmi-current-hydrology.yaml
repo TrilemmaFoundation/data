@@ -37,7 +37,7 @@ last_verified: 2026-09-28
 getting_started:
   overview: >
     CHMI publishes per-station current H and Q time series as small JSON files.
-    Start with one station used by TravelCanary. Station observations are not
+    Start with one station. Station observations are not
     official warnings by themselves; check timestamps and separately sourced
     flood thresholds before interpreting a value.
   prerequisites:

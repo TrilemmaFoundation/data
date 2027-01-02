@@ -43,8 +43,8 @@ getting_started:
     Free access is limited to qualifying noncommercial analysis; commercial
     and specified sectoral uses can require an agreement and payment. Start
     with at most five listed bulletins and preserve issue and validity times.
-    TravelCanary uses flood warnings and excludes drought notices in this
-    shared directory. An empty directory is not the same as an API failure.
+    The directory holds both flood warnings and drought notices, so check
+    each bulletin's type. An empty directory is not the same as an API failure.
   prerequisites:
     - Python 3.10 or newer
     - An internet connection

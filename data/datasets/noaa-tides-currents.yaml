@@ -18,10 +18,10 @@ formats:
   - CSV
   - XML
 license: U.S. Government public data / NOAA disclaimer
-license_url: https://www.noaa.gov/disclaimer
+license_url: https://tidesandcurrents.noaa.gov/disclaimers.html
 url_checks:
   source_marker: CO-OPS Data Retrieval API
-  license_marker: NOAA Disclaimer and Copyright
+  license_marker: information on government servers are in the public domain
 
 domains:
   - Coastal Data
