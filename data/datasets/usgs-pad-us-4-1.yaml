@@ -10,7 +10,7 @@ free_to_access: true
 size_gb_min: 0
 size_gb_max: 20
 formats: [JSON, Geodatabase]
-license: U.S. Geological Survey PAD-US data are public domain; cite the release you use and retain access-status definitions.
+license: U.S. Geological Survey PAD-US data are public domain; cite PAD-US and retain access-status definitions.
 license_url: https://www.usa.gov/government-copyright
 url_checks:
   source_marker: PAD-US Public Access
@@ -20,7 +20,7 @@ data_types: [Geospatial]
 tasks: [Mapping]
 difficulty: intermediate
 geography: [United States]
-temporal_coverage: current PAD-US data as published by USGS
+temporal_coverage: PAD-US Public Access layer, data last edited June 2025
 update_frequency: occasional
 provider: U.S. Geological Survey
 source_type: government
@@ -31,7 +31,7 @@ getting_started:
     Start with one feature. A protected designation alone does not mean public access, and the code UK means access is unknown.
   prerequisites: [Python 3.10 or newer, An internet connection, The requests Python package]
   access_steps:
-    - Review the USGS PAD-US documentation and public-access field definitions.
+    - Review the USGS PAD-US release history and public-access field definitions; the layer does not name its release.
     - Query one feature from the Public Access layer.
     - Keep the access code separate from the protected-area category.
   python:

@@ -61,7 +61,7 @@ getting_started:
                       break
   first_project:
     title: Inspect County Broadband Availability
-    goal: Read a few residential county 100/20 shares from the pinned FCC filing.
+    goal: Read a few residential county 100/20 shares from the December 2025 FCC filing.
     steps:
       - Download and retain the dated December 2025 summary ZIP.
       - Compare county rows only within the same residential and technology category.

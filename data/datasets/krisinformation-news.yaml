@@ -3,7 +3,7 @@ name: Krisinformation News Feed
 description: Swedish official crisis and infrastructure news for building a dated local-disruption context
   view.
 theme: Government & Policy
-url: https://api.krisinformation.se/v3/news?format=json&allcounties=true&days=365
+url: https://www.krisinformation.se/om-krisinformation.se/oppen-data/
 access_type:
 - api
 api_key_required: false
@@ -15,7 +15,7 @@ formats:
 license: Open API for public and commercial applications; cite Krisinformation.se as the source. Images and maps may need separate permission.
 license_url: https://www.krisinformation.se/om-krisinformation.se/oppen-data/
 url_checks:
-  source_marker: '"contentTypeName":"newspage"'
+  source_marker: Krisinformation.se:s API
   license_marker: du anger var informationen kommer
 domains:
 - Public Safety
@@ -33,7 +33,8 @@ source_type: government
 last_verified: '2026-09-28'
 getting_started:
   overview: The official Krisinformation.se feed supplies current public data. Start with two recent official
-    news records; a regional notice does not prove a destination-wide infrastructure outage.
+    news records; an empty list means the feed has no current news, and a regional notice does not prove
+    a destination-wide infrastructure outage.
   prerequisites:
   - Python 3.10 or newer
   - An internet connection
@@ -49,8 +50,7 @@ getting_started:
       import requests
 
       url = "https://api.krisinformation.se/v3/news"
-      response = requests.get(url, params={"format": "json", "allcounties": "true",
-                                           "days": 365}, timeout=20)
+      response = requests.get(url, params={"allcounties": "true"}, timeout=20)
       response.raise_for_status()
       notices = response.json()
       print(f"{len(notices)} news records returned")
