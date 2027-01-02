@@ -64,6 +64,16 @@ describe("maintainers", () => {
     ).toEqual(["routing.overrides.missing does not match a catalog dataset"]);
   });
 
+  it("accepts an override that names a known maintainer", () => {
+    const registry = {
+      maintainers: [
+        { id: "trilemma", label: "Trilemma Data", contact: "https://example.com" },
+      ],
+      routing: { default: "trilemma", overrides: { "nws-weather-api": "trilemma" } },
+    };
+    expect(parseMaintainers(registry)).toEqual({ registry, errors: [] });
+  });
+
   it("reports missing and malformed files", () => {
     expect(loadMaintainers(path.join(os.tmpdir(), "missing-maintainers.yaml")).errors[0])
       .toContain("does not exist");

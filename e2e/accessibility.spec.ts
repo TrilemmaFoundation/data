@@ -31,24 +31,17 @@ test("dataset guide passes automated accessibility checks", async ({ page }) => 
   await expectNoAccessibilityViolations(page);
 });
 
-test("collection, theme, and contribute pages pass accessibility checks", async ({
+test("collection listing, collection, theme, and contribute pages pass accessibility checks", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   for (const path of [
+    "/collections",
     "/collections/first-builds",
     "/themes/environment-hazards",
     "/contribute",
   ]) {
     await page.goto(path);
-    await expectNoAccessibilityViolations(page);
-  }
-});
-
-test("Apps listing, long source map, and archive page pass accessibility checks", async ({ page }) => {
-  for (const path of ["/apps", "/apps/travelcanary", "/apps/stackingsats"]) {
-    await page.goto(path);
-    await expect(page.locator("main h1")).toBeVisible();
     await expectNoAccessibilityViolations(page);
   }
 });

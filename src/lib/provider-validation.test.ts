@@ -139,6 +139,25 @@ describe("checkProviderContract", () => {
     ).resolves.toEqual([nasaFirms.invalid.expectedError]);
   });
 
+  it("keeps the failure message when discarding a rejected body fails", async () => {
+    const uncancellable = () =>
+      new ReadableStream({ cancel: () => Promise.reject(new Error("cancel failed")) });
+
+    await expect(
+      checkProviderContract("nasa-firms", {
+        fetchImpl: vi.fn().mockResolvedValue(
+          response(uncancellable(), "text/plain", 200, { "content-length": "2000001" }),
+        ),
+      }),
+    ).resolves.toEqual(["provider response exceeds 2000000 bytes"]);
+
+    await expect(
+      checkProviderContract("nasa-firms", {
+        fetchImpl: vi.fn().mockResolvedValue(response(uncancellable())),
+      }),
+    ).resolves.toEqual(["unexpected provider content type: missing"]);
+  });
+
   it("reports malformed and mismatched provider payloads", async () => {
     await expect(
       checkProviderContract("polymarket-markets", {

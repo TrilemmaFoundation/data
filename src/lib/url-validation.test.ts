@@ -130,6 +130,24 @@ describe("checkUrl", () => {
     expect(fetchImpl.mock.calls[0]?.[1]?.method).toBe("GET");
   });
 
+  it("reports an unexpected host even if discarding the body fails", async () => {
+    const body = new ReadableStream({
+      cancel: () => Promise.reject(new Error("cancel failed")),
+    });
+    const fetchImpl = vi.fn().mockResolvedValue(
+      pageResponse(body, "https://lookalike.example/catalog"),
+    );
+    await expect(
+      checkUrl("https://example.com/catalog", {
+        fetchImpl: fetchImpl as typeof fetch,
+        expectedMarker: "Expected page",
+      }),
+    ).resolves.toEqual({
+      ok: false,
+      messages: [expect.stringContaining("redirected to unexpected host lookalike.example")],
+    });
+  });
+
   it("rejects redirects to another host", async () => {
     const fetchImpl = vi.fn().mockResolvedValue(
       pageResponse("Expected page", "https://lookalike.example/catalog"),

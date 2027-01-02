@@ -32,10 +32,6 @@ jobs:
       - name: Validate datasets offline
         run: npm run validate-datasets:offline
 
-      - name: Check reviewed app source snapshots
-        if: github.event_name == 'schedule'
-        run: npx vitest run src/content/apps.test.ts
-
       - name: Validate provider contracts
         if: github.event_name != 'pull_request'
         run: npm run validate-providers
@@ -94,7 +90,7 @@ jobs:
 
       - name: Upload maintenance report
         if: always() && !cancelled()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: maintenance-report
           path: reports/maintenance-report.*

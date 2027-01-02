@@ -21,14 +21,6 @@ const items: readonly FoundationHeaderItem[] = [
   },
   {
     type: "link",
-    id: "apps",
-    label: siteCopy.appsNavigationLabel,
-    href: "/apps",
-    activePaths: primaryActivePaths.apps,
-    placement: "left",
-  },
-  {
-    type: "link",
     id: "build-paths",
     label: siteCopy.collectionsNavigationLabel,
     href: "/collections",

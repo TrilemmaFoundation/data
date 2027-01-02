@@ -590,7 +590,7 @@ test("every dataset guide reflows on a mobile viewport", async ({ page }) => {
 });
 
 test("the global not-found page offers route-neutral recovery", async ({ page }) => {
-  for (const path of ["/missing-page", "/apps/not-a-project"]) {
+  for (const path of ["/missing-page", "/datasets/not-a-dataset"]) {
     await page.goto(path);
     await expect(
       page.getByRole("heading", { level: 1, name: notFoundCopy.title }),
@@ -599,9 +599,6 @@ test("the global not-found page offers route-neutral recovery", async ({ page })
     await expect(
       page.getByRole("link", { name: notFoundCopy.datasetsLabel }),
     ).toHaveAttribute("href", "/");
-    await expect(
-      page.getByRole("link", { name: notFoundCopy.appsLabel }),
-    ).toHaveAttribute("href", "/apps");
   }
 });
 
@@ -623,3 +620,12 @@ for (const width of [320, 390, 768, 1023, 1024, 1280, 1536]) {
     await expect(search).toBeInViewport({ ratio: 1 });
   });
 }
+
+test("Bitview is discoverable as a dataset guide with a runnable notebook", async ({ page }) => {
+  await page.goto("/?q=Bitview");
+  await expect(page.getByRole("link", { name: "Bitview Bitcoin Series" })).toBeVisible();
+  await page.getByRole("link", { name: "Bitview Bitcoin Series" }).click();
+  await expect(page).toHaveURL(/\/datasets\/bitview-bitcoin-series\/?$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Bitview Bitcoin Series" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Open in Colab/ })).toHaveAttribute("href", /bitview-bitcoin-series\.ipynb/);
+});

@@ -81,6 +81,10 @@ describe("SEO helpers", () => {
     expect(sitemap().map((entry) => entry.url)).not.toContain(`${SITE_URL}/compare`);
   });
 
+  it("does not list the removed Apps routes in the sitemap", () => {
+    expect(sitemap().filter((entry) => entry.url.startsWith(`${SITE_URL}/apps`))).toEqual([]);
+  });
+
   it("points legal destinations at the canonical www documents", () => {
     expect(seo.FOUNDATION_PRIVACY_URL).toBe("https://www.trilemma.foundation/privacy");
     expect(seo.FOUNDATION_TERMS_URL).toBe("https://www.trilemma.foundation/terms");

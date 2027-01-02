@@ -211,7 +211,6 @@ test("step numbers stay on one line on a phone", async ({ page }) => {
 });
 
 for (const [path, link, section] of [
-  ["/apps/travelcanary", 'nav[aria-label="Data source groups"] li:nth-child(2) a', "h3"],
   ["/datasets/nasa-firms", 'header a[href="#getting-started"]', "section"],
   ["/datasets/nasa-firms", ".skip-link", "main"],
 ] as const) {
@@ -243,13 +242,13 @@ for (const [path, link, section] of [
 test("history: Back works between two sections of one page", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/apps/travelcanary");
-  const links = page.locator('nav[aria-label="Data source groups"] a');
-  await links.nth(0).click();
+  await page.goto("/datasets/nasa-firms");
+  await page.locator('header a[href="#getting-started"]').click();
   await expect.poll(() => scrollY(page)).toBeGreaterThan(0);
   const first = await scrollY(page);
-  await links.nth(2).click();
-  await expect.poll(() => scrollY(page)).toBeGreaterThan(first);
+  // The skip link sits off screen until focused and leads back to the top.
+  await page.locator(".skip-link").press("Enter");
+  await expect.poll(() => scrollY(page)).toBeLessThan(first);
   const second = await scrollY(page);
   await page.goBack();
   // WebKit restores a native fragment entry a little short of where it landed.
@@ -321,11 +320,11 @@ test("history: an in-page link used while another page is loading keeps its own 
     }
     await route.continue();
   });
-  await page.goto("/apps/travelcanary");
+  await page.goto("/datasets/nasa-firms");
   await page.waitForFunction(() => history.state?.__NA);
   const heading = page.locator("main h1");
   const name = await heading.innerText();
-  const link = page.locator('nav[aria-label="Data source groups"] a').nth(1);
+  const link = page.locator('header a[href="#getting-started"]');
   const hash = (await link.getAttribute("href"))!;
   await page.getByRole("navigation", { name: "Primary", exact: true })
     .getByRole("link", { name: "Datasets", exact: true }).click();
@@ -355,7 +354,7 @@ test("history: Back to an in-page link after a search keeps the search", async (
   await page.locator(".skip-link").press("Enter");
   await expect(page).toHaveURL(/q=water#main-content/);
   const primary = page.getByRole("navigation", { name: "Primary", exact: true });
-  await primary.getByRole("link", { name: "Apps", exact: true }).click();
+  await primary.getByRole("link", { name: "Build Paths", exact: true }).click();
   await expect(page.locator("#dataset-catalog")).toHaveCount(0);
   await page.goBack();
   await expect(count).toHaveText(found);

@@ -3,7 +3,7 @@ name: Rijkswaterstaat Current Water Levels
 description: >
   Current Dutch river and coastal station observations with quality and NAP-datum metadata for local water-level context tools.
 theme: Environment & Hazards
-url: https://rijkswaterstaatdata.nl/waterdata/
+url: https://rijkswaterstaatdata.nl/ondersteuning-extern/waterwebservices/
 access_type: [api]
 api_key_required: false
 free_to_access: true
@@ -12,7 +12,7 @@ size_gb_max: 0.01
 formats: [JSON]
 license: >
   Rijkswaterstaat applies CC0 to WaterWebservices content, except where an individual component says otherwise; fair-use limits apply.
-license_url: https://rijkswaterstaatdata.nl/waterdata/
+license_url: https://rijkswaterstaatdata.nl/ondersteuning-extern/waterwebservices/
 url_checks:
   source_marker: OphalenLaatsteWaarnemingen
   license_marker: Creative Commons zero verklaring

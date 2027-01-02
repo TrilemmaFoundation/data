@@ -52,6 +52,12 @@ describe("activeChips", () => {
   });
 });
 
+describe("activeChips without filters", () => {
+  it("builds no chips", () => {
+    expect(activeChips(EMPTY_FILTERS)).toEqual([]);
+  });
+});
+
 describe("reconcileFilterChange", () => {
   it("returns the shared empty-filter identity", () => {
     expect(reconcileFilterChange(filters, EMPTY_FILTERS, filters)).toBe(EMPTY_FILTERS);
