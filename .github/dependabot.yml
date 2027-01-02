@@ -10,6 +10,20 @@ updates:
     labels:
       - dependencies
     groups:
+      next:
+        patterns:
+          - next
+          - eslint-config-next
+      vitest:
+        patterns:
+          - vitest
+          - "@vitest/*"
+      react:
+        patterns:
+          - react
+          - react-dom
+          - "@types/react"
+          - "@types/react-dom"
       production-dependencies:
         dependency-type: production
         update-types:
@@ -20,12 +34,10 @@ updates:
         update-types:
           - minor
           - patch
-      production-security-updates:
+      npm-security:
         applies-to: security-updates
-        dependency-type: production
-      development-security-updates:
-        applies-to: security-updates
-        dependency-type: development
+        patterns:
+          - "*"
 
   - package-ecosystem: github-actions
     directory: /

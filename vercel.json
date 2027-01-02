@@ -19,6 +19,11 @@
       "source": "/apps/:path*",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/apps/:path*/",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [
