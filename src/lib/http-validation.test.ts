@@ -11,6 +11,12 @@ import {
   resolveHostWithDns,
 } from "./http-validation";
 
+function uncancellableBody() {
+  return new ReadableStream<Uint8Array>({
+    cancel: () => Promise.reject(new Error("cancel failed")),
+  });
+}
+
 describe("pinned HTTP helpers", () => {
   it("reuses agents by address family", async () => {
     const agents = new Map();
@@ -172,5 +178,48 @@ describe("pinned HTTP helpers", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("aborts the request when its own timeout elapses", async () => {
+    const fetchImpl = vi.fn(
+      (_url: string | URL, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () => reject(new Error("timed out")));
+        }),
+    );
+    await expect(
+      fetchPinnedHttps("https://example.com/data", {
+        fetchImpl: fetchImpl as typeof fetch,
+        timeoutMs: 5,
+      }),
+    ).resolves.toMatchObject({
+      message: "GET https://example.com/data: timed out",
+      response: null,
+    });
+  });
+
+  it("follows a redirect even if discarding its body fails", async () => {
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(uncancellableBody(), { status: 302, headers: { location: "/moved" } }),
+      )
+      .mockResolvedValueOnce(new Response("ok"));
+    await expect(
+      fetchPinnedHttps("https://example.com/data", { fetchImpl }),
+    ).resolves.toMatchObject({ status: 200, finalUrl: "https://example.com/moved" });
+  });
+
+  it("reports the abort reason even if cancelling the stream fails", async () => {
+    const aborted = new AbortController();
+    aborted.abort(new Error("body timed out"));
+    await expect(
+      readBoundedBody(new Response(uncancellableBody()), 100, aborted.signal),
+    ).rejects.toThrow("body timed out");
+
+    const controller = new AbortController();
+    const pending = readBoundedBody(new Response(uncancellableBody()), 100, controller.signal);
+    controller.abort(new Error("body timed out"));
+    await expect(pending).rejects.toThrow("body timed out");
   });
 });

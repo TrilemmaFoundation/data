@@ -308,12 +308,12 @@ export async function fetchPinnedHttps(
         },
       };
 
-      response = fetchImpl
-        ? await fetchImpl(target, requestInit)
-        : await fetch(target, {
+      response = await (fetchImpl
+        ? fetchImpl(target, requestInit)
+        : fetch(target, {
             ...requestInit,
             dispatcher,
-          } as RequestInit & { dispatcher: Agent });
+          } as RequestInit & { dispatcher: Agent }));
 
       if (response.status < 300 || response.status >= 400) {
         completed = {
@@ -388,9 +388,9 @@ export async function readBoundedBody(
   let size = 0;
   try {
     while (true) {
-      const { done, value } = signal
-        ? await Promise.race([reader.read(), aborted])
-        : await reader.read();
+      const { done, value } = await (signal
+        ? Promise.race([reader.read(), aborted])
+        : reader.read());
       if (done) break;
       size += value.byteLength;
       if (size > maxBytes) {
