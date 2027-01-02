@@ -20,17 +20,6 @@ Each dataset includes searchable metadata, authoritative source links, practical
 access instructions, a copyable Python example, and a small project for testing
 a useful product signal.
 
-The Apps directory showcases six data-powered projects. Each app page cites the
-external sources behind it, links to matching dataset guides where available,
-labels related guides when they cover a different artifact, and links to its
-hosted experience or archive and source code. Long source maps provide group
-and country jump links. The projects run outside this
-static site. Their cards and detail headers use Hypertrial's project marks and
-accent colors from website revision
-`914f1c0a5fa86b0f763ed99d57aac1564f342e53`; this presentation snapshot is
-separate from the reviewed product-source citations. Image marks are served
-locally.
-
 The catalog optimizes for beginner clarity, contribution simplicity, and dataset
 quality — not catalog size.
 
@@ -70,24 +59,20 @@ interaction rules, and checksums.
 - Azure `#5858C8` links and light-surface focus; amber `#FF9940` dark-surface focus
 - Roboto typography, 10px controls, 16px cards, and 44px minimum interactive targets
 
-Data keeps its local Datasets, Apps, Build Paths, and Contribute navigation, with
+Data keeps its local Datasets, Build Paths, and Contribute navigation, with
 the Foundation symbol centered in the header and linked to the main website.
 Sticky offsets track the header's actual height. The shared Foundation footer
 remains. Run `npm run check:design` when updating the vendored contract.
 
 ## Editing content
 
-Content has three explicit sources of truth:
+Content has two explicit sources of truth:
 
 - Shared application, navigation, accessibility, and SEO copy lives in
   [`src/content/site-copy.ts`](src/content/site-copy.ts). Non-description text
   uses Chicago Title Case; descriptions and other body copy stay in sentence case.
 - Dataset descriptions and beginner guides live with their metadata in the
   corresponding [`data/datasets/*.yaml`](data/datasets) file.
-- App descriptions, availability, outbound links, and grouped source citations
-  live in [`src/content/apps`](src/content/apps). Each reviewed snapshot records
-  its product revision and review date. Review these at least every 90 days and
-  when a project changes; a listed source is not a claim that its feed is live.
 
 Each dataset selects one broad catalog theme. Domain and task tags are
 normalized through [`data/vocabulary.yaml`](data/vocabulary.yaml): aliases

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { notFoundCopy } from "@/content/site-copy";
-import { APPS_PATH } from "@/lib/seo";
 
 export default function NotFound() {
   return (
@@ -15,7 +14,6 @@ export default function NotFound() {
       </p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">
         <Link href="/" className={buttonVariants()}>{notFoundCopy.datasetsLabel}</Link>
-        <Link href={APPS_PATH} className={buttonVariants({ variant: "outline" })}>{notFoundCopy.appsLabel}</Link>
       </div>
     </div>
   );

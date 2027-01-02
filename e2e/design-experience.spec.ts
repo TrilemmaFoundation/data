@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const families = ['/', '/apps', '/collections', '/collections/first-builds', '/themes/environment-hazards', '/datasets/usgs-earthquakes', '/datasets/nasa-firms', '/contribute', '/404'];
+const families = ['/', '/collections', '/collections/first-builds', '/themes/environment-hazards', '/datasets/usgs-earthquakes', '/datasets/nasa-firms', '/contribute', '/404'];
 for (const width of [320, 390, 768, 1023, 1024, 1280, 1536]) {
   test(`shared surfaces reflow at ${width}px`, async ({ page, browserName }, info) => {
     test.skip(browserName !== 'chromium' && ![390, 1280].includes(width));
@@ -22,24 +22,6 @@ test('200% text and reduced motion retain search and reading context', async ({ 
     await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await expect(page.locator('main h1')).toBeVisible();
-  }
-});
-
-test('TravelCanary source list remains readable at narrow and desktop widths and 200% text', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium');
-  for (const width of [320, 390, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/apps/travelcanary');
-    const sources = page.locator('main section[aria-labelledby="app-sources-title"] > section > ul > li');
-    expect(await sources.count()).toBeGreaterThan(20);
-    await sources.last().scrollIntoViewIfNeeded();
-    await expect(sources.last()).toBeVisible();
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    if (width === 390) {
-      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
-      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      await expect(page.getByRole('heading', { level: 1, name: 'TravelCanary' })).toBeVisible();
-    }
   }
 });
 
@@ -114,7 +96,7 @@ test('one shared header renders and offsets track its actual height', async ({ p
 
 test('narrow header keeps the site name, logo, and menu button in view', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
-  await page.goto('/apps');
+  await page.goto('/collections');
   const header = page.locator('header.foundation-header');
   const brand = header.getByRole('link', { name: 'Data', exact: true });
   const logo = header.getByRole('link', { name: 'Trilemma Foundation home' });
@@ -127,17 +109,17 @@ test('narrow header keeps the site name, logo, and menu button in view', async (
 
 test('mobile menu lists the primary routes at 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/apps');
+  await page.goto('/collections');
   const panel = page.locator('#mobile-navigation');
   await page.getByRole('button', { name: 'Open Menu', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Close Menu', exact: true })).toBeVisible();
-  await expect(panel.getByRole('link')).toHaveText(['Datasets', 'Apps', 'Build Paths', 'Contribute']);
-  await expect(panel.getByRole('link', { name: 'Apps', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(panel.getByRole('link')).toHaveText(['Datasets', 'Build Paths', 'Contribute']);
+  await expect(panel.getByRole('link', { name: 'Build Paths', exact: true })).toHaveAttribute('aria-current', 'page');
 });
 
 test('mobile menu traps focus and Escape returns focus to Open Menu at 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/apps');
+  await page.goto('/collections');
   const openButton = page.getByRole('button', { name: 'Open Menu', exact: true });
   // The trap cycles from the menu button through the panel links and back.
   const focusInMenu = () => page.evaluate(() => {
@@ -164,7 +146,7 @@ test('mobile menu traps focus and Escape returns focus to Open Menu at 390px', a
 test('centered Foundation link and header routes remain usable with 200% header text', async ({ page }) => {
   for (const width of [320, 1024, 1536]) {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto('/apps');
+    await page.goto('/collections');
     await page.addStyleTag({ content: '.foundation-header a { font-size: 28px !important; }' });
     const header = page.locator('header.foundation-header');
     const logo = page.getByRole('link', { name: 'Trilemma Foundation home' });
@@ -196,10 +178,10 @@ test('centered Foundation link and header routes remain usable with 200% header 
 test('header navigation links change routes from the keyboard', async ({ page }) => {
   await page.goto('/');
   const primary = page.getByRole('navigation', { name: 'Primary', exact: true });
-  const apps = primary.getByRole('link', { name: 'Apps', exact: true });
-  await apps.focus();
-  await expect(apps).toBeFocused();
+  const buildPaths = primary.getByRole('link', { name: 'Build Paths', exact: true });
+  await buildPaths.focus();
+  await expect(buildPaths).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/apps\/?$/);
-  await expect(primary.getByRole('link', { name: 'Apps', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(page).toHaveURL(/\/collections\/?$/);
+  await expect(primary.getByRole('link', { name: 'Build Paths', exact: true })).toHaveAttribute('aria-current', 'page');
 });
