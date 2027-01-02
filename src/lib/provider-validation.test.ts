@@ -162,6 +162,24 @@ describe("checkProviderContract", () => {
         fetchImpl: vi.fn().mockResolvedValue(response(uncancellable())),
       }),
     ).resolves.toEqual(["unexpected provider content type: missing"]);
+
+    await expect(
+      checkProviderContract("nasa-firms", {
+        fetchImpl: vi.fn().mockResolvedValue(response(uncancellable(), "text/html", 503)),
+      }),
+    ).resolves.toEqual(["provider contract returned HTTP 503"]);
+  });
+
+  it("discards the body of a non-2xx response before closing its agents", async () => {
+    const cancel = vi.fn();
+    await expect(
+      checkProviderContract("nasa-firms", {
+        fetchImpl: vi.fn().mockResolvedValue(
+          response(new ReadableStream({ cancel }), "text/html", 503),
+        ),
+      }),
+    ).resolves.toEqual(["provider contract returned HTTP 503"]);
+    expect(cancel).toHaveBeenCalledOnce();
   });
 
   it("reports malformed and mismatched provider payloads", async () => {

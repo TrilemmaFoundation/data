@@ -68,7 +68,10 @@ export async function checkProviderContract(
       }
 
       const response = result.response;
-      if (!response.ok) return [`provider contract returned HTTP ${response.status}`];
+      if (!response.ok) {
+        await response.body?.cancel().catch(() => undefined);
+        return [`provider contract returned HTTP ${response.status}`];
+      }
 
       const declaredLength = Number(response.headers.get("content-length") ?? 0);
       if (declaredLength > MAX_RESPONSE_BYTES) {
