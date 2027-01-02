@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { Agent } from "undici";
+import { Agent, MockAgent } from "undici";
 import {
   agentCacheKey,
   closePinnedAgents,
@@ -31,6 +31,23 @@ describe("pinned HTTP helpers", () => {
     expect(agentCacheKey("2001:db8::1", 6)).toBe("6:2001:db8::1");
     await closePinnedAgents(agents);
     expect(agents.size).toBe(0);
+  });
+
+  // No fetch stub: a dispatcher and fetch from different undici majors fail here.
+  it("sends a real request through the pinned dispatcher", async () => {
+    const mockAgent = new MockAgent();
+    mockAgent.disableNetConnect();
+    mockAgent.get("https://example.com").intercept({ path: "/data" }).reply(200, "ok");
+    const agents = new Map([
+      [agentCacheKey("93.184.216.34", 4), mockAgent as unknown as Agent],
+    ]);
+    await expect(
+      fetchPinnedHttps("https://example.com/data", {
+        agents,
+        resolveHost: async () => [{ address: "93.184.216.34", family: 4 }],
+      }),
+    ).resolves.toMatchObject({ status: 200, message: null });
+    await closePinnedAgents(agents);
   });
 
   it("resolves numeric hosts through DNS", async () => {
